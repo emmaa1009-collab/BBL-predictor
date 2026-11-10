@@ -185,7 +185,7 @@ Optional: repo variable `GEMINI_MODEL` (default e.g. `gemini-2.5-flash`).
 ## Watching results
 
 1. `SCOREBOARD.md` on GitHub
-2. `docs/index.html` opened locally (loads `docs/scoreboard.json`; private repos cannot use free GitHub Pages privately)
+2. `docs/index.html` opened locally (self-contained; scoreboard data is embedded so `file://` works; private repos cannot use free GitHub Pages privately)
 
 Refresh HTML without Gemini:
 

@@ -875,8 +875,6 @@ def build_scoreboard(fixtures: list[dict[str, Any]]) -> dict[str, Any]:
     missed = {"winner": 0, "top_runs": 0, "most_economical": 0}
 
     for fx in fixtures:
-        if not fixture_predictable(fx):
-            continue
         first_ball = parse_utc(fx["first_ball_utc"])
         pred_doc = load_prediction_doc(fx["match_id"])
         version = latest_pre_first_ball_version(pred_doc, first_ball)
@@ -884,10 +882,13 @@ def build_scoreboard(fixtures: list[dict[str, Any]]) -> dict[str, Any]:
         row: dict[str, Any] = {
             "match_id": fx["match_id"],
             "match_number": fx.get("match_number"),
+            "stage": fx.get("stage"),
+            "label": fx.get("label"),
             "home": fx.get("home"),
             "away": fx.get("away"),
             "first_ball_utc": fx["first_ball_utc"],
             "venue": fx.get("venue"),
+            "predictable": fixture_predictable(fx),
         }
         if not version:
             row["prediction"] = None
@@ -901,7 +902,12 @@ def build_scoreboard(fixtures: list[dict[str, Any]]) -> dict[str, Any]:
                 if (version.get("markets") or {}).get(key, {}).get("status") == "missed":
                     missed[key] += 1
 
-        if result and result.get("status") == "final" and version:
+        if (
+            fixture_predictable(fx)
+            and result
+            and result.get("status") == "final"
+            and version
+        ):
             markets = version.get("markets") or {}
             w = score_winner(markets.get("winner") or {}, result)
             if w and "hit" in w:
@@ -1009,20 +1015,26 @@ def render_scoreboard_md(board: dict[str, Any]) -> str:
         "",
         "## Matches",
         "",
-        "| # | Match | First ball (UTC) | Winner pick | Result | Top runs | Econ |",
-        "|---:|---|---|---|---|---|---|",
+        "| # | Match | Venue | First ball (UTC) | Winner | Top runs | Econ | Result |",
+        "|---:|---|---|---|---|---|---|---|",
     ]
     for row in board["matches"]:
+        home = row.get("home") or "TBA"
+        away = row.get("away") or "TBA"
+        label = row.get("label")
+        match_name = f"{home} vs {away}" + (f" ({label})" if label else "")
         pred = row.get("prediction") or {}
         markets_p = (pred.get("markets") or {}) if pred else {}
         winner = markets_p.get("winner") or {}
         if winner.get("status") == "ok":
+            side = str(winner.get("predicted_winner") or "").title()
             winner_cell = (
-                f"{winner.get('predicted_winner')} "
-                f"({winner.get('home_win_prob'):.2f}/{winner.get('away_win_prob'):.2f})"
+                f"{side} {float(winner.get('home_win_prob', 0)):.0%}/"
+                f"{float(winner.get('away_win_prob', 0)):.0%} "
+                f"(margin {winner.get('predicted_margin')})"
             )
         else:
-            winner_cell = winner.get("status") or "—"
+            winner_cell = winner.get("status") or "pending"
         result = row.get("result") or {}
         if result.get("status") == "final":
             result_cell = (
@@ -1033,144 +1045,31 @@ def render_scoreboard_md(board: dict[str, Any]) -> str:
             result_cell = result.get("status") or "—"
         top = markets_p.get("top_runs") or {}
         econ = markets_p.get("most_economical") or {}
-        top_cell = top.get("pick") if top.get("status") == "ok" else (top.get("status") or "—")
-        econ_cell = econ.get("pick") if econ.get("status") == "ok" else (econ.get("status") or "—")
+        top_cell = top.get("pick") if top.get("status") == "ok" else (top.get("status") or "pending")
+        econ_cell = econ.get("pick") if econ.get("status") == "ok" else (econ.get("status") or "pending")
         lines.append(
-            f"| {row.get('match_number') or ''} | {row.get('home')} vs {row.get('away')} | "
-            f"{row.get('first_ball_utc')} | {winner_cell} | {result_cell} | {top_cell} | {econ_cell} |"
+            f"| {row.get('match_number') or ''} | {match_name} | {row.get('venue') or 'TBA'} | "
+            f"{row.get('first_ball_utc')} | {winner_cell} | {top_cell} | {econ_cell} | {result_cell} |"
         )
     lines.append("")
     return "\n".join(lines)
+
+
+def render_scoreboard_html(board: dict[str, Any]) -> str:
+    # Embed JSON so file:// opens without a local server (browsers block fetch of local JSON).
+    template_path = DOCS_DIR / "scoreboard.template.html"
+    if not template_path.exists():
+        raise FatalError(f"Missing scoreboard template: {template_path}")
+    template = template_path.read_text(encoding="utf-8")
+    payload = json.dumps(board, ensure_ascii=False).replace("</", "<\\/")
+    return template.replace("__SCOREBOARD_JSON__", payload)
 
 
 def write_docs(board: dict[str, Any]) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     write_json(SCOREBOARD_JSON, board)
     SCOREBOARD_MD.write_text(render_scoreboard_md(board), encoding="utf-8")
-    index = DOCS_DIR / "index.html"
-    if not index.exists():
-        index.write_text(DEFAULT_INDEX_HTML, encoding="utf-8")
-
-
-DEFAULT_INDEX_HTML = """<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BBL Predictor Scoreboard</title>
-  <style>
-    :root {
-      --bg: #0f1714;
-      --panel: #18211d;
-      --ink: #e8f0ea;
-      --muted: #9bb0a3;
-      --accent: #3ddc97;
-      --line: #2a3a32;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      background:
-        radial-gradient(1200px 500px at 10% -10%, #1d3b2f 0%, transparent 55%),
-        radial-gradient(900px 400px at 100% 0%, #243528 0%, transparent 50%),
-        var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-    main { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 4rem; }
-    h1 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.4rem; }
-    .sub { color: var(--muted); margin-bottom: 2rem; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
-    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-    .stat {
-      background: color-mix(in srgb, var(--panel) 88%, black);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-    }
-    .stat h2 { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--accent); letter-spacing: 0.02em; }
-    .stat dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.8rem; margin: 0; }
-    .stat dt { color: var(--muted); }
-    .stat dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; }
-    .empty { color: var(--muted); }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>BBL Predictor</h1>
-    <p class="sub" id="generated">Loading scoreboard…</p>
-    <section class="grid" id="summary"></section>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Match</th>
-          <th>Winner</th>
-          <th>Result</th>
-          <th>Top runs</th>
-          <th>Econ</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
-  <script>
-    const pct = (v) => v == null ? "—" : `${(v * 100).toFixed(1)}%`;
-    const num = (v, d = 3) => v == null ? "—" : Number(v).toFixed(d);
-    fetch("./scoreboard.json")
-      .then((r) => r.json())
-      .then((board) => {
-        document.getElementById("generated").textContent =
-          `Generated ${board.generated_at} · markets scored separately · latest pre-first-ball version only`;
-        const summary = document.getElementById("summary");
-        const order = [
-          ["winner", "Match winner"],
-          ["top_runs", "Top run scorer"],
-          ["most_economical", "Most economical"],
-        ];
-        summary.innerHTML = order.map(([key, label]) => {
-          const m = board.markets[key];
-          return `<article class="stat"><h2>${label}</h2><dl>
-            <dt>n</dt><dd>${m.n}</dd>
-            <dt>Hit rate</dt><dd>${pct(m.hit_rate)}</dd>
-            <dt>Brier</dt><dd>${num(m.brier)}</dd>
-            <dt>Missed</dt><dd>${m.missed}</dd>
-          </dl></article>`;
-        }).join("");
-        const rows = document.getElementById("rows");
-        rows.innerHTML = board.matches.map((row) => {
-          const markets = row.prediction?.markets || {};
-          const winner = markets.winner || {};
-          const winnerText = winner.status === "ok"
-            ? `${winner.predicted_winner} (${Number(winner.home_win_prob).toFixed(2)}/${Number(winner.away_win_prob).toFixed(2)})`
-            : (winner.status || "—");
-          const result = row.result || {};
-          const resultText = result.status === "final"
-            ? `${result.winner} ${result.home_score}-${result.away_score}`
-            : (result.status || "—");
-          const top = markets.top_runs || {};
-          const econ = markets.most_economical || {};
-          return `<tr>
-            <td>${row.match_number ?? ""}</td>
-            <td>${row.home ?? "TBA"} vs ${row.away ?? "TBA"}</td>
-            <td>${winnerText}</td>
-            <td>${resultText}</td>
-            <td>${top.status === "ok" ? top.pick : (top.status || "—")}</td>
-            <td>${econ.status === "ok" ? econ.pick : (econ.status || "—")}</td>
-          </tr>`;
-        }).join("") || `<tr><td colspan="6" class="empty">No matches yet.</td></tr>`;
-      })
-      .catch((err) => {
-        document.getElementById("generated").textContent = `Failed to load scoreboard.json (${err})`;
-      });
-  </script>
-</body>
-</html>
-"""
+    (DOCS_DIR / "index.html").write_text(render_scoreboard_html(board), encoding="utf-8")
 
 
 def inside_season_window(now: datetime) -> bool:

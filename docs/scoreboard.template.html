@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BBL Predictor Scoreboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #07160f;
+      --bg1: #0d2418;
+      --panel: rgba(12, 28, 20, 0.78);
+      --ink: #f2f7f3;
+      --muted: #9bb5a6;
+      --line: rgba(170, 210, 180, 0.16);
+      --accent: #7CFFB2;
+      --warn: #ffc857;
+      --good: #7CFFB2;
+      --bad: #ff7a7a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(40, 120, 70, 0.35), transparent 60%),
+        radial-gradient(circle at 15% 20%, rgba(244, 115, 33, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(227, 28, 121, 0.12), transparent 26%),
+        radial-gradient(circle at 70% 80%, rgba(28, 124, 188, 0.12), transparent 30%),
+        linear-gradient(180deg, #10281c 0%, var(--bg0) 45%, #050e0a 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(124, 255, 178, 0.03) 2px,
+          rgba(124, 255, 178, 0.03) 3px
+        ),
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+      background-size: 100% 8px, 18px 18px;
+    }
+    main { position: relative; width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2.4rem 0 4rem; }
+    header { margin-bottom: 1.6rem; }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+    .sub { margin: 0; color: var(--muted); max-width: 44rem; line-height: 1.45; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 1.4rem 0 1.2rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .stat {
+      backdrop-filter: blur(10px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+    }
+    .stat h2 {
+      margin: 0 0 0.55rem;
+      font-family: "Barlow Condensed", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-size: 1.05rem;
+    }
+    .stat dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; margin: 0; }
+    .stat dt { color: var(--muted); }
+    .stat dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; color: var(--muted); font-size: 0.86rem; margin-bottom: 1rem; }
+    .legend strong { color: var(--ink); font-weight: 600; }
+    .fixtures { display: grid; gap: 0.9rem; }
+    .match {
+      display: grid;
+      grid-template-columns: 6.2rem 1fr;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent-side, #2a3a32);
+      background:
+        linear-gradient(105deg, color-mix(in srgb, var(--accent-side, transparent) 28%, transparent), transparent 36%),
+        linear-gradient(250deg, color-mix(in srgb, var(--away-side, transparent) 16%, transparent), transparent 30%),
+        var(--panel);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+    @media (max-width: 720px) { .match { grid-template-columns: 1fr; } }
+    .when {
+      border-right: 1px solid var(--line);
+      padding-right: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.18rem;
+    }
+    @media (max-width: 720px) {
+      .when { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 0.75rem; }
+    }
+    .when .num { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .when .date { font-weight: 600; }
+    .when .time { color: var(--accent-side, var(--accent)); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+    .body { display: grid; gap: 0.75rem; }
+    .teams { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem; }
+    .team { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .team img {
+      width: 48px;
+      height: 32px;
+      object-fit: contain;
+      background: rgba(0,0,0,0.35);
+      border-radius: 8px;
+      padding: 4px 6px;
+      border: 1px solid color-mix(in srgb, var(--team, #fff) 40%, transparent);
+    }
+    .team .side {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+    .vs { color: var(--muted); font-size: 0.85rem; }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .markets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
+    @media (max-width: 900px) { .markets { grid-template-columns: 1fr; } }
+    .market {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      background: rgba(5, 14, 10, 0.35);
+      min-height: 4.2rem;
+    }
+    .market .label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .market .value { font-weight: 600; line-height: 1.25; }
+    .market .detail { margin-top: 0.25rem; color: var(--muted); font-size: 0.84rem; }
+    .market.pending .value { color: var(--muted); font-weight: 500; }
+    .market.refuse .value, .market.missed .value { color: var(--warn); }
+    .market.hit { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+    .market.miss { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+    .result-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      align-items: center;
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .result-banner .score {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill.win { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--good); }
+    .pill.lose { background: color-mix(in srgb, var(--bad) 22%, transparent); color: var(--bad); }
+    .pill.neutral { background: rgba(255,255,255,0.08); color: var(--muted); }
+    .locked { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>BBL Predictor</h1>
+      <p class="sub" id="generated">Loading scoreboard…</p>
+    </header>
+    <section class="grid" id="summary"></section>
+    <p class="legend">
+      <span><strong>Sidebar</strong> = predicted winner colour (home colour while pending)</span>
+      <span><strong>Hit / miss</strong> pills appear once results lock</span>
+    </p>
+    <section class="fixtures" id="fixtures"></section>
+  </main>
+  <script id="scoreboard-data" type="application/json">__SCOREBOARD_JSON__</script>
+  <script>
+    const pct = (v) => v == null ? "—" : `${(v * 100).toFixed(1)}%`;
+    const num = (v, d = 3) => v == null ? "—" : Number(v).toFixed(d);
+    const pct0 = (v) => `${Math.round(Number(v) * 100)}%`;
+
+    const TEAM_META = {
+      "Adelaide Strikers": { slug: "adelaide-strikers", color: "#1c7cbc" },
+      "Brisbane Heat": { slug: "brisbane-heat", color: "#18b5b0" },
+      "Hobart Hurricanes": { slug: "hobart-hurricanes", color: "#6b2d8b" },
+      "Melbourne Renegades": { slug: "melbourne-renegades", color: "#c8102e" },
+      "Melbourne Stars": { slug: "melbourne-stars", color: "#00a651" },
+      "Perth Scorchers": { slug: "perth-scorchers", color: "#f47321" },
+      "Sydney Sixers": { slug: "sydney-sixers", color: "#e31c79" },
+      "Sydney Thunder": { slug: "sydney-thunder", color: "#9fd400" },
+    };
+
+    function crest(slug) { return `./crests/${slug}.png`; }
+
+    function teamChip(name) {
+      const meta = TEAM_META[name];
+      if (!name) return `<span class="team"><span class="side">TBA</span></span>`;
+      if (!meta) return `<span class="team"><span class="side">${name}</span></span>`;
+      return `<span class="team" style="--team:${meta.color}">
+        <img src="${crest(meta.slug)}" alt="${name} crest" width="48" height="32" loading="lazy" />
+        <span class="side">${name}</span>
+      </span>`;
+    }
+
+    function formatWhen(iso) {
+      const dt = new Date(iso);
+      const date = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Sydney",
+        weekday: "short", day: "numeric", month: "short",
+      }).format(dt);
+      const time = new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Sydney",
+        hour: "numeric", minute: "2-digit", hour12: true,
+      }).format(dt);
+      return { date, time: `${time} AEDT/AEST` };
+    }
+
+    function sideName(row, side) {
+      return side === "home" ? (row.home || "Home") : (row.away || "Away");
+    }
+
+    function accentForRow(row, markets) {
+      const winner = markets?.winner;
+      if (winner?.status === "ok" && (winner.predicted_winner === "home" || winner.predicted_winner === "away")) {
+        const name = sideName(row, winner.predicted_winner);
+        return TEAM_META[name]?.color || TEAM_META[row.home]?.color || "#2a3a32";
+      }
+      return TEAM_META[row.home]?.color || "#2a3a32";
+    }
+
+    function marketBlock(label, market, row, score) {
+      if (!market) {
+        return `<article class="market pending"><div class="label">${label}</div><div class="value">Pending</div><div class="detail">Opens 12h before first ball</div></article>`;
+      }
+      const status = market.status || "ok";
+      if (status !== "ok") {
+        return `<article class="market ${status}"><div class="label">${label}</div><div class="value">${status}</div><div class="detail">${market.reason || ""}</div></article>`;
+      }
+
+      let value = "";
+      let detail = "";
+      if (label === "Winner") {
+        const home = sideName(row, "home");
+        const away = sideName(row, "away");
+        const pick = sideName(row, market.predicted_winner);
+        value = `${pick}`;
+        detail = `${home} ${pct0(market.home_win_prob)} · ${away} ${pct0(market.away_win_prob)} · margin ${market.predicted_margin}`;
+      } else {
+        value = market.pick;
+        detail = label === "Most economical" && market.min_overs != null
+          ? `Min ${market.min_overs} overs`
+          : "";
+      }
+
+      let klass = "ok";
+      let pill = "";
+      if (score && typeof score.hit === "number") {
+        klass = score.hit >= 1 ? "hit" : (score.hit > 0 ? "ok" : "miss");
+        pill = score.hit >= 1
+          ? `<span class="pill win">Hit</span>`
+          : (score.hit > 0 ? `<span class="pill neutral">Half</span>` : `<span class="pill lose">Miss</span>`);
+      }
+
+      return `<article class="market ${klass}"><div class="label">${label} ${pill}</div><div class="value">${value}</div>${detail ? `<div class="detail">${detail}</div>` : ""}</article>`;
+    }
+
+    function resultBanner(row) {
+      const result = row.result || {};
+      if (result.status !== "final") {
+        return result.status ? `<div class="result-banner">Result: ${result.status}</div>` : "";
+      }
+      const winnerName = sideName(row, result.winner);
+      const winnerColor = TEAM_META[winnerName]?.color || "var(--accent)";
+      return `<div class="result-banner" style="border-color: color-mix(in srgb, ${winnerColor} 45%, transparent)">
+        <span class="score" style="color:${winnerColor}">${row.home || "Home"} ${result.home_score} – ${result.away_score} ${row.away || "Away"}</span>
+        <span class="pill win">${winnerName} won</span>
+        <span>Margin ${result.margin}</span>
+      </div>`;
+    }
+
+    function renderMatchCard(row) {
+      const markets = row.prediction?.markets || null;
+      const when = formatWhen(row.first_ball_utc);
+      const accent = accentForRow(row, markets);
+      const away = TEAM_META[row.away]?.color || "#2a3a32";
+      const made = row.prediction?.made_at
+        ? `<div class="locked">Card locked ${row.prediction.made_at} · ${row.prediction.model || ""}</div>`
+        : "";
+      return `<article class="match" style="--accent-side:${accent};--away-side:${away}">
+        <div class="when">
+          <div class="num">Match ${row.match_number ?? "—"}</div>
+          <div class="date">${when.date}</div>
+          <div class="time">${when.time}</div>
+        </div>
+        <div class="body">
+          <div class="teams">
+            ${teamChip(row.home)}
+            <span class="vs">vs</span>
+            ${teamChip(row.away)}
+          </div>
+          <div class="meta">${row.venue || "Venue TBA"}${row.label ? ` · ${row.label}` : ""}</div>
+          <div class="markets">
+            ${marketBlock("Winner", markets?.winner, row, row.score_winner)}
+            ${marketBlock("Top runs", markets?.top_runs, row, row.score_top_runs)}
+            ${marketBlock("Most economical", markets?.most_economical, row, row.score_most_economical)}
+          </div>
+          ${made}
+          ${resultBanner(row)}
+        </div>
+      </article>`;
+    }
+
+    function renderBoard(board) {
+      document.getElementById("generated").textContent =
+        `Generated ${board.generated_at} UTC · ${board.matches.length} fixtures · markets scored separately · latest pre-first-ball version only`;
+
+      const summary = document.getElementById("summary");
+      const order = [
+        ["winner", "Match winner"],
+        ["top_runs", "Top run scorer"],
+        ["most_economical", "Most economical"],
+      ];
+      summary.innerHTML = order.map(([key, label]) => {
+        const m = board.markets[key];
+        return `<article class="stat"><h2>${label}</h2><dl>
+          <dt>n</dt><dd>${m.n}</dd>
+          <dt>Hit rate</dt><dd>${pct(m.hit_rate)}</dd>
+          <dt>Brier</dt><dd>${num(m.brier)}</dd>
+          <dt>Missed</dt><dd>${m.missed}</dd>
+        </dl></article>`;
+      }).join("");
+
+      document.getElementById("fixtures").innerHTML = board.matches
+        .map((row) => renderMatchCard(row))
+        .join("") || `<p class="locked">No fixtures loaded.</p>`;
+    }
+
+    try {
+      renderBoard(JSON.parse(document.getElementById("scoreboard-data").textContent));
+    } catch (err) {
+      document.getElementById("generated").textContent = `Failed to render scoreboard (${err})`;
+    }
+  </script>
+</body>
+</html>
