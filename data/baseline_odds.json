@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional manual bookmaker home_win_prob by match_id. Read-only; never written by the agent.",
+  "odds": {}
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BBL Predictor Scoreboard</title>
+  <style>
+    :root {
+      --bg: #0f1714;
+      --panel: #18211d;
+      --ink: #e8f0ea;
+      --muted: #9bb0a3;
+      --accent: #3ddc97;
+      --line: #2a3a32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #1d3b2f 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #243528 0%, transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    main { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0 4rem; }
+    h1 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 0.4rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    .stat {
+      background: color-mix(in srgb, var(--panel) 88%, black);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .stat h2 { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--accent); letter-spacing: 0.02em; }
+    .stat dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.8rem; margin: 0; }
+    .stat dt { color: var(--muted); }
+    .stat dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>BBL Predictor</h1>
+    <p class="sub" id="generated">Loading scoreboard…</p>
+    <section class="grid" id="summary"></section>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Match</th>
+          <th>Winner</th>
+          <th>Result</th>
+          <th>Top runs</th>
+          <th>Econ</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script>
+    const pct = (v) => v == null ? "—" : `${(v * 100).toFixed(1)}%`;
+    const num = (v, d = 3) => v == null ? "—" : Number(v).toFixed(d);
+    fetch("./scoreboard.json")
+      .then((r) => r.json())
+      .then((board) => {
+        document.getElementById("generated").textContent =
+          `Generated ${board.generated_at} · markets scored separately · latest pre-first-ball version only`;
+        const summary = document.getElementById("summary");
+        const order = [
+          ["winner", "Match winner"],
+          ["top_runs", "Top run scorer"],
+          ["most_economical", "Most economical"],
+        ];
+        summary.innerHTML = order.map(([key, label]) => {
+          const m = board.markets[key];
+          return `<article class="stat"><h2>${label}</h2><dl>
+            <dt>n</dt><dd>${m.n}</dd>
+            <dt>Hit rate</dt><dd>${pct(m.hit_rate)}</dd>
+            <dt>Brier</dt><dd>${num(m.brier)}</dd>
+            <dt>Missed</dt><dd>${m.missed}</dd>
+          </dl></article>`;
+        }).join("");
+        const rows = document.getElementById("rows");
+        rows.innerHTML = board.matches.map((row) => {
+          const markets = row.prediction?.markets || {};
+          const winner = markets.winner || {};
+          const winnerText = winner.status === "ok"
+            ? `${winner.predicted_winner} (${Number(winner.home_win_prob).toFixed(2)}/${Number(winner.away_win_prob).toFixed(2)})`
+            : (winner.status || "—");
+          const result = row.result || {};
+          const resultText = result.status === "final"
+            ? `${result.winner} ${result.home_score}-${result.away_score}`
+            : (result.status || "—");
+          const top = markets.top_runs || {};
+          const econ = markets.most_economical || {};
+          return `<tr>
+            <td>${row.match_number ?? ""}</td>
+            <td>${row.home ?? "TBA"} vs ${row.away ?? "TBA"}</td>
+            <td>${winnerText}</td>
+            <td>${resultText}</td>
+            <td>${top.status === "ok" ? top.pick : (top.status || "—")}</td>
+            <td>${econ.status === "ok" ? econ.pick : (econ.status || "—")}</td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="6" class="empty">No matches yet.</td></tr>`;
+      })
+      .catch((err) => {
+        document.getElementById("generated").textContent = `Failed to load scoreboard.json (${err})`;
+      });
+  </script>
+</body>
+</html>
