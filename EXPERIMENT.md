@@ -13,7 +13,7 @@
 - **Most economical eligibility:** bowled at least **2.0** overs (stored on every prediction version).
 - **Candidate sets:** player markets score only against the frozen candidate list on the scored version.
 - **Result lock:** provisional until two agreeing lookups **or** 24h after first ball.
-- **Finals:** fixtures exist as placeholders; predict only once both teams are named in `data/fixtures.json`.
+- **Finals:** placeholders auto-fill from official announcements during scheduled runs (lead window: 5 days before the nearest TBA final). Fill-blanks only — named teams/venues are never overwritten. Predict only once both teams are named.
 
 ## Dependency pins
 

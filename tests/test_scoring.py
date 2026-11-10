@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from run import (  # noqa: E402
+    apply_finals_update,
+    finals_needs_fill,
+    normalize_team_name,
     player_hit,
     score_player_market,
     score_winner,
@@ -79,6 +82,46 @@ class ScoringTests(unittest.TestCase):
         scored = score_player_market(market, {"tied_players": ["A", "B"], "runs": 50})
         assert scored is not None
         self.assertEqual(scored["hit"], 0.5)
+
+    def test_finals_fill_blanks_only(self) -> None:
+        fx = {
+            "match_id": "2027-01-19_men_qualifier",
+            "stage": "qualifier",
+            "home": None,
+            "away": None,
+            "venue": "TBA",
+            "first_ball_utc": "2027-01-19T08:30:00Z",
+        }
+        self.assertTrue(finals_needs_fill(fx))
+        changed = apply_finals_update(
+            fx,
+            {
+                "home": "Sydney Sixers Men",
+                "away": "Perth Scorchers",
+                "venue": "SCG, Sydney",
+                "first_ball_utc": "2027-01-19T03:00:00Z",
+            },
+        )
+        self.assertEqual(fx["home"], "Sydney Sixers")
+        self.assertEqual(fx["away"], "Perth Scorchers")
+        self.assertEqual(fx["venue"], "SCG, Sydney")
+        self.assertEqual(fx["first_ball_utc"], "2027-01-19T03:00:00Z")
+        self.assertIn("home", changed)
+
+        # Second pass must not overwrite named teams/venue.
+        changed2 = apply_finals_update(
+            fx,
+            {
+                "home": "Brisbane Heat",
+                "away": "Melbourne Stars",
+                "venue": "The Gabba, Brisbane",
+                "first_ball_utc": "2027-01-19T09:00:00Z",
+            },
+        )
+        self.assertEqual(changed2, {})
+        self.assertEqual(fx["home"], "Sydney Sixers")
+        self.assertEqual(fx["venue"], "SCG, Sydney")
+        self.assertEqual(normalize_team_name("Hobart Hurricanes Men"), "Hobart Hurricanes")
 
 
 if __name__ == "__main__":

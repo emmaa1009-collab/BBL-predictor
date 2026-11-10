@@ -34,6 +34,20 @@ MIN_OVERS_DEFAULT = 2.0
 RESULT_LOCK_HOURS = 24
 SEASON_START = datetime(2026, 12, 12, tzinfo=timezone.utc)
 SEASON_END = datetime(2027, 1, 27, tzinfo=timezone.utc)
+FINALS_STAGES = frozenset({"qualifier", "knockout", "challenger", "final"})
+FINALS_RESOLVE_LEAD_HOURS = 5 * 24
+BBL_TEAMS = frozenset(
+    {
+        "Adelaide Strikers",
+        "Brisbane Heat",
+        "Hobart Hurricanes",
+        "Melbourne Renegades",
+        "Melbourne Stars",
+        "Perth Scorchers",
+        "Sydney Sixers",
+        "Sydney Thunder",
+    }
+)
 
 
 class FatalError(Exception):
@@ -67,18 +81,209 @@ def write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def load_fixtures() -> list[dict[str, Any]]:
+def load_fixtures_doc() -> dict[str, Any]:
     if not FIXTURES_PATH.exists():
         raise FatalError(f"Missing curated fixtures: {FIXTURES_PATH}")
     data = load_json(FIXTURES_PATH)
     fixtures = data.get("fixtures")
     if not isinstance(fixtures, list) or not fixtures:
         raise FatalError("fixtures.json has no fixtures list")
-    return fixtures
+    return data
+
+
+def load_fixtures() -> list[dict[str, Any]]:
+    return load_fixtures_doc()["fixtures"]
+
+
+def save_fixtures_doc(doc: dict[str, Any]) -> None:
+    write_json(FIXTURES_PATH, doc)
 
 
 def fixture_predictable(fx: dict[str, Any]) -> bool:
     return bool(fx.get("home") and fx.get("away"))
+
+
+def venue_is_tba(venue: Any) -> bool:
+    text = str(venue or "").strip()
+    return text == "" or text.upper() == "TBA"
+
+
+def finals_needs_fill(fx: dict[str, Any]) -> bool:
+    if fx.get("stage") not in FINALS_STAGES:
+        return False
+    return (not fx.get("home")) or (not fx.get("away")) or venue_is_tba(fx.get("venue"))
+
+
+def normalize_team_name(name: str) -> str:
+    cleaned = re.sub(r"\s+", " ", str(name or "").strip())
+    cleaned = re.sub(r"\s+Men$", "", cleaned, flags=re.IGNORECASE).strip()
+    aliases = {
+        "strikers": "Adelaide Strikers",
+        "adelaide strikers": "Adelaide Strikers",
+        "heat": "Brisbane Heat",
+        "brisbane heat": "Brisbane Heat",
+        "hurricanes": "Hobart Hurricanes",
+        "hobart hurricanes": "Hobart Hurricanes",
+        "renegades": "Melbourne Renegades",
+        "melbourne renegades": "Melbourne Renegades",
+        "stars": "Melbourne Stars",
+        "melbourne stars": "Melbourne Stars",
+        "scorchers": "Perth Scorchers",
+        "perth scorchers": "Perth Scorchers",
+        "sixers": "Sydney Sixers",
+        "sydney sixers": "Sydney Sixers",
+        "thunder": "Sydney Thunder",
+        "sydney thunder": "Sydney Thunder",
+    }
+    key = cleaned.lower()
+    if key in aliases:
+        return aliases[key]
+    for team in BBL_TEAMS:
+        if team.lower() == key:
+            return team
+    return cleaned
+
+
+def apply_finals_update(fx: dict[str, Any], update: dict[str, Any]) -> dict[str, Any]:
+    """Fill blanks only. Never overwrite named teams or a non-TBA venue."""
+    was_incomplete = finals_needs_fill(fx)
+    changed: dict[str, Any] = {}
+    home = update.get("home")
+    away = update.get("away")
+    venue = update.get("venue")
+    first_ball = update.get("first_ball_utc")
+
+    if home and not fx.get("home"):
+        home_n = normalize_team_name(str(home))
+        if home_n not in BBL_TEAMS:
+            raise FatalError(f"Unknown finals home team for {fx.get('match_id')}: {home}")
+        fx["home"] = home_n
+        changed["home"] = home_n
+    if away and not fx.get("away"):
+        away_n = normalize_team_name(str(away))
+        if away_n not in BBL_TEAMS:
+            raise FatalError(f"Unknown finals away team for {fx.get('match_id')}: {away}")
+        fx["away"] = away_n
+        changed["away"] = away_n
+    if fx.get("home") and fx.get("away") and fx["home"] == fx["away"]:
+        raise FatalError(f"Finals home and away identical for {fx.get('match_id')}")
+
+    if venue and venue_is_tba(fx.get("venue")) and not venue_is_tba(venue):
+        fx["venue"] = str(venue).strip()
+        changed["venue"] = fx["venue"]
+
+    # While the slot is still incomplete, adopt an announced first-ball time.
+    if was_incomplete and first_ball:
+        try:
+            new_fb = iso_z(parse_utc(str(first_ball)))
+        except Exception as exc:  # noqa: BLE001
+            raise FatalError(f"Invalid first_ball_utc in finals update: {first_ball}") from exc
+        if new_fb != fx.get("first_ball_utc"):
+            fx["first_ball_utc"] = new_fb
+            changed["first_ball_utc"] = new_fb
+
+    return changed
+
+
+def should_attempt_finals_resolve(fixtures: list[dict[str, Any]], now: datetime) -> bool:
+    unresolved = [fx for fx in fixtures if finals_needs_fill(fx)]
+    if not unresolved:
+        return False
+    nearest = min(parse_utc(fx["first_ball_utc"]) for fx in unresolved)
+    return now >= nearest - timedelta(hours=FINALS_RESOLVE_LEAD_HOURS)
+
+
+def build_finals_resolve_prompt(unresolved: list[dict[str, Any]]) -> str:
+    slots = []
+    for fx in unresolved:
+        slots.append(
+            {
+                "match_id": fx["match_id"],
+                "stage": fx.get("stage"),
+                "label": fx.get("label"),
+                "match_number": fx.get("match_number"),
+                "first_ball_utc": fx.get("first_ball_utc"),
+                "venue": fx.get("venue"),
+                "home": fx.get("home"),
+                "away": fx.get("away"),
+            }
+        )
+    return f"""You are updating Men's BBL|16 finals fixture slots that still have TBA / unnamed teams.
+
+Look up official Cricket Australia / bigbash.com.au announcements only.
+BBL teams must be one of: {sorted(BBL_TEAMS)}.
+
+Current unresolved slots:
+{json.dumps(slots, indent=2)}
+
+Rules:
+- Only include a match in updates if the pairing and/or venue is officially announced.
+- Do not guess from ladder projections.
+- Prefer leaving a field null over inventing it.
+- first_ball_utc must be true UTC with Z suffix if known; otherwise null.
+- One JSON object only.
+
+Return:
+{{
+  "updates": [
+    {{
+      "match_id": "2027-01-19_men_qualifier",
+      "confirmed": true,
+      "home": "Team or null",
+      "away": "Team or null",
+      "venue": "Venue or null",
+      "first_ball_utc": "2027-01-19T08:30:00Z or null",
+      "source": "url or outlet",
+      "notes": "string"
+    }}
+  ]
+}}
+If nothing is officially announced yet, return {{"updates": []}}.
+"""
+
+
+def resolve_finals(fixtures_doc: dict[str, Any], now: datetime) -> int:
+    """Fill TBA finals from official announcements. Returns number of fixtures changed."""
+    fixtures = fixtures_doc["fixtures"]
+    if not should_attempt_finals_resolve(fixtures, now):
+        print("[finals] skip resolve (outside lead window or none TBA)", flush=True)
+        return 0
+
+    unresolved = [fx for fx in fixtures if finals_needs_fill(fx)]
+    raw = gemini_json(build_finals_resolve_prompt(unresolved), label="finals-resolve")
+    updates = raw.get("updates")
+    if updates is None:
+        raise FatalError("Finals resolve response missing updates array")
+    if not isinstance(updates, list):
+        raise FatalError("Finals resolve updates must be a list")
+
+    by_id = {fx["match_id"]: fx for fx in fixtures}
+    changed_count = 0
+    for item in updates:
+        if not isinstance(item, dict):
+            raise FatalError("Finals update entry must be an object")
+        if not item.get("confirmed"):
+            continue
+        match_id = str(item.get("match_id") or "").strip()
+        fx = by_id.get(match_id)
+        if fx is None:
+            raise FatalError(f"Finals update for unknown match_id: {match_id}")
+        if fx.get("stage") not in FINALS_STAGES:
+            raise FatalError(f"Finals update target is not a finals stage: {match_id}")
+        changed = apply_finals_update(fx, item)
+        if changed:
+            fx["resolved_at"] = iso_z(now)
+            fx["resolved_source"] = str(item.get("source") or "").strip()
+            changed_count += 1
+            print(f"[finals] filled {match_id}: {changed}", flush=True)
+
+    if changed_count:
+        fixtures_doc["fixtures"] = fixtures
+        fixtures_doc["finals_last_resolved_at"] = iso_z(now)
+        save_fixtures_doc(fixtures_doc)
+    else:
+        print("[finals] no confirmed fills this run", flush=True)
+    return changed_count
 
 
 def prediction_path(match_id: str) -> Path:
@@ -973,7 +1178,8 @@ def inside_season_window(now: datetime) -> bool:
 
 
 def run_pipeline(*, docs_only: bool = False) -> int:
-    fixtures = load_fixtures()
+    fixtures_doc = load_fixtures_doc()
+    fixtures = fixtures_doc["fixtures"]
     now = utc_now()
     print(f"[run] now={iso_z(now)} lookahead={LOOKAHEAD_HOURS}h docs_only={docs_only}", flush=True)
 
@@ -982,6 +1188,9 @@ def run_pipeline(*, docs_only: bool = False) -> int:
         write_docs(board)
         print("[run] docs refreshed", flush=True)
         return 0
+
+    finals_filled = resolve_finals(fixtures_doc, now)
+    fixtures = fixtures_doc["fixtures"]
 
     due_for_predict = [
         fx
@@ -1044,7 +1253,8 @@ def run_pipeline(*, docs_only: bool = False) -> int:
             )
 
     print(
-        f"[run] complete predictions_written={written} result_writes={result_writes}",
+        f"[run] complete finals_filled={finals_filled} "
+        f"predictions_written={written} result_writes={result_writes}",
         flush=True,
     )
     return 0

@@ -177,7 +177,7 @@ Suggested lookahead: **12 hours** (morning-of for typical evening first balls). 
 4. Actions → General → Workflow permissions → **Read and write**.
 5. Pin `requirements.txt` before the first scheduled run. Confirm the installed version in the workflow log.
 6. Dry-run the workflow with a live call. Confirm it **fails** if you temporarily break the API path.
-7. Load the season into `data/fixtures.json` (true UTC first-ball times, venues, teams). Add finals only when both teams are named.
+7. Load the season into `data/fixtures.json` (true UTC first-ball times, venues, teams). Finals start as TBA; the scheduled runner auto-fills teams/venue/`first_ball_utc` from official announcements (fill-blanks only; never overwrites named sides).
 8. Enable the watchdog workflow or external alert before opening day.
 
 Optional: repo variable `GEMINI_MODEL` (default e.g. `gemini-2.5-flash`).
@@ -185,7 +185,7 @@ Optional: repo variable `GEMINI_MODEL` (default e.g. `gemini-2.5-flash`).
 ## Watching results
 
 1. `SCOREBOARD.md` on GitHub
-2. `docs/index.html` opened locally (private repos cannot use free GitHub Pages privately)
+2. `docs/index.html` opened locally (loads `docs/scoreboard.json`; private repos cannot use free GitHub Pages privately)
 
 Refresh HTML without Gemini:
 
