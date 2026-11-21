@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-11-21T01:55:24Z` (UTC).
+Generated at `2026-11-21T09:00:11Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
