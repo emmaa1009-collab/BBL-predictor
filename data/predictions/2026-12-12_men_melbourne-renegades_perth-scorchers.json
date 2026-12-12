@@ -1,0 +1,64 @@
+{
+  "match_id": "2026-12-12_men_melbourne-renegades_perth-scorchers",
+  "versions": [
+    {
+      "made_at": "2026-12-12T04:39:56Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-12T09:10:00Z",
+      "venue": "MA Chidambaram Stadium, Chennai",
+      "conditions_notes": "MA Chidambaram Stadium (Chepauk) in Chennai typically presents a dry, abrasive surface that offers significant turn, grip, and variable bounce for spinners, while slowing down as the game progresses. Night fixtures can see dew, encouraging the toss-winning captain to bowl first. Perth Scorchers and Melbourne Renegades will need to rely heavily on their spin assets (e.g., Adam Zampa for Renegades, Ashton Agar and Cooper Connolly for Scorchers) and pace-off cutters.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.44,
+          "away_win_prob": 0.56,
+          "predicted_margin": 14,
+          "predicted_winner": "away",
+          "reasoning": "Perth Scorchers hold a decisive edge in bowling depth, structural stability, and middle-order adaptability against spin via Ashton Turner, Josh Inglis, and Aaron Hardie. Renegades feature premier leg-spinner Adam Zampa, but Scorchers' versatile all-round balance and multi-phase bowling attack make them slight favorites in neutral subcontinental conditions."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Josh Inglis",
+            "Aaron Hardie",
+            "Jake Fraser-McGurk",
+            "Jonathan Wells",
+            "Ashton Turner"
+          ],
+          "pick": "Josh Inglis",
+          "probs": {
+            "Josh Inglis": 0.28,
+            "Aaron Hardie": 0.24,
+            "Jake Fraser-McGurk": 0.2,
+            "Jonathan Wells": 0.15,
+            "Ashton Turner": 0.13
+          },
+          "reasoning": "Josh Inglis possesses exceptional technique against spin, using sweeps, reverse-sweeps, and quick footwork, making him ideally suited to anchor and accelerate on a gripping Chepauk wicket."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Adam Zampa",
+            "Ashton Agar",
+            "Jason Behrendorff",
+            "Cooper Connolly",
+            "Tom Rogers"
+          ],
+          "pick": "Adam Zampa",
+          "probs": {
+            "Adam Zampa": 0.32,
+            "Ashton Agar": 0.28,
+            "Jason Behrendorff": 0.16,
+            "Cooper Connolly": 0.14,
+            "Tom Rogers": 0.1
+          },
+          "reasoning": "Adam Zampa has extensive experience and a proven record at Chepauk in international and franchise cricket. His ability to vary pace, extract sharp dip, and challenge both edges makes him the standout candidate to stifle scoring rates.",
+          "min_overs": 2.0
+        }
+      }
+    }
+  ],
+  "home": "Melbourne Renegades",
+  "away": "Perth Scorchers"
+}

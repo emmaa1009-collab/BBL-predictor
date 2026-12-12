@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-11T17:25:59Z` (UTC).
+Generated at `2026-12-12T04:43:23Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -16,7 +16,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | # | Match | Venue | First ball (UTC) | Winner | Top runs | Econ | Result |
 |---:|---|---|---|---|---|---|---|
-| 1 | Melbourne Renegades vs Perth Scorchers | MA Chidambaram Stadium, Chennai | 2026-12-12T09:10:00Z | pending | pending | pending | — |
+| 1 | Melbourne Renegades vs Perth Scorchers | MA Chidambaram Stadium, Chennai | 2026-12-12T09:10:00Z | Away 44%/56% (margin 14) | Josh Inglis | Adam Zampa | — |
 | 2 | Brisbane Heat vs Sydney Sixers | The Gabba, Brisbane | 2026-12-15T08:15:00Z | pending | pending | pending | — |
 | 3 | Sydney Thunder vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2026-12-16T08:15:00Z | pending | pending | pending | — |
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | pending | pending | pending | — |
