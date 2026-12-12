@@ -2,7 +2,7 @@
 
 ## Status
 
-**PRE-SEASON** — implementation scaffolded; season opens 12 December 2026.
+**IN SEASON** — BBL|16 underway from 12 December 2026.
 
 ## Integrity decisions
 
@@ -18,11 +18,11 @@
 ## Dependency pins
 
 - `google-genai==2.34.0`
-- Default model: `gemini-2.5-flash` (override with repo variable `GEMINI_MODEL`)
+- Default model: `gemini-3.8-flash` (override with repo variable `GEMINI_MODEL`)
 
 ## Incidents
 
-_None yet._
+- **2026-12-12** — Opening match (`melbourne-renegades` vs `perth-scorchers`) entered the 12h window; scheduled predict failed with Gemini `429 RESOURCE_EXHAUSTED` on `gemini-2.5-flash` + Google Search. Watchdog correctly alerted (no pre-first-ball winner card). Mitigation: default model moved to `gemini-3.8-flash`, GitHub `GEMINI_MODEL` updated, 429 retries + last-resort no-search fallback, extra 19:00 AEDT cron.
 
 ## Missed markets
 

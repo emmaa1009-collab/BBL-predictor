@@ -2,10 +2,12 @@ name: predict
 
 on:
   schedule:
-    # AEDT (UTC+11): ~08:00, 13:00, 17:00 local during Dec–Jan.
+    # AEDT (UTC+11) during Dec–Jan:
+    # 08:00, 13:00, 17:00, 19:00 local — extra evening slot before typical first balls.
     - cron: "0 21 * * *"
     - cron: "0 2 * * *"
     - cron: "0 6 * * *"
+    - cron: "0 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +45,7 @@ jobs:
       - name: Run predictor
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL != '' && vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
         run: python src/run.py
 
       - name: Commit artifacts

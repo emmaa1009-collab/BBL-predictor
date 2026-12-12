@@ -80,7 +80,7 @@ Each version should include at least:
 ```json
 {
   "made_at": "2026-12-12T02:00:00Z",
-  "model": "gemini-2.5-flash",
+  "model": "gemini-3.8-flash",
   "sdk": "google-genai==2.34.0",
   "first_ball_utc": "2026-12-12T08:15:00Z",
   "venue": "SCG",
@@ -180,7 +180,7 @@ Suggested lookahead: **12 hours** (morning-of for typical evening first balls). 
 7. Load the season into `data/fixtures.json` (true UTC first-ball times, venues, teams). Finals start as TBA; the scheduled runner auto-fills teams/venue/`first_ball_utc` from official announcements (fill-blanks only; never overwrites named sides).
 8. Enable the watchdog workflow or external alert before opening day.
 
-Optional: repo variable `GEMINI_MODEL` (default e.g. `gemini-2.5-flash`).
+Optional: repo variable `GEMINI_MODEL` (default `gemini-3.8-flash`).
 
 ## Watching results
 

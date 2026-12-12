@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -27,11 +28,12 @@ DOCS_DIR = ROOT / "docs"
 SCOREBOARD_JSON = DOCS_DIR / "scoreboard.json"
 
 SDK_VERSION = "google-genai==2.34.0"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 LOOKAHEAD_HOURS = 12
 MIN_VERSION_GAP_HOURS = 3
 MIN_OVERS_DEFAULT = 2.0
 RESULT_LOCK_HOURS = 24
+GEMINI_RETRY_SECONDS = (20, 45, 90)
 SEASON_START = datetime(2026, 12, 12, tzinfo=timezone.utc)
 SEASON_END = datetime(2027, 1, 27, tzinfo=timezone.utc)
 FINALS_STAGES = frozenset({"qualifier", "knockout", "challenger", "final"})
@@ -526,6 +528,11 @@ If you cannot verify a final scorecard, status=unavailable.
 """
 
 
+def _is_quota_error(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    return "429" in text or "resource_exhausted" in text or "quota" in text
+
+
 def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -541,33 +548,54 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
     model = model_id()
     print(f"[gemini] {label} model={model} sdk={SDK_VERSION}", flush=True)
 
-    try:
-        response = client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.2,
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-            ),
-        )
-    except Exception as exc:  # noqa: BLE001
-        raise FatalError(f"Gemini API call failed ({label}): {exc}") from exc
-
-    text = getattr(response, "text", None)
-    if not text:
-        # Fall back to candidates content parts.
+    last_exc: BaseException | None = None
+    # Prefer grounded search; if quota stays exhausted, one last ungounded attempt.
+    modes = [(True, "search"), (True, "search"), (True, "search"), (False, "no-search")]
+    for attempt, (use_search, mode_label) in enumerate(modes, start=1):
+        tools = [types.Tool(google_search=types.GoogleSearch())] if use_search else None
         try:
-            parts = response.candidates[0].content.parts
-            text = "".join(getattr(p, "text", "") or "" for p in parts)
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.2,
+                    tools=tools,
+                ),
+            )
+            text = getattr(response, "text", None)
+            if not text:
+                try:
+                    parts = response.candidates[0].content.parts
+                    text = "".join(getattr(p, "text", "") or "" for p in parts)
+                except Exception as exc:  # noqa: BLE001
+                    raise FatalError(
+                        f"Gemini returned empty response ({label}): {exc}"
+                    ) from exc
+            if not text or not str(text).strip():
+                raise FatalError(f"Gemini returned empty text ({label})")
+            if not use_search:
+                print(f"[gemini] {label} succeeded without Google Search after quota pressure", flush=True)
+            try:
+                return extract_json_object(str(text))
+            except Exception as exc:  # noqa: BLE001
+                raise FatalError(f"Gemini schema/parse failure ({label}): {exc}") from exc
+        except FatalError:
+            raise
         except Exception as exc:  # noqa: BLE001
-            raise FatalError(f"Gemini returned empty response ({label}): {exc}") from exc
-    if not text or not str(text).strip():
-        raise FatalError(f"Gemini returned empty text ({label})")
+            last_exc = exc
+            if not _is_quota_error(exc):
+                raise FatalError(f"Gemini API call failed ({label}): {exc}") from exc
+            if attempt >= len(modes):
+                break
+            wait_for = GEMINI_RETRY_SECONDS[min(attempt - 1, len(GEMINI_RETRY_SECONDS) - 1)]
+            print(
+                f"[gemini] {label} quota/rate-limit on {mode_label} "
+                f"(attempt {attempt}/{len(modes)}); sleeping {wait_for}s",
+                flush=True,
+            )
+            time.sleep(wait_for)
 
-    try:
-        return extract_json_object(str(text))
-    except Exception as exc:  # noqa: BLE001
-        raise FatalError(f"Gemini schema/parse failure ({label}): {exc}") from exc
+    raise FatalError(f"Gemini API call failed ({label}): {last_exc}")
 
 
 def should_write_new_version(doc: dict[str, Any], first_ball: datetime, now: datetime) -> bool:
