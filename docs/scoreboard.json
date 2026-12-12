@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:51:34Z",
+  "generated_at": "2026-12-12T16:21:50Z",
   "markets": {
     "winner": {
       "n": 0,
@@ -87,7 +87,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2026-12-12_men_melbourne-renegades_perth-scorchers",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2026-12-12T16:18:47Z",
+        "source": "none",
+        "notes": "The match date is in December 2026 and cannot be verified as completed."
+      }
     },
     {
       "match_id": "2026-12-15_men_brisbane-heat_sydney-sixers",
