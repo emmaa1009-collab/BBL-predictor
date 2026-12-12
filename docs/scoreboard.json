@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:21:50Z",
+  "generated_at": "2026-12-12T21:25:29Z",
   "markets": {
     "winner": {
       "n": 0,
@@ -91,9 +91,9 @@
         "match_id": "2026-12-12_men_melbourne-renegades_perth-scorchers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-12T16:18:47Z",
+        "looked_up_at": "2026-12-12T21:22:34Z",
         "source": "none",
-        "notes": "The match date is in December 2026 and cannot be verified as completed."
+        "notes": "The fixture is set in the future (December 2026) at a non-standard venue (Chennai); no scorecard exists."
       }
     },
     {
