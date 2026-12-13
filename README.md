@@ -23,7 +23,7 @@ Each market has its own summary on the scoreboard and its own baselines. A noisy
 A GitHub Actions workflow runs on a fixed schedule during the season. Each run does four things:
 
 1. **Discover / load fixtures.** Prefer the curated `data/fixtures.json`. Discovery may fill gaps, but the published schedule is source of truth.
-2. **Predict.** For each match with first ball in the next lookahead window, Gemini forecasts from known squads/form/venue (no live web search — free-tier Search grounding is unavailable). It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
+2. **Predict.** For each match with first ball in the next lookahead window, the runner scrapes public ESPN squads/news/previews and Open-Meteo weather, then Gemini forecasts from that research bundle (no paid Gemini Search). It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
 3. **Record.** Predictions are append-only JSON under `data/predictions/`. Commit history is the audit trail.
 4. **Score.** Finished matches get results from ESPN public scorecards under `data/results/`. The scoreboard (`SCOREBOARD.md`, `docs/index.html`) updates from disk.
 
@@ -60,6 +60,7 @@ These are not optional nice-to-haves. They are the difference between a finished
 .github/workflows/watchdog.yml  Stale-forecast / unscored-result alerts
 src/run.py                      Predict, record, score
 src/espn_results.py             ESPN scorecard scrape (results; free-tier)
+src/research_context.py         ESPN + Open-Meteo research bundle for predicts
 requirements.txt                Pinned dependencies
 data/fixtures.json              Full season fixtures (curated)
 data/predictions/               One file per match, append-only versions

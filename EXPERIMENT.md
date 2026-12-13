@@ -14,7 +14,7 @@
 - **Candidate sets:** player markets score only against the frozen candidate list on the scored version.
 - **Result lock:** provisional until two agreeing lookups **or** 24h after first ball.
 - **Finals:** placeholders auto-fill from official announcements during scheduled runs (lead window: 5 days before the nearest TBA final). Fill-blanks only — named teams/venues are never overwritten. Predict only once both teams are named.
-- **Free-tier tooling (2026-12-13):** Gemini **Google Search grounding is not used**. Free-tier Search for Gemini 3.x is effectively unavailable (systematic 429s); 2.5 Search also 429’d on opening night. Predictions are model-only. Results are scraped from ESPN public scoreboard/scorecard endpoints (`src/espn_results.py`), not Gemini.
+- **Free-tier tooling (2026-12-13):** Gemini **Google Search grounding is not used**. Free-tier Search for Gemini 3.x is effectively unavailable (systematic 429s); 2.5 Search also 429’d on opening night. **Predict path:** scrape public ESPN squads / news / preview articles + Open-Meteo weather (`src/research_context.py`), inject into the Gemini prompt, store a research audit on each prediction version. **Results path:** ESPN scoreboard/scorecard scrape (`src/espn_results.py`).
 
 ## Dependency pins
 
@@ -25,6 +25,7 @@
 
 - **2026-12-12** — Opening match (`melbourne-renegades` vs `perth-scorchers`) entered the 12h window; scheduled predict failed with Gemini `429 RESOURCE_EXHAUSTED` on `gemini-2.5-flash` + Google Search. Watchdog correctly alerted (no pre-first-ball winner card). Interim mitigation: default model moved to `gemini-3.8-flash`, retries + no-search fallback, extra 19:00 AEDT cron. Match 1 card was written without Search.
 - **2026-12-13** — Result lookups via Gemini Search kept 429’ing; no-search fallback falsely treated Dec 2026 as “future” → `unavailable`. Manual ESPN lock recorded Scorchers win. Durable free-tier fix: disable Gemini Search entirely; results via ESPN scrape.
+- **2026-12-13 (later)** — Model-only predict (no scraped evidence) rejected as near coin-flip. Replaced with scrape-then-prompt research context (ESPN + Open-Meteo) before Gemini.
 
 ## Missed markets
 

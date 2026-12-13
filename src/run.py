@@ -442,7 +442,7 @@ def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> 
     return version
 
 
-def build_predict_prompt(fx: dict[str, Any]) -> str:
+def build_predict_prompt(fx: dict[str, Any], *, research_text: str) -> str:
     return f"""You are forecasting Men's Big Bash League (BBL|16) markets BEFORE the first ball.
 
 Match id: {fx['match_id']}
@@ -452,13 +452,20 @@ Venue: {fx.get('venue')}
 First ball (UTC): {fx['first_ball_utc']}
 Match number: {fx.get('match_number')}
 
-You do NOT have live web search. Forecast from known squads, roles, recent BBL form, venue tendencies, and head-to-head.
-Official XIs are typically locked at the toss (~30–45 minutes before the first ball). Before that, use the announced / likely XI and say so in reasoning.
+RESEARCH CONTEXT (scraped from public ESPN + Open-Meteo; this is your primary evidence):
+\"\"\"
+{research_text}
+\"\"\"
+
+Use the research context above for squads / availability, venue, weather, head-to-head, and preview notes.
+Official XIs are typically locked at the toss (~30–45 minutes before the first ball). Before that, use the listed squad / likely XI and say so in reasoning.
+You may use general cricket knowledge only to interpret the research — do not invent availability contradictions.
 
 HARD RULES:
-- If you somehow know live or final scorecard stats for THIS match, refuse all markets.
-- Do not invent players. Candidate sets must be plausible named players for these sides.
+- If the research or your knowledge shows live or final scorecard stats for THIS match, refuse all markets.
+- Do not invent players. Candidate sets must be named players from the provided squads when squads are present.
 - Prefer refuse over a thin guess.
+- Put weather / pitch / dew conclusions into conditions_notes.
 - One JSON object only. No markdown.
 
 Return JSON with this shape:
@@ -573,6 +580,9 @@ def should_write_new_version(doc: dict[str, Any], first_ball: datetime, now: dat
 
 def predict_match(fx: dict[str, Any], now: datetime) -> bool:
     """Returns True if a new version was appended."""
+    from espn_results import EspnLookupError
+    from research_context import gather_research_context
+
     first_ball = parse_utc(fx["first_ball_utc"])
     if now >= first_ball:
         return False
@@ -586,7 +596,29 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
         print(f"[predict] skip {fx['match_id']} (recent version exists)", flush=True)
         return False
 
-    raw = gemini_json(build_predict_prompt(fx), label=f"predict:{fx['match_id']}")
+    try:
+        research = gather_research_context(
+            home=str(fx["home"]),
+            away=str(fx["away"]),
+            venue=fx.get("venue"),
+            first_ball_utc=str(fx["first_ball_utc"]),
+        )
+    except EspnLookupError as exc:
+        raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
+
+    print(
+        f"[research] {fx['match_id']} event={research.get('espn_event_id')} "
+        f"squads={len(research.get('squads') or {})} "
+        f"previews={len(research.get('previews') or [])} "
+        f"news={len(research.get('news') or [])} "
+        f"weather={((research.get('weather') or {}).get('status'))}",
+        flush=True,
+    )
+
+    raw = gemini_json(
+        build_predict_prompt(fx, research_text=str(research.get("context_text") or "")),
+        label=f"predict:{fx['match_id']}",
+    )
     version = {
         "made_at": iso_z(now),
         "model": model_id(),
@@ -595,6 +627,22 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
         "venue": fx.get("venue", ""),
         "conditions_notes": str(raw.get("conditions_notes", "")).strip(),
         "markets": raw.get("markets", {}),
+        "research": {
+            "gathered_at": research.get("gathered_at"),
+            "espn_event_id": research.get("espn_event_id"),
+            "sources": research.get("sources") or [],
+            "gaps": research.get("gaps") or [],
+            "squads": research.get("squads") or {},
+            "weather": research.get("weather") or {},
+            "news_headlines": [
+                {"headline": n.get("headline"), "published": n.get("published")}
+                for n in (research.get("news") or [])
+            ],
+            "preview_headlines": [
+                {"headline": p.get("headline"), "published": p.get("published")}
+                for p in (research.get("previews") or [])
+            ],
+        },
     }
     version = validate_prediction_version(version, fx)
     doc.setdefault("match_id", fx["match_id"])
