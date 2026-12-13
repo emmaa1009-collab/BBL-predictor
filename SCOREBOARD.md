@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-13T09:01:14Z` (UTC).
+Generated at `2026-12-13T09:09:04Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,15 +8,15 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 0 | — | — | margin MAE —; coin —; book —; missed 0 |
-| Top run scorer | 0 | — | — | missed 0 |
-| Most economical | 0 | — | — | missed 0 |
+| Match winner | 1 | 100.0% | 0.194 | margin MAE 10.0; coin 0.250; book —; missed 0 |
+| Top run scorer | 1 | 0.0% | 0.955 | missed 0 |
+| Most economical | 1 | 0.0% | — | missed 0 |
 
 ## Matches
 
 | # | Match | Venue | First ball (UTC) | Winner | Top runs | Econ | Result |
 |---:|---|---|---|---|---|---|---|
-| 1 | Melbourne Renegades vs Perth Scorchers | MA Chidambaram Stadium, Chennai | 2026-12-12T09:10:00Z | Away 44%/56% (margin 14) | Josh Inglis | Adam Zampa | unavailable |
+| 1 | Melbourne Renegades vs Perth Scorchers | MA Chidambaram Stadium, Chennai | 2026-12-12T09:10:00Z | Away 44%/56% (margin 14) | Josh Inglis | Adam Zampa | away 163-164 |
 | 2 | Brisbane Heat vs Sydney Sixers | The Gabba, Brisbane | 2026-12-15T08:15:00Z | pending | pending | pending | — |
 | 3 | Sydney Thunder vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2026-12-16T08:15:00Z | pending | pending | pending | — |
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | pending | pending | pending | — |

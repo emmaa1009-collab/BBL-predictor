@@ -1,8 +1,25 @@
 {
   "match_id": "2026-12-12_men_melbourne-renegades_perth-scorchers",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-13T08:57:56Z",
-  "source": "none",
-  "notes": "The match date is in the future (December 2026) and no scorecard exists."
+  "home_score": 163,
+  "away_score": 164,
+  "winner": "away",
+  "margin": 4,
+  "top_runs": {
+    "tied_players": ["Michael Bracewell", "Ashton Turner"],
+    "runs": 63
+  },
+  "most_economical": {
+    "player": "Lance Morris",
+    "economy": 6.0,
+    "overs": 4.0
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545498/melbourne-renegades-vs-perth-scorchers-1st-match-big-bash-league-2026-27",
+  "notes": "Scorchers won by 4 wickets (15 balls remaining). Renegades 163/6 (20); Scorchers 164/6 (17.3). Top runs tied Bracewell 63 and Turner 63*. Most economical among bowlers with ≥2.0 overs: Lance Morris 4-0-24-2 (econ 6.00). Prior automated lookup marked unavailable after Gemini quota forced no-search fallback.",
+  "looked_up_at": "2026-12-13T09:10:00Z",
+  "status": "final",
+  "prior_lookup": {
+    "status": "unavailable",
+    "looked_up_at": "2026-12-13T08:57:56Z"
+  }
 }
