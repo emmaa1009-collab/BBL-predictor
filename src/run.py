@@ -18,6 +18,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parent
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 DATA = ROOT / "data"
 FIXTURES_PATH = DATA / "fixtures.json"
 PREDICTIONS_DIR = DATA / "predictions"
@@ -449,11 +452,11 @@ Venue: {fx.get('venue')}
 First ball (UTC): {fx['first_ball_utc']}
 Match number: {fx.get('match_number')}
 
-Research current form, likely XI / 13-player squad, roles, venue/pitch/weather (dew), and head-to-head.
-Official XIs are typically locked at the toss (~30–45 minutes before the first ball). Before that, use the announced squad or likely XI and say so in reasoning.
+You do NOT have live web search. Forecast from known squads, roles, recent BBL form, venue tendencies, and head-to-head.
+Official XIs are typically locked at the toss (~30–45 minutes before the first ball). Before that, use the announced / likely XI and say so in reasoning.
 
 HARD RULES:
-- If you can see live or final scorecard stats for THIS match, refuse all markets.
+- If you somehow know live or final scorecard stats for THIS match, refuse all markets.
 - Do not invent players. Candidate sets must be plausible named players for these sides.
 - Prefer refuse over a thin guess.
 - One JSON object only. No markdown.
@@ -493,47 +496,13 @@ Return JSON with this shape:
 """
 
 
-def build_result_prompt(fx: dict[str, Any]) -> str:
-    return f"""Look up the FINAL result of this completed Men's BBL match. If still in progress or unavailable, say so.
-
-Match id: {fx['match_id']}
-Home: {fx['home']}
-Away: {fx['away']}
-Venue: {fx.get('venue')}
-First ball (UTC): {fx['first_ball_utc']}
-
-Return one JSON object only:
-{{
-  "status": "final" | "unavailable" | "in_progress",
-  "home_score": int,
-  "away_score": int,
-  "winner": "home" | "away" | "tie" | "no_result",
-  "margin": int,
-  "top_runs": {{"player": "Name", "runs": int}} or {{"tied_players": ["A","B"], "runs": int}},
-  "most_economical": {{
-    "player": "Name",
-    "economy": number,
-    "overs": number
-  }} or {{
-    "tied_players": ["A","B"],
-    "economy": number,
-    "overs": number
-  }},
-  "source": "string",
-  "notes": "string"
-}}
-
-Most economical must only consider bowlers who bowled at least {MIN_OVERS_DEFAULT} overs.
-If you cannot verify a final scorecard, status=unavailable.
-"""
-
-
 def _is_quota_error(exc: BaseException) -> bool:
     text = str(exc).lower()
     return "429" in text or "resource_exhausted" in text or "quota" in text
 
 
 def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
+    """Call Gemini without Google Search (free-tier Search is unavailable for Gemini 3.x)."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise FatalError("GEMINI_API_KEY is not set")
@@ -546,21 +515,16 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
 
     client = genai.Client(api_key=api_key)
     model = model_id()
-    print(f"[gemini] {label} model={model} sdk={SDK_VERSION}", flush=True)
+    print(f"[gemini] {label} model={model} sdk={SDK_VERSION} search=off", flush=True)
 
     last_exc: BaseException | None = None
-    # Prefer grounded search; if quota stays exhausted, one last ungounded attempt.
-    modes = [(True, "search"), (True, "search"), (True, "search"), (False, "no-search")]
-    for attempt, (use_search, mode_label) in enumerate(modes, start=1):
-        tools = [types.Tool(google_search=types.GoogleSearch())] if use_search else None
+    attempts = len(GEMINI_RETRY_SECONDS) + 1
+    for attempt in range(1, attempts + 1):
         try:
             response = client.models.generate_content(
                 model=model,
                 contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=0.2,
-                    tools=tools,
-                ),
+                config=types.GenerateContentConfig(temperature=0.2),
             )
             text = getattr(response, "text", None)
             if not text:
@@ -573,8 +537,6 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
                     ) from exc
             if not text or not str(text).strip():
                 raise FatalError(f"Gemini returned empty text ({label})")
-            if not use_search:
-                print(f"[gemini] {label} succeeded without Google Search after quota pressure", flush=True)
             try:
                 return extract_json_object(str(text))
             except Exception as exc:  # noqa: BLE001
@@ -585,12 +547,12 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
             last_exc = exc
             if not _is_quota_error(exc):
                 raise FatalError(f"Gemini API call failed ({label}): {exc}") from exc
-            if attempt >= len(modes):
+            if attempt >= attempts:
                 break
             wait_for = GEMINI_RETRY_SECONDS[min(attempt - 1, len(GEMINI_RETRY_SECONDS) - 1)]
             print(
-                f"[gemini] {label} quota/rate-limit on {mode_label} "
-                f"(attempt {attempt}/{len(modes)}); sleeping {wait_for}s",
+                f"[gemini] {label} quota/rate-limit "
+                f"(attempt {attempt}/{attempts}); sleeping {wait_for}s",
                 flush=True,
             )
             time.sleep(wait_for)
@@ -746,7 +708,9 @@ def results_agree(a: dict[str, Any], b: dict[str, Any]) -> bool:
 
 
 def fetch_result_for_match(fx: dict[str, Any], now: datetime) -> bool:
-    """Lookup/update result. Returns True if a write was attempted successfully for a due match."""
+    """Lookup/update result via ESPN. Returns True if a write was attempted successfully."""
+    from espn_results import EspnLookupError, lookup_match_result
+
     first_ball = parse_utc(fx["first_ball_utc"])
     if now < first_ball + timedelta(hours=3):
         return False
@@ -757,21 +721,40 @@ def fetch_result_for_match(fx: dict[str, Any], now: datetime) -> bool:
     if existing and existing.get("locked"):
         return False
 
-    raw = gemini_json(build_result_prompt(fx), label=f"result:{fx['match_id']}")
+    try:
+        raw = lookup_match_result(
+            home=str(fx["home"]),
+            away=str(fx["away"]),
+            first_ball_utc=str(fx["first_ball_utc"]),
+            min_overs=MIN_OVERS_DEFAULT,
+        )
+    except EspnLookupError as exc:
+        print(f"[result] {fx['match_id']} ESPN lookup failed: {exc}", flush=True)
+        pending = {
+            "match_id": fx["match_id"],
+            "status": "unavailable",
+            "locked": False,
+            "looked_up_at": iso_z(now),
+            "source": "espn",
+            "notes": str(exc),
+        }
+        if existing and existing.get("status") == "final" and not existing.get("locked"):
+            return True
+        write_json(result_path(fx["match_id"]), pending)
+        return True
+
     parsed = validate_result_payload(raw, fx)
     if parsed.get("status") != "final":
         print(f"[result] {fx['match_id']} not final ({parsed.get('status')})", flush=True)
-        # Still counts as a successful lookup attempt for progress assertion.
         pending = {
             "match_id": fx["match_id"],
             "status": parsed.get("status", "unavailable"),
             "locked": False,
             "looked_up_at": iso_z(now),
-            "source": raw.get("source", ""),
+            "source": raw.get("source", "espn"),
             "notes": raw.get("notes", ""),
         }
         if existing and existing.get("status") == "final" and not existing.get("locked"):
-            # Keep prior provisional final if new lookup is unavailable.
             return True
         write_json(result_path(fx["match_id"]), pending)
         return True
@@ -782,6 +765,7 @@ def fetch_result_for_match(fx: dict[str, Any], now: datetime) -> bool:
     if now >= first_ball + timedelta(hours=RESULT_LOCK_HOURS):
         lock = True
     parsed["locked"] = lock
+    parsed["looked_up_at"] = iso_z(now)
     if existing and existing.get("status") == "final":
         parsed["prior_lookup"] = {
             "home_score": existing.get("home_score"),
@@ -790,7 +774,7 @@ def fetch_result_for_match(fx: dict[str, Any], now: datetime) -> bool:
             "looked_up_at": existing.get("looked_up_at"),
         }
     write_json(result_path(fx["match_id"]), parsed)
-    print(f"[result] wrote {fx['match_id']} locked={lock}", flush=True)
+    print(f"[result] wrote {fx['match_id']} locked={lock} via ESPN", flush=True)
     return True
 
 

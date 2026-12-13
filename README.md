@@ -23,9 +23,9 @@ Each market has its own summary on the scoreboard and its own baselines. A noisy
 A GitHub Actions workflow runs on a fixed schedule during the season. Each run does four things:
 
 1. **Discover / load fixtures.** Prefer the curated `data/fixtures.json`. Discovery may fill gaps, but the published schedule is source of truth.
-2. **Predict.** For each match with first ball in the next lookahead window, Gemini researches form, XI / role news, venue, pitch and weather (including dew), and head-to-head. It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
+2. **Predict.** For each match with first ball in the next lookahead window, Gemini forecasts from known squads/form/venue (no live web search — free-tier Search grounding is unavailable). It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
 3. **Record.** Predictions are append-only JSON under `data/predictions/`. Commit history is the audit trail.
-4. **Score.** Finished matches get results under `data/results/`. The scoreboard (`SCOREBOARD.md`, `docs/index.html`) updates from disk.
+4. **Score.** Finished matches get results from ESPN public scorecards under `data/results/`. The scoreboard (`SCOREBOARD.md`, `docs/index.html`) updates from disk.
 
 The scored forecast for each market is the **latest version made before the first ball**.
 
@@ -59,6 +59,7 @@ These are not optional nice-to-haves. They are the difference between a finished
 .github/workflows/predict.yml   Schedule + fail-loud automation
 .github/workflows/watchdog.yml  Stale-forecast / unscored-result alerts
 src/run.py                      Predict, record, score
+src/espn_results.py             ESPN scorecard scrape (results; free-tier)
 requirements.txt                Pinned dependencies
 data/fixtures.json              Full season fixtures (curated)
 data/predictions/               One file per match, append-only versions
@@ -184,8 +185,8 @@ Optional: repo variable `GEMINI_MODEL` (default `gemini-3.8-flash`).
 
 ## Watching results
 
-1. `SCOREBOARD.md` on GitHub
-2. `docs/index.html` opened locally (self-contained; scoreboard data is embedded so `file://` works; private repos cannot use free GitHub Pages privately)
+1. Live HTML: https://emmaa1009-collab.github.io/BBL-predictor/
+2. `SCOREBOARD.md` on GitHub
 
 Refresh HTML without Gemini:
 
