@@ -339,9 +339,29 @@ def format_context_text(payload: dict[str, Any]) -> str:
     if notes:
         lines.append("Match notes: " + "; ".join(notes))
 
+    if payload.get("xi_locked"):
+        lines.append(
+            "\nOFFICIAL XI LOCKED from cricket.com.au / toss Teams tab "
+            f"(source={payload.get('xi_source')}; ca_fixture_id={payload.get('ca_fixture_id')})."
+        )
+        if payload.get("xi_toss_result"):
+            lines.append(f"Toss: {payload.get('xi_toss_result')}")
+        xi = payload.get("xi") or {}
+        for side in ("home", "away"):
+            names = xi.get(side) or []
+            if names:
+                lines.append(f"XI {side}: " + ", ".join(str(n) for n in names))
+        dfs = xi.get("designated_fielders") or {}
+        if dfs:
+            lines.append("Designated fielders (NOT in playing XI — do not pick):")
+            for team, names in dfs.items():
+                if names:
+                    lines.append(f"  - {team}: " + ", ".join(str(n) for n in names))
+
     squads = payload.get("squads") or {}
     for team, players in squads.items():
-        lines.append(f"\nSQUAD — {team} ({len(players)} listed):")
+        label = "OFFICIAL XI" if payload.get("xi_locked") else "SQUAD"
+        lines.append(f"\n{label} — {team} ({len(players)} listed):")
         for p in players:
             bits = [p["name"]]
             if p.get("role"):
@@ -354,16 +374,27 @@ def format_context_text(payload: dict[str, Any]) -> str:
 
     unavailable = payload.get("unavailable_players") or []
     if unavailable:
-        lines.append("\nUNAVAILABLE / DO NOT PICK for player markets (from preview availability notes):")
+        reason = (
+            "designated fielders / non-XI"
+            if payload.get("xi_locked")
+            else "preview availability notes"
+        )
+        lines.append(f"\nUNAVAILABLE / DO NOT PICK for player markets (from {reason}):")
         for row in unavailable:
             lines.append(f"  - {row.get('name')}: {row.get('evidence')}")
 
     bat_pool = payload.get("batting_pool") or []
     bowl_pool = payload.get("bowling_pool") or []
     if bat_pool:
-        lines.append("\nELIGIBLE top-runs pool (squad minus unavailable): " + ", ".join(bat_pool))
+        bat_label = "official XI" if payload.get("xi_locked") else "squad minus unavailable"
+        lines.append(f"\nELIGIBLE top-runs pool ({bat_label}): " + ", ".join(bat_pool))
     if bowl_pool:
-        lines.append("\nELIGIBLE most-economical pool (bowlers/allrounders minus unavailable): " + ", ".join(bowl_pool))
+        bowl_label = (
+            "official XI bowlers/allrounders"
+            if payload.get("xi_locked")
+            else "bowlers/allrounders minus unavailable"
+        )
+        lines.append(f"\nELIGIBLE most-economical pool ({bowl_label}): " + ", ".join(bowl_pool))
 
     h2h = payload.get("head_to_head") or []
     if h2h:

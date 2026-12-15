@@ -34,6 +34,7 @@ SDK_VERSION = "google-genai==2.34.0"
 DEFAULT_MODEL = "gemini-3.8-flash"
 LOOKAHEAD_HOURS = 12
 MIN_VERSION_GAP_HOURS = 3
+XI_LOCK_MINUTES = 20
 MIN_OVERS_DEFAULT = 2.0
 RESULT_LOCK_HOURS = 24
 GEMINI_RETRY_SECONDS = (20, 45, 90)
@@ -484,15 +485,16 @@ RESEARCH CONTEXT (scraped from public ESPN + Open-Meteo; this is your primary ev
 \"\"\"
 
 Use the research context above for squads / availability, venue, weather, head-to-head, and preview notes.
-Official XIs are typically locked at the toss (~30–45 minutes before the first ball). Before that, use the listed squad / likely XI and say so in reasoning.
+If the research says OFFICIAL XI LOCKED, treat that XI as ground truth for player markets — ignore earlier squad guesses.
+Otherwise official XIs typically lock at the toss (~30 minutes before first ball); use the listed squad / likely XI and say so in reasoning.
 You may use general cricket knowledge only to interpret the research — do not invent availability contradictions.
 
 HARD RULES:
 - If the research or your knowledge shows live or final scorecard stats for THIS match, refuse all markets.
-- NEVER pick anyone listed under UNAVAILABLE / DO NOT PICK.
+- NEVER pick anyone listed under UNAVAILABLE / DO NOT PICK (includes designated fielders).
 - top_runs candidates/pick must come from ELIGIBLE top-runs pool when that pool is present.
 - most_economical candidates/pick must come from ELIGIBLE most-economical pool when that pool is present.
-- Do not invent players. Candidate sets must be named players from the provided squads when squads are present.
+- Do not invent players. Candidate sets must be named players from the provided squads / official XI when present.
 - Prefer refuse over a thin guess.
 - Put weather / pitch / dew conclusions into conditions_notes.
 - One JSON object only. No markdown.
@@ -611,15 +613,82 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
     raise FatalError(f"Gemini API call failed ({label}): {last_exc}")
 
 
-def should_write_new_version(doc: dict[str, Any], first_ball: datetime, now: datetime) -> bool:
+def in_xi_lock_window(first_ball: datetime, now: datetime) -> bool:
+    return first_ball - timedelta(minutes=XI_LOCK_MINUTES) <= now < first_ball
+
+
+def has_xi_locked_version(doc: dict[str, Any]) -> bool:
+    for version in doc.get("versions") or []:
+        if (version.get("research") or {}).get("xi_locked"):
+            return True
+    return False
+
+
+def should_write_new_version(
+    doc: dict[str, Any],
+    first_ball: datetime,
+    now: datetime,
+    *,
+    xi_ready: bool = False,
+    in_xi_window: bool = False,
+) -> bool:
     if now >= first_ball:
         return False
     versions = doc.get("versions") or []
     if not versions:
         return True
+    # Final T-20m pass: only write when an official XI is available and not yet locked.
+    if in_xi_window:
+        return bool(xi_ready) and not has_xi_locked_version(doc)
     latest = max(versions, key=lambda v: parse_utc(v["made_at"]))
     age = now - parse_utc(latest["made_at"])
     return age >= timedelta(hours=MIN_VERSION_GAP_HOURS)
+
+
+def _resolve_official_xi(fx: dict[str, Any], research: dict[str, Any]) -> dict[str, Any] | None:
+    """Prefer cricket.com.au Teams XI; fall back to ESPN starters when published."""
+    from ca_xi import CaXiError, apply_xi_lock, extract_espn_roster_xi, fetch_match_xi
+
+    home = str(fx["home"])
+    away = str(fx["away"])
+    try:
+        xi = fetch_match_xi(
+            home=home,
+            away=away,
+            first_ball_utc=str(fx["first_ball_utc"]),
+            match_number=fx.get("match_number"),
+            fixture_id=fx.get("ca_fixture_id"),
+        )
+        if xi.get("status") == "ready":
+            return apply_xi_lock(research, xi, home=home, away=away)
+        gaps = list(research.get("gaps") or [])
+        gaps.append("cricket.com.au Teams XI still TBA at T-20m check")
+        research["gaps"] = gaps
+        research["xi_status"] = "tba"
+        research["ca_fixture_id"] = xi.get("fixture_id")
+    except CaXiError as exc:
+        gaps = list(research.get("gaps") or [])
+        gaps.append(f"cricket.com.au XI: {exc}")
+        research["gaps"] = gaps
+        research["xi_status"] = "error"
+
+    # ESPN usually only publishes starters after the match starts; still try.
+    try:
+        from espn_results import fetch_summary
+
+        event_id = research.get("espn_event_id")
+        if event_id:
+            summary = fetch_summary(str(event_id))
+            espn_xi = extract_espn_roster_xi(summary)
+            if espn_xi and espn_xi.get("status") == "ready":
+                espn_xi["home"]["team"] = home
+                espn_xi["away"]["team"] = away
+                return apply_xi_lock(research, espn_xi, home=home, away=away)
+    except Exception as exc:  # noqa: BLE001
+        gaps = list(research.get("gaps") or [])
+        gaps.append(f"ESPN roster XI fallback: {exc}")
+        research["gaps"] = gaps
+    return None
 
 
 def predict_match(fx: dict[str, Any], now: datetime) -> bool:
@@ -635,27 +704,62 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
     if not fixture_predictable(fx):
         return False
 
+    xi_window = in_xi_lock_window(first_ball, now)
     doc = load_prediction_doc(fx["match_id"])
-    if not should_write_new_version(doc, first_ball, now):
+
+    # Peek XI availability inside the lock window before deciding to spend a Gemini call.
+    xi_ready = False
+    research: dict[str, Any] | None = None
+    if xi_window:
+        try:
+            research = gather_research_context(
+                home=str(fx["home"]),
+                away=str(fx["away"]),
+                venue=fx.get("venue"),
+                first_ball_utc=str(fx["first_ball_utc"]),
+            )
+        except EspnLookupError as exc:
+            raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
+        locked = _resolve_official_xi(fx, research)
+        if locked is not None:
+            xi_ready = True
+            research = locked
+        elif doc.get("versions") and not should_write_new_version(
+            doc, first_ball, now, xi_ready=False, in_xi_window=True
+        ):
+            print(
+                f"[predict] skip {fx['match_id']} (T-{XI_LOCK_MINUTES}m waiting for official XI)",
+                flush=True,
+            )
+            return False
+
+    if not should_write_new_version(
+        doc, first_ball, now, xi_ready=xi_ready, in_xi_window=xi_window
+    ):
         print(f"[predict] skip {fx['match_id']} (recent version exists)", flush=True)
         return False
 
-    try:
-        research = gather_research_context(
-            home=str(fx["home"]),
-            away=str(fx["away"]),
-            venue=fx.get("venue"),
-            first_ball_utc=str(fx["first_ball_utc"]),
-        )
-    except EspnLookupError as exc:
-        raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
+    if research is None:
+        try:
+            research = gather_research_context(
+                home=str(fx["home"]),
+                away=str(fx["away"]),
+                venue=fx.get("venue"),
+                first_ball_utc=str(fx["first_ball_utc"]),
+            )
+        except EspnLookupError as exc:
+            raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
+    elif xi_window and not xi_ready and not doc.get("versions"):
+        # First card ever, still inside T-20m, XI unpublished — keep squad research.
+        pass
 
     print(
         f"[research] {fx['match_id']} event={research.get('espn_event_id')} "
         f"squads={len(research.get('squads') or {})} "
         f"previews={len(research.get('previews') or [])} "
         f"news={len(research.get('news') or [])} "
-        f"weather={((research.get('weather') or {}).get('status'))}",
+        f"weather={((research.get('weather') or {}).get('status'))} "
+        f"xi_locked={bool(research.get('xi_locked'))}",
         flush=True,
     )
 
@@ -681,6 +785,13 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
             "batting_pool": research.get("batting_pool") or [],
             "bowling_pool": research.get("bowling_pool") or [],
             "weather": research.get("weather") or {},
+            "xi_locked": bool(research.get("xi_locked")),
+            "xi_status": research.get("xi_status"),
+            "xi_source": research.get("xi_source"),
+            "ca_fixture_id": research.get("ca_fixture_id"),
+            "xi_fingerprint": research.get("xi_fingerprint"),
+            "xi_toss_result": research.get("xi_toss_result"),
+            "xi": research.get("xi"),
             "news_headlines": [
                 {"headline": n.get("headline"), "published": n.get("published")}
                 for n in (research.get("news") or [])
@@ -699,7 +810,8 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
     # Append-only: never edit prior versions.
     doc["versions"].append(version)
     save_prediction_doc(doc)
-    print(f"[predict] wrote version for {fx['match_id']}", flush=True)
+    locked_note = " (XI-locked)" if research.get("xi_locked") else ""
+    print(f"[predict] wrote version for {fx['match_id']}{locked_note}", flush=True)
     return True
 
 
@@ -1205,16 +1317,44 @@ def run_pipeline(*, docs_only: bool = False) -> int:
         and now < parse_utc(fx["first_ball_utc"])
         and now + timedelta(hours=LOOKAHEAD_HOURS) >= parse_utc(fx["first_ball_utc"])
     ]
-    needing_first_version = []
+    needing_write = []
     for fx in due_for_predict:
+        first_ball = parse_utc(fx["first_ball_utc"])
         doc = load_prediction_doc(fx["match_id"])
-        if should_write_new_version(doc, parse_utc(fx["first_ball_utc"]), now):
-            needing_first_version.append(fx)
+        xi_window = in_xi_lock_window(first_ball, now)
+        # Outside the XI window, use the version-gap rule. Inside it, predict_match
+        # decides after the live XI scrape (TBA waits must not trip the progress assert).
+        if xi_window:
+            if not has_xi_locked_version(doc):
+                needing_write.append(fx)
+        elif should_write_new_version(doc, first_ball, now):
+            needing_write.append(fx)
 
     written = 0
-    for fx in needing_first_version:
+    xi_waiting = 0
+    for fx in needing_write:
+        first_ball = parse_utc(fx["first_ball_utc"])
+        before_xi = has_xi_locked_version(load_prediction_doc(fx["match_id"]))
         if predict_match(fx, now):
             written += 1
+        elif in_xi_lock_window(first_ball, now) and not before_xi:
+            xi_waiting += 1
+
+    # Progress assert: only fail when a required write still did not land.
+    # Waiting on unpublished toss XI is expected and must not fail the job.
+    still_required = []
+    for fx in needing_write:
+        first_ball = parse_utc(fx["first_ball_utc"])
+        doc = load_prediction_doc(fx["match_id"])
+        if in_xi_lock_window(first_ball, now):
+            if not has_xi_locked_version(doc) and xi_waiting:
+                continue
+            if not has_xi_locked_version(doc):
+                # XI was ready enough to attempt but no version landed.
+                still_required.append(fx)
+            continue
+        if should_write_new_version(doc, first_ball, now):
+            still_required.append(fx)
 
     for fx in fixtures:
         mark_missed_markets(fx, now)
@@ -1235,10 +1375,10 @@ def run_pipeline(*, docs_only: bool = False) -> int:
     write_docs(board)
 
     if inside_season_window(now):
-        if needing_first_version and written == 0:
+        if still_required and written == 0:
             raise FatalError(
                 "Progress assertion failed: matches due in lookahead needed predictions "
-                f"but wrote zero versions ({[f['match_id'] for f in needing_first_version]})"
+                f"but wrote zero versions ({[f['match_id'] for f in still_required]})"
             )
         stale_unscored = []
         for fx in fixtures:
@@ -1260,7 +1400,8 @@ def run_pipeline(*, docs_only: bool = False) -> int:
 
     print(
         f"[run] complete finals_filled={finals_filled} "
-        f"predictions_written={written} result_writes={result_writes}",
+        f"predictions_written={written} xi_waiting={xi_waiting} "
+        f"result_writes={result_writes}",
         flush=True,
     )
     return 0
