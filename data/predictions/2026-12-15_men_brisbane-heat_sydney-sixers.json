@@ -1,0 +1,378 @@
+{
+  "match_id": "2026-12-15_men_brisbane-heat_sydney-sixers",
+  "versions": [
+    {
+      "made_at": "2026-12-15T00:02:14Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-15T08:15:00Z",
+      "venue": "The Gabba, Brisbane",
+      "conditions_notes": "Warm evening at The Gabba with temperatures starting around 27°C and dropping to 25°C. Moderate humidity (68-79%) and breezy conditions with no rain forecast. Gabba typically offers true bounce and pace with good value for shots, though fresh seam movement is expected under lights.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.44,
+          "away_win_prob": 0.56,
+          "predicted_margin": 14,
+          "predicted_winner": "away",
+          "reasoning": "Brisbane Heat suffer from severe bowling absences with Michael Neser and Matt Kuhnemann unavailable due to Test commitments, Xavier Bartlett sidelined by a knee injury, and Tom Curran unavailable for personal reasons. While Marnus Labuschagne and Usman Khawaja bolster their top order, Sydney Sixers present a far more balanced and established bowling group featuring Sean Abbott, Ben Dwarshuis, and Chris Jordan, giving the visitors the edge despite playing at the Gabba."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Josh Philippe",
+            "Tim Seifert",
+            "Oliver Davies",
+            "Usman Khawaja",
+            "Marnus Labuschagne"
+          ],
+          "pick": "Josh Philippe",
+          "probs": {
+            "Josh Philippe": 0.24,
+            "Tim Seifert": 0.18,
+            "Oliver Davies": 0.16,
+            "Usman Khawaja": 0.22,
+            "Marnus Labuschagne": 0.2
+          },
+          "reasoning": "Josh Philippe thrives against pace-on bowling at venues with true bounce like the Gabba. Opening against a depleted Heat pace attack missing Bartlett and Neser gives Philippe prime powerplay scoring opportunities."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Spencer Johnson",
+            "Ben Dwarshuis",
+            "Sean Abbott",
+            "Chris Jordan",
+            "Jack Edwards"
+          ],
+          "pick": "Spencer Johnson",
+          "probs": {
+            "Spencer Johnson": 0.28,
+            "Ben Dwarshuis": 0.22,
+            "Sean Abbott": 0.2,
+            "Chris Jordan": 0.16,
+            "Jack Edwards": 0.14
+          },
+          "reasoning": "Spencer Johnson is in high-level rhythm following Australia's recent white-ball games, and his express left-arm pace combined with steep bounce at his home ground makes him the most difficult bowler to attack across four overs.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-15T00:02:15Z",
+        "espn_event_id": "1545499",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545499",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50765592",
+          "https://content.core.api.espn.com/v1/sports/news/50766528",
+          "https://api.open-meteo.com/v1/forecast?latitude=-27.4858&longitude=153.0381&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-15T07%3A00&end_hour=2026-12-15T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Brisbane Heat": [
+            {
+              "name": "Thomas Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Xavier Bartlett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Curran",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Hearne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Usman Khawaja",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Kuhnemann",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Neser",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oli Patterson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jimmy Peirson",
+              "role": "Wicketkeeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Renshaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Wildermuth",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Sydney Sixers": [
+            {
+              "name": "Sean Abbott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jafer Chohan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Davies",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Davies",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Dwarshuis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Edwards",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Jordan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hayden Kerr",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Kingsell",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Fergus O'Neill",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Philippe",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Rocchiccioli",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Scott",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Seifert",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Shaw",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jordan Silk",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Steven Smith",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-27.4858&longitude=153.0381&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-15T07%3A00&end_hour=2026-12-15T11%3A00&timezone=UTC",
+          "lat": -27.4858,
+          "lon": 153.0381,
+          "hours": [
+            {
+              "time_utc": "2026-12-15T07:00",
+              "temp_c": 28.3,
+              "precip_prob_pct": 0,
+              "humidity_pct": 59,
+              "cloud_cover_pct": 81,
+              "wind_kmh": 13.9
+            },
+            {
+              "time_utc": "2026-12-15T08:00",
+              "temp_c": 26.9,
+              "precip_prob_pct": 0,
+              "humidity_pct": 68,
+              "cloud_cover_pct": 55,
+              "wind_kmh": 14.7
+            },
+            {
+              "time_utc": "2026-12-15T09:00",
+              "temp_c": 25.8,
+              "precip_prob_pct": 0,
+              "humidity_pct": 75,
+              "cloud_cover_pct": 40,
+              "wind_kmh": 13.6
+            },
+            {
+              "time_utc": "2026-12-15T10:00",
+              "temp_c": 25.4,
+              "precip_prob_pct": 0,
+              "humidity_pct": 78,
+              "cloud_cover_pct": 55,
+              "wind_kmh": 13.8
+            },
+            {
+              "time_utc": "2026-12-15T11:00",
+              "temp_c": 25.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 79,
+              "cloud_cover_pct": 27,
+              "wind_kmh": 14.6
+            }
+          ]
+        },
+        "news_headlines": [
+          {
+            "headline": "BBL previews: Eyes on Khawaja for Brisbane Heat, new era for Sydney Sixers",
+            "published": "2026-12-14T04:46:26Z"
+          },
+          {
+            "headline": "BBL sales pitch finds enthusiastic takers at Chepauk",
+            "published": "2026-12-13T03:19:10Z"
+          },
+          {
+            "headline": "Dale Steyn on playing under Glenn Maxwell: 'I said to him, don't you ever talk to me like that again'",
+            "published": "2026-12-14T02:22:10Z"
+          },
+          {
+            "headline": "Maxwell narrows focus on drought-breaking BBL crown",
+            "published": "2026-12-14T06:40:14Z"
+          },
+          {
+            "headline": "BBL previews: Stokes vs Warner to start Strikers, Thunder seasons",
+            "published": "2026-12-14T20:03:37Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "BBL previews: Eyes on Khawaja for Brisbane Heat, new era for Sydney Sixers",
+            "published": "2026-12-14T04:46:26Z"
+          },
+          {
+            "headline": "BBL sales pitch finds enthusiastic takers at Chepauk",
+            "published": "2026-12-13T03:19:10Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Brisbane Heat",
+  "away": "Sydney Sixers"
+}

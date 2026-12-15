@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T16:39:59Z",
+  "generated_at": "2026-12-15T00:03:20Z",
   "markets": {
     "winner": {
       "n": 1,
@@ -143,7 +143,59 @@
       "first_ball_utc": "2026-12-15T08:15:00Z",
       "venue": "The Gabba, Brisbane",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-15T00:02:14Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.44,
+            "away_win_prob": 0.56,
+            "predicted_margin": 14,
+            "predicted_winner": "away",
+            "reasoning": "Brisbane Heat suffer from severe bowling absences with Michael Neser and Matt Kuhnemann unavailable due to Test commitments, Xavier Bartlett sidelined by a knee injury, and Tom Curran unavailable for personal reasons. While Marnus Labuschagne and Usman Khawaja bolster their top order, Sydney Sixers present a far more balanced and established bowling group featuring Sean Abbott, Ben Dwarshuis, and Chris Jordan, giving the visitors the edge despite playing at the Gabba."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Josh Philippe",
+              "Tim Seifert",
+              "Oliver Davies",
+              "Usman Khawaja",
+              "Marnus Labuschagne"
+            ],
+            "pick": "Josh Philippe",
+            "probs": {
+              "Josh Philippe": 0.24,
+              "Tim Seifert": 0.18,
+              "Oliver Davies": 0.16,
+              "Usman Khawaja": 0.22,
+              "Marnus Labuschagne": 0.2
+            },
+            "reasoning": "Josh Philippe thrives against pace-on bowling at venues with true bounce like the Gabba. Opening against a depleted Heat pace attack missing Bartlett and Neser gives Philippe prime powerplay scoring opportunities."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Spencer Johnson",
+              "Ben Dwarshuis",
+              "Sean Abbott",
+              "Chris Jordan",
+              "Jack Edwards"
+            ],
+            "pick": "Spencer Johnson",
+            "probs": {
+              "Spencer Johnson": 0.28,
+              "Ben Dwarshuis": 0.22,
+              "Sean Abbott": 0.2,
+              "Chris Jordan": 0.16,
+              "Jack Edwards": 0.14
+            },
+            "reasoning": "Spencer Johnson is in high-level rhythm following Australia's recent white-ball games, and his express left-arm pace combined with steep bounce at his home ground makes him the most difficult bowler to attack across four overs.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
