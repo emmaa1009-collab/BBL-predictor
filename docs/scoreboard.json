@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:10:40Z",
+  "generated_at": "2026-12-15T21:15:31Z",
   "markets": {
     "winner": {
       "n": 2,
@@ -245,7 +245,55 @@
       "first_ball_utc": "2026-12-16T08:15:00Z",
       "venue": "Corroboree Group Oval Manuka, Canberra",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-15T21:11:03Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.53,
+            "away_win_prob": 0.47,
+            "predicted_margin": 8,
+            "predicted_winner": "home",
+            "reasoning": "Sydney Thunder boast a well-balanced lineup with David Warner anchoring the top order and Trent Boult spearheading an experienced bowling attack alongside Chris Green and Tanveer Sangha. Adelaide Strikers carry formidable top-end star power in Ben Stokes and Matthew Short, but absences in their middle order (Liam Scott and Alex Carey unavailable) leave them slightly thinner on depth."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "David Warner",
+              "Matthew Short",
+              "Ben Stokes",
+              "Cameron Bancroft"
+            ],
+            "pick": "David Warner",
+            "probs": {
+              "David Warner": 0.32,
+              "Matthew Short": 0.28,
+              "Ben Stokes": 0.23,
+              "Cameron Bancroft": 0.17
+            },
+            "reasoning": "David Warner was dominant in BBL|15 (averaging over 80) and has had focused match prep leading into the tournament. Opening the innings on a true Canberra surface gives him the prime opportunity to compile a match-high score ahead of Short and Stokes."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Chris Green",
+              "Trent Boult",
+              "Tanveer Sangha",
+              "Nathan McAndrew"
+            ],
+            "pick": "Chris Green",
+            "probs": {
+              "Chris Green": 0.34,
+              "Trent Boult": 0.22,
+              "Tanveer Sangha": 0.26,
+              "Nathan McAndrew": 0.18
+            },
+            "reasoning": "Chris Green's darting flatter off-spin and regular use in early defensive phases make him exceptionally difficult to score heavily against, maintaining one of the lowest economy rates in the league across recent seasons.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
