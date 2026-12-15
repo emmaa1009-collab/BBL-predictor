@@ -985,6 +985,80 @@ def fetch_result_for_match(fx: dict[str, Any], now: datetime) -> bool:
     return True
 
 
+def format_actual_top_runs(block: dict[str, Any] | None) -> str:
+    """e.g. 'Josh Philippe 94' or 'Bracewell / Turner 63'."""
+    if not isinstance(block, dict):
+        return ""
+    runs = block.get("runs")
+    runs_s = f" {int(runs)}" if isinstance(runs, (int, float)) else ""
+    if "tied_players" in block:
+        names = " / ".join(str(p) for p in (block.get("tied_players") or []) if p)
+        return f"{names}{runs_s}".strip()
+    player = str(block.get("player") or "").strip()
+    if not player:
+        return ""
+    return f"{player}{runs_s}".strip()
+
+
+def format_actual_most_economical(block: dict[str, Any] | None) -> str:
+    """e.g. 'Joel Davies 4.00 (2.0 ov)'."""
+    if not isinstance(block, dict):
+        return ""
+    economy = block.get("economy")
+    overs = block.get("overs")
+    bits: list[str] = []
+    if isinstance(economy, (int, float)):
+        bits.append(f"{float(economy):.2f}")
+    if isinstance(overs, (int, float)):
+        bits.append(f"({float(overs):g} ov)")
+    stats = " ".join(bits)
+    if "tied_players" in block:
+        names = " / ".join(str(p) for p in (block.get("tied_players") or []) if p)
+        return f"{names} {stats}".strip()
+    player = str(block.get("player") or "").strip()
+    if not player:
+        return ""
+    return f"{player} {stats}".strip()
+
+
+def format_player_market_cell(
+    market: dict[str, Any] | None,
+    result_block: dict[str, Any] | None,
+    *,
+    kind: str,
+    score: dict[str, Any] | None = None,
+) -> str:
+    """Prediction pick, and on miss (or half) the actual winner + figure."""
+    market = market or {}
+    if market.get("status") == "ok":
+        pick = str(market.get("pick") or "").strip() or "—"
+    else:
+        pick = str(market.get("status") or "pending")
+
+    if kind == "top_runs":
+        actual = format_actual_top_runs(result_block)
+    else:
+        actual = format_actual_most_economical(result_block)
+
+    hit = None if not isinstance(score, dict) else score.get("hit")
+    if actual and isinstance(hit, (int, float)) and float(hit) < 1.0:
+        return f"{pick} → {actual}"
+    if actual and isinstance(hit, (int, float)) and float(hit) >= 1.0:
+        # Hit: still show the figure so the board carries the scoreline.
+        if kind == "top_runs":
+            runs = (result_block or {}).get("runs")
+            if isinstance(runs, (int, float)):
+                return f"{pick} {int(runs)}"
+        else:
+            economy = (result_block or {}).get("economy")
+            overs = (result_block or {}).get("overs")
+            extra = f" {float(economy):.2f}" if isinstance(economy, (int, float)) else ""
+            if isinstance(overs, (int, float)):
+                extra += f" ({float(overs):g} ov)"
+            return f"{pick}{extra}".strip()
+    return pick
+
+
 def player_hit(pick: str, result_block: dict[str, Any]) -> float | None:
     if not pick or not result_block:
         return None
@@ -1262,10 +1336,18 @@ def render_scoreboard_md(board: dict[str, Any]) -> str:
             )
         else:
             result_cell = result.get("status") or "—"
-        top = markets_p.get("top_runs") or {}
-        econ = markets_p.get("most_economical") or {}
-        top_cell = top.get("pick") if top.get("status") == "ok" else (top.get("status") or "pending")
-        econ_cell = econ.get("pick") if econ.get("status") == "ok" else (econ.get("status") or "pending")
+        top_cell = format_player_market_cell(
+            markets_p.get("top_runs"),
+            result.get("top_runs") if result.get("status") == "final" else None,
+            kind="top_runs",
+            score=row.get("score_top_runs"),
+        )
+        econ_cell = format_player_market_cell(
+            markets_p.get("most_economical"),
+            result.get("most_economical") if result.get("status") == "final" else None,
+            kind="most_economical",
+            score=row.get("score_most_economical"),
+        )
         lines.append(
             f"| {row.get('match_number') or ''} | {match_name} | {row.get('venue') or 'TBA'} | "
             f"{row.get('first_ball_utc')} | {winner_cell} | {top_cell} | {econ_cell} | {result_cell} |"

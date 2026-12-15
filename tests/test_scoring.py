@@ -13,6 +13,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from run import (  # noqa: E402
     apply_finals_update,
     finals_needs_fill,
+    format_actual_most_economical,
+    format_actual_top_runs,
+    format_player_market_cell,
     normalize_team_name,
     player_hit,
     score_player_market,
@@ -82,6 +85,38 @@ class ScoringTests(unittest.TestCase):
         scored = score_player_market(market, {"tied_players": ["A", "B"], "runs": 50})
         assert scored is not None
         self.assertEqual(scored["hit"], 0.5)
+
+    def test_format_actual_player_markets(self) -> None:
+        self.assertEqual(
+            format_actual_top_runs({"player": "Josh Philippe", "runs": 94}),
+            "Josh Philippe 94",
+        )
+        self.assertEqual(
+            format_actual_top_runs(
+                {"tied_players": ["Michael Bracewell", "Ashton Turner"], "runs": 63}
+            ),
+            "Michael Bracewell / Ashton Turner 63",
+        )
+        self.assertEqual(
+            format_actual_most_economical(
+                {"player": "Joel Davies", "economy": 4.0, "overs": 2.0}
+            ),
+            "Joel Davies 4.00 (2 ov)",
+        )
+        miss_cell = format_player_market_cell(
+            {"status": "ok", "pick": "Matthew Kuhnemann"},
+            {"player": "Joel Davies", "economy": 4.0, "overs": 2.0},
+            kind="most_economical",
+            score={"hit": 0.0},
+        )
+        self.assertEqual(miss_cell, "Matthew Kuhnemann → Joel Davies 4.00 (2 ov)")
+        hit_cell = format_player_market_cell(
+            {"status": "ok", "pick": "Josh Philippe"},
+            {"player": "Josh Philippe", "runs": 94},
+            kind="top_runs",
+            score={"hit": 1.0},
+        )
+        self.assertEqual(hit_cell, "Josh Philippe 94")
 
     def test_finals_fill_blanks_only(self) -> None:
         fx = {

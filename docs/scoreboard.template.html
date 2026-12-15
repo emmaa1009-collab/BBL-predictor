@@ -254,6 +254,27 @@
       return TEAM_META[row.home]?.color || "#2a3a32";
     }
 
+    function actualTopRuns(block) {
+      if (!block) return "";
+      const runs = block.runs != null ? ` (${block.runs})` : "";
+      if (Array.isArray(block.tied_players) && block.tied_players.length) {
+        return `${block.tied_players.join(" / ")}${runs}`;
+      }
+      return block.player ? `${block.player}${runs}` : "";
+    }
+
+    function actualMostEconomical(block) {
+      if (!block) return "";
+      const econ = block.economy != null ? Number(block.economy).toFixed(2) : "";
+      const overs = block.overs != null ? `${Number(block.overs)} ov` : "";
+      const stats = [econ, overs].filter(Boolean).join(" · ");
+      const who = Array.isArray(block.tied_players) && block.tied_players.length
+        ? block.tied_players.join(" / ")
+        : (block.player || "");
+      if (!who) return "";
+      return stats ? `${who} ${stats}` : who;
+    }
+
     function marketBlock(label, market, row, score) {
       if (!market) {
         return `<article class="market pending"><div class="label">${label}</div><div class="value">Pending</div><div class="detail">Opens 12h before first ball</div></article>`;
@@ -276,6 +297,17 @@
         detail = label === "Most economical" && market.min_overs != null
           ? `Min ${market.min_overs} overs`
           : "";
+        const result = row.result || {};
+        if (result.status === "final") {
+          const actual = label === "Top runs"
+            ? actualTopRuns(result.top_runs)
+            : actualMostEconomical(result.most_economical);
+          if (actual && score && typeof score.hit === "number" && score.hit < 1) {
+            detail = `Actual: ${actual}`;
+          } else if (actual && score && typeof score.hit === "number" && score.hit >= 1) {
+            detail = actual;
+          }
+        }
       }
 
       let klass = "ok";
@@ -297,10 +329,17 @@
       }
       const winnerName = sideName(row, result.winner);
       const winnerColor = TEAM_META[winnerName]?.color || "var(--accent)";
+      const top = actualTopRuns(result.top_runs);
+      const econ = actualMostEconomical(result.most_economical);
+      const playerBits = [
+        top ? `Top runs ${top}` : "",
+        econ ? `Best econ ${econ}` : "",
+      ].filter(Boolean).join(" · ");
       return `<div class="result-banner" style="border-color: color-mix(in srgb, ${winnerColor} 45%, transparent)">
         <span class="score" style="color:${winnerColor}">${row.home || "Home"} ${result.home_score} – ${result.away_score} ${row.away || "Away"}</span>
         <span class="pill win">${winnerName} won</span>
         <span>Margin ${result.margin}</span>
+        ${playerBits ? `<span>${playerBits}</span>` : ""}
       </div>`;
     }
 
