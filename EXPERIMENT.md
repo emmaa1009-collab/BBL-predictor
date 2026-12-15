@@ -26,6 +26,8 @@
 - **2026-12-12** — Opening match (`melbourne-renegades` vs `perth-scorchers`) entered the 12h window; scheduled predict failed with Gemini `429 RESOURCE_EXHAUSTED` on `gemini-2.5-flash` + Google Search. Watchdog correctly alerted (no pre-first-ball winner card). Interim mitigation: default model moved to `gemini-3.8-flash`, retries + no-search fallback, extra 19:00 AEDT cron. Match 1 card was written without Search.
 - **2026-12-13** — Result lookups via Gemini Search kept 429’ing; no-search fallback falsely treated Dec 2026 as “future” → `unavailable`. Manual ESPN lock recorded Scorchers win. Durable free-tier fix: disable Gemini Search entirely; results via ESPN scrape.
 - **2026-12-13 (later)** — Model-only predict (no scraped evidence) rejected as near coin-flip. Replaced with scrape-then-prompt research context (ESPN + Open-Meteo) before Gemini.
+- **2026-12-15** — Heat vs Sixers scored version picked **Matthew Kuhnemann** for most economical; he did not play (Test call-up). Root cause: later research refresh dropped the match preview and kept him in the full squad list with no unavailable filter. Mitigation: derive unavailable players from preview text, expose eligible batting/bowling pools in the prompt, reject cards that pick unavailable / out-of-pool players.
+- **2026-12-15/16** — Heat result first ESPN write failed (`No eligible bowling figures` — scorecard HTML not yet parseable); later scrape succeeds. Morning predict `2026-12-16` Thunder/Strikers failed hard on Gemini `503 UNAVAILABLE` (high demand) because retries only covered quota/429. Mitigation: retry 503/high-demand/transient errors.
 
 ## Missed markets
 

@@ -358,10 +358,24 @@ def normalize_probs(probs: dict[str, float]) -> dict[str, float]:
     return {k: v / total for k, v in cleaned.items()}
 
 
+def _research_constraints(version: dict[str, Any]) -> tuple[set[str], set[str], set[str]]:
+    research = version.get("research") or {}
+    unavailable = {
+        str(row.get("name") or "").strip()
+        for row in (research.get("unavailable_players") or [])
+        if str(row.get("name") or "").strip()
+    }
+    bat_pool = {str(n).strip() for n in (research.get("batting_pool") or []) if str(n).strip()}
+    bowl_pool = {str(n).strip() for n in (research.get("bowling_pool") or []) if str(n).strip()}
+    return unavailable, bat_pool, bowl_pool
+
+
 def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> dict[str, Any]:
     markets = version.get("markets")
     if not isinstance(markets, dict):
         raise FatalError("Prediction missing markets object")
+
+    unavailable, bat_pool, bowl_pool = _research_constraints(version)
 
     winner = markets.get("winner")
     if not isinstance(winner, dict):
@@ -407,6 +421,18 @@ def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> 
             pick = str(market.get("pick", "")).strip()
             if pick not in candidates:
                 raise FatalError(f"{key} pick not in candidate set")
+            banned = [n for n in candidates + [pick] if n in unavailable]
+            if banned:
+                raise FatalError(
+                    f"{key} includes unavailable player(s) from research: {banned}"
+                )
+            pool = bat_pool if key == "top_runs" else bowl_pool
+            if pool:
+                outside = [n for n in candidates + [pick] if n not in pool]
+                if outside:
+                    raise FatalError(
+                        f"{key} players not in eligible research pool: {outside}"
+                    )
             raw_probs = market.get("probs") or {c: 1.0 for c in candidates}
             if not isinstance(raw_probs, dict):
                 raise FatalError(f"{key} probs must be an object")
@@ -463,6 +489,9 @@ You may use general cricket knowledge only to interpret the research — do not 
 
 HARD RULES:
 - If the research or your knowledge shows live or final scorecard stats for THIS match, refuse all markets.
+- NEVER pick anyone listed under UNAVAILABLE / DO NOT PICK.
+- top_runs candidates/pick must come from ELIGIBLE top-runs pool when that pool is present.
+- most_economical candidates/pick must come from ELIGIBLE most-economical pool when that pool is present.
 - Do not invent players. Candidate sets must be named players from the provided squads when squads are present.
 - Prefer refuse over a thin guess.
 - Put weather / pitch / dew conclusions into conditions_notes.
@@ -503,9 +532,24 @@ Return JSON with this shape:
 """
 
 
-def _is_quota_error(exc: BaseException) -> bool:
+def _is_retryable_gemini_error(exc: BaseException) -> bool:
     text = str(exc).lower()
-    return "429" in text or "resource_exhausted" in text or "quota" in text
+    return any(
+        token in text
+        for token in (
+            "429",
+            "resource_exhausted",
+            "quota",
+            "503",
+            "unavailable",
+            "high demand",
+            "temporarily",
+            "try again later",
+            "deadline exceeded",
+            "502",
+            "504",
+        )
+    )
 
 
 def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
@@ -552,14 +596,14 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
             raise
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
-            if not _is_quota_error(exc):
+            if not _is_retryable_gemini_error(exc):
                 raise FatalError(f"Gemini API call failed ({label}): {exc}") from exc
             if attempt >= attempts:
                 break
             wait_for = GEMINI_RETRY_SECONDS[min(attempt - 1, len(GEMINI_RETRY_SECONDS) - 1)]
             print(
-                f"[gemini] {label} quota/rate-limit "
-                f"(attempt {attempt}/{attempts}); sleeping {wait_for}s",
+                f"[gemini] {label} transient error "
+                f"(attempt {attempt}/{attempts}); sleeping {wait_for}s: {exc}",
                 flush=True,
             )
             time.sleep(wait_for)
@@ -633,6 +677,9 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
             "sources": research.get("sources") or [],
             "gaps": research.get("gaps") or [],
             "squads": research.get("squads") or {},
+            "unavailable_players": research.get("unavailable_players") or [],
+            "batting_pool": research.get("batting_pool") or [],
+            "bowling_pool": research.get("bowling_pool") or [],
             "weather": research.get("weather") or {},
             "news_headlines": [
                 {"headline": n.get("headline"), "published": n.get("published")}

@@ -184,34 +184,126 @@ def fetch_league_news() -> list[dict[str, str]]:
     return articles
 
 
-def relevant_news(articles: list[dict[str, str]], home: str, away: str, *, limit: int = 6) -> list[dict[str, str]]:
-    needles = [normalize_team(home), normalize_team(away), "bbl", "big bash"]
+def relevant_news(articles: list[dict[str, str]], home: str, away: str, *, limit: int = 8) -> list[dict[str, str]]:
+    home_n = normalize_team(home)
+    away_n = normalize_team(away)
+    home_short = home_n.replace("brisbane ", "").replace("sydney ", "").replace("melbourne ", "").replace("perth ", "").replace("adelaide ", "").replace("hobart ", "")
+    away_short = away_n.replace("brisbane ", "").replace("sydney ", "").replace("melbourne ", "").replace("perth ", "").replace("adelaide ", "").replace("hobart ", "")
     scored: list[tuple[int, dict[str, str]]] = []
     for art in articles:
         blob = normalize_team(f"{art.get('headline','')} {art.get('description','')}")
         score = 0
-        if normalize_team(home) in blob:
+        if home_n in blob:
+            score += 4
+        elif home_short and home_short in blob:
+            score += 2
+        if away_n in blob:
+            score += 4
+        elif away_short and away_short in blob:
+            score += 2
+        if "preview" in blob:
             score += 3
-        if normalize_team(away) in blob:
-            score += 3
+        if "availability" in blob or "squad" in blob:
+            score += 1
         if "bbl" in blob or "big bash" in blob:
             score += 1
+        # Deprioritize articles that only mention unrelated BBL clubs.
         if score:
             scored.append((score, art))
     scored.sort(key=lambda x: (-x[0], x[1].get("published") or ""), reverse=False)
     scored.sort(key=lambda x: -x[0])
-    # Prefer match-specific, then recent BBL.
-    out = [a for _, a in scored[:limit]]
-    if len(out) < limit:
-        for art in articles:
-            if art in out:
-                continue
-            blob = normalize_team(f"{art.get('headline','')} {art.get('description','')}")
-            if any(n in blob for n in needles):
-                out.append(art)
-            if len(out) >= limit:
-                break
-    return out[:limit]
+    return [a for _, a in scored[:limit]]
+
+
+def all_squad_players(squads: dict[str, list[dict[str, str]]]) -> list[dict[str, str]]:
+    players: list[dict[str, str]] = []
+    for team, rows in squads.items():
+        for row in rows:
+            players.append({**row, "team": team})
+    return players
+
+
+def _unique_surname_map(players: list[dict[str, str]]) -> dict[str, str]:
+    counts: dict[str, int] = {}
+    surnames: dict[str, str] = {}
+    for p in players:
+        name = p.get("name") or ""
+        parts = name.split()
+        if len(parts) < 2:
+            continue
+        sur = normalize_team(parts[-1])
+        counts[sur] = counts.get(sur, 0) + 1
+        surnames[sur] = name
+    return {sur: full for sur, full in surnames.items() if counts.get(sur) == 1}
+
+
+_UNAVAIL_HINT = re.compile(
+    r"(miss(?:es|ing|ed)?|ruled out|unavailable|absent|sidelined|out of|won't be|"
+    r"will not be|test (?:duty|squad|call[- ]?up)|ruled him out|family commitments|"
+    r"knee injury|stress fracture|calf|hamstring)",
+    re.I,
+)
+
+
+def derive_unavailable_players(
+    squads: dict[str, list[dict[str, str]]],
+    previews: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    """Heuristic: flag squad players mentioned near unavailability language in previews."""
+    players = all_squad_players(squads)
+    if not players:
+        return []
+    surname_map = _unique_surname_map(players)
+    full_names = sorted({p["name"] for p in players if p.get("name")}, key=len, reverse=True)
+    found: dict[str, str] = {}
+    for prev in previews:
+        text = prev.get("text") or ""
+        if not text:
+            continue
+        # Scan windows around unavailability hints.
+        for match in _UNAVAIL_HINT.finditer(text):
+            start = max(0, match.start() - 140)
+            end = min(len(text), match.end() + 140)
+            window = text[start:end]
+            window_n = normalize_team(window)
+            hit = None
+            for full in full_names:
+                if normalize_team(full) in window_n:
+                    hit = full
+                    break
+            if not hit:
+                for sur, full in surname_map.items():
+                    if re.search(rf"\b{re.escape(sur)}\b", window_n):
+                        hit = full
+                        break
+            if hit and hit not in found:
+                found[hit] = window.strip()
+    return [{"name": name, "evidence": evidence[:220]} for name, evidence in found.items()]
+
+
+def bowling_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
+    pool: list[str] = []
+    for p in all_squad_players(squads):
+        name = p.get("name") or ""
+        role = normalize_team(p.get("role") or "")
+        if not name or name in unavailable:
+            continue
+        if "bowl" in role or "allround" in role:
+            pool.append(name)
+    return pool
+
+
+def batting_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
+    pool: list[str] = []
+    for p in all_squad_players(squads):
+        name = p.get("name") or ""
+        role = normalize_team(p.get("role") or "")
+        if not name or name in unavailable:
+            continue
+        if "bowl" in role and "allround" not in role and "bat" not in role and "keep" not in role:
+            continue
+        pool.append(name)
+    return pool
 
 
 def fetch_story_text(article_id: str, *, max_chars: int = 4500) -> dict[str, str]:
@@ -259,6 +351,19 @@ def format_context_text(payload: dict[str, Any]) -> str:
             if p.get("keeper") == "yes":
                 bits.append("keeper")
             lines.append("  - " + " | ".join(bits))
+
+    unavailable = payload.get("unavailable_players") or []
+    if unavailable:
+        lines.append("\nUNAVAILABLE / DO NOT PICK for player markets (from preview availability notes):")
+        for row in unavailable:
+            lines.append(f"  - {row.get('name')}: {row.get('evidence')}")
+
+    bat_pool = payload.get("batting_pool") or []
+    bowl_pool = payload.get("bowling_pool") or []
+    if bat_pool:
+        lines.append("\nELIGIBLE top-runs pool (squad minus unavailable): " + ", ".join(bat_pool))
+    if bowl_pool:
+        lines.append("\nELIGIBLE most-economical pool (bowlers/allrounders minus unavailable): " + ", ".join(bowl_pool))
 
     h2h = payload.get("head_to_head") or []
     if h2h:
@@ -335,10 +440,22 @@ def gather_research_context(
         all_news = fetch_league_news()
         sources.append(f"https://site.api.espn.com/apis/site/v2/sports/cricket/{ESPN_LEAGUE_ID}/news")
         news = relevant_news(all_news, home, away)
-        for art in news[:2]:
+        # Prefer match-specific / preview articles for full text (availability lives there).
+        preview_candidates = [
+            a
+            for a in news
+            if "preview" in normalize_team(a.get("headline") or "")
+            or normalize_team(home).split()[-1] in normalize_team(a.get("headline") or "")
+            or normalize_team(away).split()[-1] in normalize_team(a.get("headline") or "")
+        ]
+        if not preview_candidates:
+            preview_candidates = news[:3]
+        seen_ids: set[str] = set()
+        for art in preview_candidates[:3]:
             aid = art.get("id") or ""
-            if not aid:
+            if not aid or aid in seen_ids:
                 continue
+            seen_ids.add(aid)
             try:
                 prev = fetch_story_text(aid)
                 if prev.get("text"):
@@ -355,6 +472,11 @@ def gather_research_context(
     elif weather.get("status") != "ok":
         gaps.append(f"weather: {weather.get('reason')}")
 
+    unavailable = derive_unavailable_players(squads, previews)
+    unavailable_names = {u["name"] for u in unavailable}
+    bat_pool = batting_pool(squads, unavailable_names)
+    bowl_pool = bowling_pool(squads, unavailable_names)
+
     payload: dict[str, Any] = {
         "gathered_at": iso_z(utc_now()),
         "espn_event_id": event_id,
@@ -365,6 +487,9 @@ def gather_research_context(
         },
         "notes": notes,
         "squads": squads,
+        "unavailable_players": unavailable,
+        "batting_pool": bat_pool,
+        "bowling_pool": bowl_pool,
         "head_to_head": h2h,
         "news": news,
         "previews": previews,

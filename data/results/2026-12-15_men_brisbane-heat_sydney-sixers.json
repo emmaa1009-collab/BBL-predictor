@@ -1,8 +1,21 @@
 {
+  "status": "final",
+  "home_score": 169,
+  "away_score": 225,
+  "winner": "away",
+  "margin": 56,
+  "top_runs": {
+    "player": "Josh Philippe",
+    "runs": 94
+  },
+  "most_economical": {
+    "player": "Joel Davies",
+    "economy": 4.0,
+    "overs": 2.0
+  },
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545499",
+  "notes": "Sixers won by 56 runs",
   "match_id": "2026-12-15_men_brisbane-heat_sydney-sixers",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-15T15:12:39Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "locked": true,
+  "looked_up_at": "2026-12-15T21:10:40Z"
 }

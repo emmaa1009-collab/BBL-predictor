@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-15T15:12:40Z",
+  "generated_at": "2026-12-15T21:10:40Z",
   "markets": {
     "winner": {
-      "n": 1,
+      "n": 2,
       "hit_rate": 1.0,
-      "brier": 0.19359999999999997,
-      "margin_mae": 10.0,
+      "brier": 0.21199999999999997,
+      "margin_mae": 29.0,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 1,
-      "hit_rate": 0.0,
-      "brier": 0.9554,
+      "n": 2,
+      "hit_rate": 0.5,
+      "brier": 0.8057,
       "missed": 0
     },
     "most_economical": {
-      "n": 1,
+      "n": 2,
       "hit_rate": 0.0,
       "brier": null,
       "missed": 0
@@ -196,13 +196,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.2304,
+        "margin_error": 48,
+        "predicted_winner": "away",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 1.0,
+        "pick": "Josh Philippe",
+        "brier": 0.6559999999999999
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Matthew Kuhnemann",
+        "brier": null
+      },
       "result": {
+        "status": "final",
+        "home_score": 169,
+        "away_score": 225,
+        "winner": "away",
+        "margin": 56,
+        "top_runs": {
+          "player": "Josh Philippe",
+          "runs": 94
+        },
+        "most_economical": {
+          "player": "Joel Davies",
+          "economy": 4.0,
+          "overs": 2.0
+        },
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545499",
+        "notes": "Sixers won by 56 runs",
         "match_id": "2026-12-15_men_brisbane-heat_sydney-sixers",
-        "status": "unavailable",
-        "locked": false,
-        "looked_up_at": "2026-12-15T15:12:39Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "locked": true,
+        "looked_up_at": "2026-12-15T21:10:40Z"
       }
     },
     {

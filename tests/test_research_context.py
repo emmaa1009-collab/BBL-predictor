@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from research_context import (  # noqa: E402
+    bowling_pool,
+    derive_unavailable_players,
     extract_h2h,
     extract_squads,
     format_context_text,
@@ -78,9 +80,40 @@ class ResearchContextTests(unittest.TestCase):
                 "description": "Khawaja and Edwards",
                 "published": "2026-12-13T08:00:00Z",
             },
+            {
+                "id": "3",
+                "headline": "Maxwell narrows focus on drought-breaking BBL crown",
+                "description": "Stars skipper",
+                "published": "2026-12-14T06:40:14Z",
+            },
         ]
         picked = relevant_news(articles, "Brisbane Heat", "Sydney Sixers", limit=2)
         self.assertEqual(picked[0]["id"], "2")
+        self.assertNotEqual(picked[0]["id"], "3")
+
+    def test_derive_unavailable_and_bowling_pool(self) -> None:
+        squads = {
+            "Brisbane Heat": [
+                {"name": "Matthew Kuhnemann", "role": "Bowler", "captain": "no", "keeper": "no"},
+                {"name": "Spencer Johnson", "role": "Bowler", "captain": "no", "keeper": "no"},
+                {"name": "Usman Khawaja", "role": "Top-order batter", "captain": "no", "keeper": "no"},
+            ]
+        }
+        previews = [
+            {
+                "headline": "preview",
+                "text": (
+                    "Availability issues Heat will be impacted with Neser part of the New Zealand "
+                    "Test squad. Matt Kuhnemann's call up to the Test squad is a curveball for Heat."
+                ),
+            }
+        ]
+        unavailable = derive_unavailable_players(squads, previews)
+        names = {u["name"] for u in unavailable}
+        self.assertIn("Matthew Kuhnemann", names)
+        pool = bowling_pool(squads, names)
+        self.assertIn("Spencer Johnson", pool)
+        self.assertNotIn("Matthew Kuhnemann", pool)
 
     def test_format_context_includes_sections(self) -> None:
         text = format_context_text(
