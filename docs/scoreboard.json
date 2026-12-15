@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:03:20Z",
+  "generated_at": "2026-12-15T05:17:09Z",
   "markets": {
     "winner": {
       "n": 1,
@@ -144,54 +144,54 @@
       "venue": "The Gabba, Brisbane",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-15T00:02:14Z",
+        "made_at": "2026-12-15T05:15:39Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.44,
-            "away_win_prob": 0.56,
-            "predicted_margin": 14,
+            "home_win_prob": 0.48,
+            "away_win_prob": 0.52,
+            "predicted_margin": 8,
             "predicted_winner": "away",
-            "reasoning": "Brisbane Heat suffer from severe bowling absences with Michael Neser and Matt Kuhnemann unavailable due to Test commitments, Xavier Bartlett sidelined by a knee injury, and Tom Curran unavailable for personal reasons. While Marnus Labuschagne and Usman Khawaja bolster their top order, Sydney Sixers present a far more balanced and established bowling group featuring Sean Abbott, Ben Dwarshuis, and Chris Jordan, giving the visitors the edge despite playing at the Gabba."
+            "reasoning": "Sydney Sixers hold a strong recent head-to-head advantage, having won three of the last four completed clashes between the sides. Their dependable core of Philippe, Seifert, Silk, Abbott, and Dwarshuis gives them consistent balance in both powerplay execution and death overs."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "Josh Philippe",
+              "Matt Renshaw",
               "Tim Seifert",
-              "Oliver Davies",
-              "Usman Khawaja",
-              "Marnus Labuschagne"
+              "Tim Robinson",
+              "Jordan Silk"
             ],
             "pick": "Josh Philippe",
             "probs": {
-              "Josh Philippe": 0.24,
-              "Tim Seifert": 0.18,
-              "Oliver Davies": 0.16,
-              "Usman Khawaja": 0.22,
-              "Marnus Labuschagne": 0.2
+              "Josh Philippe": 0.28,
+              "Matt Renshaw": 0.24,
+              "Tim Seifert": 0.2,
+              "Tim Robinson": 0.16,
+              "Jordan Silk": 0.12
             },
-            "reasoning": "Josh Philippe thrives against pace-on bowling at venues with true bounce like the Gabba. Opening against a depleted Heat pace attack missing Bartlett and Neser gives Philippe prime powerplay scoring opportunities."
+            "reasoning": "Josh Philippe opens the batting for the Sixers and enjoys the hard, true Gabba surface, allowing him to maximise the powerplay fielding restrictions against the new ball."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
+              "Matthew Kuhnemann",
               "Spencer Johnson",
               "Ben Dwarshuis",
               "Sean Abbott",
-              "Chris Jordan",
-              "Jack Edwards"
+              "Xavier Bartlett"
             ],
-            "pick": "Spencer Johnson",
+            "pick": "Matthew Kuhnemann",
             "probs": {
-              "Spencer Johnson": 0.28,
-              "Ben Dwarshuis": 0.22,
-              "Sean Abbott": 0.2,
-              "Chris Jordan": 0.16,
-              "Jack Edwards": 0.14
+              "Matthew Kuhnemann": 0.27,
+              "Spencer Johnson": 0.21,
+              "Ben Dwarshuis": 0.19,
+              "Sean Abbott": 0.18,
+              "Xavier Bartlett": 0.15
             },
-            "reasoning": "Spencer Johnson is in high-level rhythm following Australia's recent white-ball games, and his express left-arm pace combined with steep bounce at his home ground makes him the most difficult bowler to attack across four overs.",
+            "reasoning": "Left-arm orthodox spinner Matthew Kuhnemann controls the middle overs effectively at the Gabba, using subtle pace variation and Gabba's extra bounce to limit boundary hitting.",
             "min_overs": 2.0
           }
         }
