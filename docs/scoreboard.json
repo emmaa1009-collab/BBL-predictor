@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:34:26Z",
+  "generated_at": "2026-12-16T01:47:43Z",
   "markets": {
     "winner": {
       "n": 2,
@@ -246,16 +246,16 @@
       "venue": "Corroboree Group Oval Manuka, Canberra",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-15T21:11:03Z",
+        "made_at": "2026-12-16T01:47:29Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
             "home_win_prob": 0.53,
             "away_win_prob": 0.47,
-            "predicted_margin": 8,
+            "predicted_margin": 12,
             "predicted_winner": "home",
-            "reasoning": "Sydney Thunder boast a well-balanced lineup with David Warner anchoring the top order and Trent Boult spearheading an experienced bowling attack alongside Chris Green and Tanveer Sangha. Adelaide Strikers carry formidable top-end star power in Ben Stokes and Matthew Short, but absences in their middle order (Liam Scott and Alex Carey unavailable) leave them slightly thinner on depth."
+            "reasoning": "Sydney Thunder have a balanced lineup with David Warner leading at the top, supported by Cameron Bancroft and Sam Billings, and a potent bowling core in Trent Boult, Daniel Sams, and Tanveer Sangha. While Adelaide Strikers boast top-tier talent in Matthew Short and Ben Stokes, they are depleted by the absences of Alex Carey and leading domestic performer Liam Scott."
           },
           "top_runs": {
             "status": "ok",
@@ -269,10 +269,10 @@
             "probs": {
               "David Warner": 0.32,
               "Matthew Short": 0.28,
-              "Ben Stokes": 0.23,
-              "Cameron Bancroft": 0.17
+              "Ben Stokes": 0.22,
+              "Cameron Bancroft": 0.18
             },
-            "reasoning": "David Warner was dominant in BBL|15 (averaging over 80) and has had focused match prep leading into the tournament. Opening the innings on a true Canberra surface gives him the prime opportunity to compile a match-high score ahead of Short and Stokes."
+            "reasoning": "David Warner is coming off a dominant previous BBL season (433 runs at 86.60) and opens the batting where he can maximize the powerplay on a true Manuka Oval deck, making him the strongest run-scoring candidate ahead of Matthew Short."
           },
           "most_economical": {
             "status": "ok",
@@ -280,16 +280,18 @@
               "Chris Green",
               "Trent Boult",
               "Tanveer Sangha",
+              "Haris Rauf",
               "Nathan McAndrew"
             ],
             "pick": "Chris Green",
             "probs": {
-              "Chris Green": 0.34,
-              "Trent Boult": 0.22,
-              "Tanveer Sangha": 0.26,
-              "Nathan McAndrew": 0.18
+              "Chris Green": 0.3,
+              "Trent Boult": 0.25,
+              "Tanveer Sangha": 0.2,
+              "Haris Rauf": 0.15,
+              "Nathan McAndrew": 0.1
             },
-            "reasoning": "Chris Green's darting flatter off-spin and regular use in early defensive phases make him exceptionally difficult to score heavily against, maintaining one of the lowest economy rates in the league across recent seasons.",
+            "reasoning": "Chris Green is one of the most reliable defensive T20 spinners in the BBL, frequently conceding fewer than seven runs per over inside and immediately after the powerplay, giving him an edge over death-overs specialists like Haris Rauf and Nathan McAndrew.",
             "min_overs": 2.0
           }
         }
