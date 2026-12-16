@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-16_men_sydney-thunder_adelaide-strikers",
-  "status": "unavailable",
+  "home_score": 205,
+  "away_score": 223,
+  "winner": "away",
+  "margin": 18,
+  "top_runs": {
+    "player": "Matthew Short",
+    "runs": 78
+  },
+  "most_economical": {
+    "player": "Chris Green",
+    "economy": 6.75,
+    "overs": 4.0
+  },
   "locked": false,
-  "looked_up_at": "2026-12-16T16:32:05Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545500",
+  "notes": "Strikers won by 18 runs",
+  "looked_up_at": "2026-12-16T17:45:14Z",
+  "status": "final"
 }

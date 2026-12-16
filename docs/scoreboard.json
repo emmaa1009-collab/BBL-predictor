@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-16T16:32:05Z",
+  "generated_at": "2026-12-16T17:45:15Z",
   "markets": {
     "winner": {
-      "n": 2,
-      "hit_rate": 1.0,
-      "brier": 0.21199999999999997,
-      "margin_mae": 29.0,
+      "n": 3,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.23496666666666666,
+      "margin_mae": 21.333333333333332,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 2,
-      "hit_rate": 0.5,
-      "brier": 0.8057,
+      "n": 3,
+      "hit_rate": 0.3333333333333333,
+      "brier": 0.7709999999999999,
       "missed": 0
     },
     "most_economical": {
-      "n": 2,
-      "hit_rate": 0.0,
-      "brier": null,
+      "n": 3,
+      "hit_rate": 0.3333333333333333,
+      "brier": 0.625,
       "missed": 0
     }
   },
@@ -296,13 +296,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.28090000000000004,
+        "margin_error": 6,
+        "predicted_winner": "home",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "David Warner",
+        "brier": 0.7016
+      },
+      "score_most_economical": {
+        "hit": 1.0,
+        "pick": "Chris Green",
+        "brier": 0.625
+      },
       "result": {
         "match_id": "2026-12-16_men_sydney-thunder_adelaide-strikers",
-        "status": "unavailable",
+        "home_score": 205,
+        "away_score": 223,
+        "winner": "away",
+        "margin": 18,
+        "top_runs": {
+          "player": "Matthew Short",
+          "runs": 78
+        },
+        "most_economical": {
+          "player": "Chris Green",
+          "economy": 6.75,
+          "overs": 4.0
+        },
         "locked": false,
-        "looked_up_at": "2026-12-16T16:32:05Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545500",
+        "notes": "Strikers won by 18 runs",
+        "looked_up_at": "2026-12-16T17:45:14Z",
+        "status": "final"
       }
     },
     {
