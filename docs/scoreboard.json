@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:43:13Z",
+  "generated_at": "2026-12-17T08:08:00Z",
   "markets": {
     "winner": {
       "n": 3,
@@ -346,54 +346,54 @@
       "venue": "Ninja Stadium, Hobart",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-17T01:40:15Z",
+        "made_at": "2026-12-17T08:07:09Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.57,
-            "away_win_prob": 0.43,
+            "home_win_prob": 0.54,
+            "away_win_prob": 0.46,
             "predicted_margin": 14,
             "predicted_winner": "home",
-            "reasoning": "Hobart Hurricanes open their campaign at home with a well-balanced roster bolstered by the arrival of legspinner Adam Zampa and West Indies white-ball star Shai Hope alongside core match-winners Ben McDermott, Tim David, and Riley Meredith. Brisbane Heat enter off a demoralizing 56-run defeat to Sydney Sixers where their bowling unit surrendered 225 runs, giving the settled Hurricanes the distinct advantage at home."
+            "reasoning": "Hobart Hurricanes boast a remarkably deep batting order featuring Shai Hope, Ben McDermott, Beau Webster, and Tim David, combined with elite wicket-taking through Adam Zampa and Riley Meredith. While Brisbane Heat benefit from chasing, their middle order faces a stiff challenge against Hurricanes' varied bowling attack."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "Ben McDermott",
               "Shai Hope",
-              "Tim Robinson",
-              "Marnus Labuschagne",
-              "Tim David"
+              "Usman Khawaja",
+              "Nathan McSweeney",
+              "Marnus Labuschagne"
             ],
             "pick": "Ben McDermott",
             "probs": {
-              "Ben McDermott": 0.28,
-              "Shai Hope": 0.23,
-              "Tim Robinson": 0.2,
-              "Marnus Labuschagne": 0.17,
-              "Tim David": 0.12
+              "Ben McDermott": 0.26,
+              "Shai Hope": 0.22,
+              "Usman Khawaja": 0.21,
+              "Nathan McSweeney": 0.16,
+              "Marnus Labuschagne": 0.15
             },
-            "reasoning": "Ben McDermott is historically one of the most prolific run-scorers at Bellerive Oval, batting at the top of the order with maximum powerplay overs. While Tim Robinson showed excellent form for Heat with a fifty in their opener and Shai Hope brings international class, McDermott remains the most dependable anchor-and-accelerator on his home ground."
+            "reasoning": "Ben McDermott has an outstanding historic record at Bellerive Oval in the BBL. Batting in the top three with captaincy responsibility, he has the pedigree and power to pace a dominant innings against Brisbane's pace attack."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Adam Zampa",
-              "Matthew Kuhnemann",
+              "Spencer Johnson",
+              "Beau Webster",
               "Riley Meredith",
-              "Nathan Ellis",
-              "Michael Neser"
+              "Gurinder Sandhu"
             ],
             "pick": "Adam Zampa",
             "probs": {
               "Adam Zampa": 0.32,
-              "Matthew Kuhnemann": 0.23,
-              "Riley Meredith": 0.12,
-              "Nathan Ellis": 0.18,
-              "Michael Neser": 0.15
+              "Spencer Johnson": 0.24,
+              "Beau Webster": 0.18,
+              "Riley Meredith": 0.14,
+              "Gurinder Sandhu": 0.12
             },
-            "reasoning": "Adam Zampa's arrival gives Hobart an elite middle-overs operator who consistently restricts scoring regardless of surface conditions. With Heat's middle order vulnerable against quality wrist spin, Zampa is ideally primed to return the best economy rate across his 4-over allocation.",
+            "reasoning": "Adam Zampa is one of the premier T20 leg-spinners globally, consistently controlling run rates through the middle overs with tight lines and variations, making him the top candidate for best economy rate.",
             "min_overs": 2.0
           }
         }

@@ -451,6 +451,378 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-17T08:07:09Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-17T08:15:00Z",
+      "venue": "Ninja Stadium, Hobart",
+      "conditions_notes": "Mild and clear evening conditions in Hobart with temperatures dropping from 17C towards 13C and negligible rain chance. The Ninja Stadium pitch typically offers good carry with true bounce; Brisbane Heat elected to bowl first to utilize early swing and set up a chase under lights.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.54,
+          "away_win_prob": 0.46,
+          "predicted_margin": 14,
+          "predicted_winner": "home",
+          "reasoning": "Hobart Hurricanes boast a remarkably deep batting order featuring Shai Hope, Ben McDermott, Beau Webster, and Tim David, combined with elite wicket-taking through Adam Zampa and Riley Meredith. While Brisbane Heat benefit from chasing, their middle order faces a stiff challenge against Hurricanes' varied bowling attack."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Ben McDermott",
+            "Shai Hope",
+            "Usman Khawaja",
+            "Nathan McSweeney",
+            "Marnus Labuschagne"
+          ],
+          "pick": "Ben McDermott",
+          "probs": {
+            "Ben McDermott": 0.26,
+            "Shai Hope": 0.22,
+            "Usman Khawaja": 0.21,
+            "Nathan McSweeney": 0.16,
+            "Marnus Labuschagne": 0.15
+          },
+          "reasoning": "Ben McDermott has an outstanding historic record at Bellerive Oval in the BBL. Batting in the top three with captaincy responsibility, he has the pedigree and power to pace a dominant innings against Brisbane's pace attack."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Adam Zampa",
+            "Spencer Johnson",
+            "Beau Webster",
+            "Riley Meredith",
+            "Gurinder Sandhu"
+          ],
+          "pick": "Adam Zampa",
+          "probs": {
+            "Adam Zampa": 0.32,
+            "Spencer Johnson": 0.24,
+            "Beau Webster": 0.18,
+            "Riley Meredith": 0.14,
+            "Gurinder Sandhu": 0.12
+          },
+          "reasoning": "Adam Zampa is one of the premier T20 leg-spinners globally, consistently controlling run rates through the middle overs with tight lines and variations, making him the top candidate for best economy rate.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-17T08:07:10Z",
+        "espn_event_id": "1545501",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545501",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50796188",
+          "https://api.open-meteo.com/v1/forecast?latitude=-42.8794&longitude=147.3294&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-17T07%3A00&end_hour=2026-12-17T11%3A00&timezone=UTC",
+          "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40722"
+        ],
+        "gaps": [],
+        "squads": {
+          "Hobart Hurricanes": [
+            {
+              "name": "Mitch Owen",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Shai Hope",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "yes"
+            },
+            {
+              "name": "Beau Webster",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben McDermott",
+              "role": "Batter",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim David",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nikhil Chaudhary",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nick Hobson",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Rishad Hossain",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Meredith",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Adam Zampa",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Billy Stanlake",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Brisbane Heat": [
+            {
+              "name": "Usman Khawaja",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Batter",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Gurinder Sandhu",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Jimmy Peirson",
+            "evidence": "Designated fielder on cricket.com.au Teams tab (not in playing XI)"
+          }
+        ],
+        "batting_pool": [
+          "Mitch Owen",
+          "Shai Hope",
+          "Beau Webster",
+          "Ben McDermott",
+          "Tim David",
+          "Nikhil Chaudhary",
+          "Nick Hobson",
+          "Rishad Hossain",
+          "Riley Meredith",
+          "Adam Zampa",
+          "Billy Stanlake",
+          "Usman Khawaja",
+          "Hugh Weibgen",
+          "Tim Robinson",
+          "Nathan McSweeney",
+          "Marnus Labuschagne",
+          "Bevon Jacobs",
+          "Max Bryant",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Spencer Johnson",
+          "Tom Balkin"
+        ],
+        "bowling_pool": [
+          "Beau Webster",
+          "Rishad Hossain",
+          "Riley Meredith",
+          "Adam Zampa",
+          "Billy Stanlake",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Spencer Johnson",
+          "Tom Balkin"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-42.8794&longitude=147.3294&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-17T07%3A00&end_hour=2026-12-17T11%3A00&timezone=UTC",
+          "lat": -42.87936,
+          "lon": 147.3294,
+          "hours": [
+            {
+              "time_utc": "2026-12-17T07:00",
+              "temp_c": 17.8,
+              "precip_prob_pct": 0,
+              "humidity_pct": 47,
+              "cloud_cover_pct": 19,
+              "wind_kmh": 16.1
+            },
+            {
+              "time_utc": "2026-12-17T08:00",
+              "temp_c": 16.6,
+              "precip_prob_pct": 0,
+              "humidity_pct": 50,
+              "cloud_cover_pct": 15,
+              "wind_kmh": 14.5
+            },
+            {
+              "time_utc": "2026-12-17T09:00",
+              "temp_c": 15.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 56,
+              "cloud_cover_pct": 25,
+              "wind_kmh": 11.2
+            },
+            {
+              "time_utc": "2026-12-17T10:00",
+              "temp_c": 13.6,
+              "precip_prob_pct": 0,
+              "humidity_pct": 62,
+              "cloud_cover_pct": 5,
+              "wind_kmh": 7.1
+            },
+            {
+              "time_utc": "2026-12-17T11:00",
+              "temp_c": 12.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 67,
+              "cloud_cover_pct": 5,
+              "wind_kmh": 7.0
+            }
+          ]
+        },
+        "xi_locked": true,
+        "xi_status": "ready",
+        "xi_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40722",
+        "ca_fixture_id": 40722,
+        "xi_fingerprint": "Mitch Owen|Shai Hope|Beau Webster|Ben McDermott|Tim David|Nikhil Chaudhary|Nick Hobson|Rishad Hossain|Riley Meredith|Adam Zampa|Billy Stanlake|Usman Khawaja|Hugh Weibgen|Tim Robinson|Nathan McSweeney|Marnus Labuschagne|Bevon Jacobs|Max Bryant|Gurinder Sandhu|Callum Vidler|Spencer Johnson|Tom Balkin|df:Jimmy Peirson",
+        "xi_toss_result": "Brisbane Heat won the toss and elected to field.",
+        "xi": {
+          "home": [
+            "Mitch Owen",
+            "Shai Hope",
+            "Beau Webster",
+            "Ben McDermott",
+            "Tim David",
+            "Nikhil Chaudhary",
+            "Nick Hobson",
+            "Rishad Hossain",
+            "Riley Meredith",
+            "Adam Zampa",
+            "Billy Stanlake"
+          ],
+          "away": [
+            "Usman Khawaja",
+            "Hugh Weibgen",
+            "Tim Robinson",
+            "Nathan McSweeney",
+            "Marnus Labuschagne",
+            "Bevon Jacobs",
+            "Max Bryant",
+            "Gurinder Sandhu",
+            "Callum Vidler",
+            "Spencer Johnson",
+            "Tom Balkin"
+          ],
+          "designated_fielders": {
+            "Hobart Hurricanes": [],
+            "Brisbane Heat": [
+              "Jimmy Peirson"
+            ]
+          }
+        },
+        "news_headlines": [
+          {
+            "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
+            "published": "2026-12-16T06:30:13Z"
+          },
+          {
+            "headline": "Hazlewood suffers back pain, ruled out of Adelaide Test",
+            "published": "2026-12-16T11:06:27Z"
+          },
+          {
+            "headline": "How the squads stack up after the IPL 2027 auction",
+            "published": "2026-12-16T15:07:10Z"
+          },
+          {
+            "headline": "Tribe called up to Test squad as McKinney heads home with fractured finger",
+            "published": "2026-12-16T16:15:46Z"
+          },
+          {
+            "headline": "A little nibble, then runs, then spin: Adelaide curator's recipe for balanced Test",
+            "published": "2026-12-16T19:36:59Z"
+          },
+          {
+            "headline": "Sangakkara: Jaiswal 'wanted to explore some options' but is 'fully committed' to Rajasthan Royals",
+            "published": "2026-12-17T04:43:08Z"
+          },
+          {
+            "headline": "PCB denies Shadab NOC to play in BBL for Melbourne Stars",
+            "published": "2026-12-17T06:01:50Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
+            "published": "2026-12-16T06:30:13Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Hobart Hurricanes",
