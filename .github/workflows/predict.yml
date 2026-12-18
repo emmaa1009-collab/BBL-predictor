@@ -3,11 +3,12 @@ name: predict
 on:
   schedule:
     # AEDT (UTC+11) during Dec–Jan:
-    # Morning/afternoon research passes, plus dense evening polling so the
-    # T-20m official-XI lock (toss ~T-30) is hit before first ball.
-    - cron: "0 21 * * *"
-    - cron: "0 2 * * *"
-    - cron: "0 6 * * *"
+    # Off-minute morning/afternoon passes (avoids GitHub's :00 cron congestion),
+    # plus dense evening polling so the T-20m official-XI lock (toss ~T-30) hits.
+    - cron: "23 21 * * *"
+    - cron: "23 0 * * *"
+    - cron: "23 2 * * *"
+    - cron: "23 5 * * *"
     # Every 15 minutes from 07:00–11:45 UTC (= 18:00–22:45 AEDT).
     - cron: "*/15 7-11 * * *"
   workflow_dispatch:

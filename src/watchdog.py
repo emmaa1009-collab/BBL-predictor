@@ -36,8 +36,9 @@ def main() -> int:
         first_ball = parse_utc(fx["first_ball_utc"])
         hours_to_ball = (first_ball - now).total_seconds() / 3600.0
 
-        # Matches with first ball in 4–12h and no pre-first-ball winner prediction.
-        if 4.0 <= hours_to_ball <= 12.0:
+        # Matches with first ball in <4h and no pre-first-ball winner prediction.
+        # Avoid alerting at 8–12h out before scheduled predict crons have run.
+        if 0.0 < hours_to_ball <= 4.0:
             doc = load_prediction_doc(fx["match_id"])
             version = latest_pre_first_ball_version(doc, first_ball)
             winner = ((version or {}).get("markets") or {}).get("winner") or {}
