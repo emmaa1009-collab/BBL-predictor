@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-17_men_hobart-hurricanes_brisbane-heat",
-  "status": "unavailable",
+  "home_score": 157,
+  "away_score": 158,
+  "winner": "away",
+  "margin": 5,
+  "top_runs": {
+    "player": "Bevon Jacobs",
+    "runs": 50
+  },
+  "most_economical": {
+    "player": "Adam Zampa",
+    "economy": 5.25,
+    "overs": 4.0
+  },
   "locked": false,
-  "looked_up_at": "2026-12-18T00:05:52Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545501",
+  "notes": "Heat won by 5 wkts (4b rem)",
+  "looked_up_at": "2026-12-18T07:44:32Z",
+  "status": "final"
 }

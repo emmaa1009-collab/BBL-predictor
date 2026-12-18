@@ -13,9 +13,15 @@
     "economy": 6.75,
     "overs": 4.0
   },
-  "locked": false,
+  "locked": true,
   "source": "https://www.espn.com/cricket/series/8044/scorecard/1545500",
   "notes": "Strikers won by 18 runs",
-  "looked_up_at": "2026-12-16T17:45:14Z",
-  "status": "final"
+  "looked_up_at": "2026-12-18T07:44:32Z",
+  "status": "final",
+  "prior_lookup": {
+    "home_score": 205,
+    "away_score": 223,
+    "winner": "away",
+    "looked_up_at": "2026-12-16T17:45:14Z"
+  }
 }

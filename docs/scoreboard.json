@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-18T00:11:01Z",
+  "generated_at": "2026-12-18T07:44:47Z",
   "markets": {
     "winner": {
-      "n": 3,
-      "hit_rate": 0.6666666666666666,
-      "brier": 0.23496666666666666,
-      "margin_mae": 21.333333333333332,
+      "n": 4,
+      "hit_rate": 0.5,
+      "brier": 0.249125,
+      "margin_mae": 18.25,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 3,
-      "hit_rate": 0.3333333333333333,
+      "n": 4,
+      "hit_rate": 0.25,
       "brier": 0.7709999999999999,
       "missed": 0
     },
     "most_economical": {
-      "n": 3,
-      "hit_rate": 0.3333333333333333,
-      "brier": 0.625,
+      "n": 4,
+      "hit_rate": 0.5,
+      "brier": 0.6056999999999999,
       "missed": 0
     }
   },
@@ -328,11 +328,17 @@
           "economy": 6.75,
           "overs": 4.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545500",
         "notes": "Strikers won by 18 runs",
-        "looked_up_at": "2026-12-16T17:45:14Z",
-        "status": "final"
+        "looked_up_at": "2026-12-18T07:44:32Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 205,
+          "away_score": 223,
+          "winner": "away",
+          "looked_up_at": "2026-12-16T17:45:14Z"
+        }
       }
     },
     {
@@ -398,13 +404,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.2916,
+        "margin_error": 9,
+        "predicted_winner": "home",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Ben McDermott",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 1.0,
+        "pick": "Adam Zampa",
+        "brier": 0.5863999999999998
+      },
       "result": {
         "match_id": "2026-12-17_men_hobart-hurricanes_brisbane-heat",
-        "status": "unavailable",
+        "home_score": 157,
+        "away_score": 158,
+        "winner": "away",
+        "margin": 5,
+        "top_runs": {
+          "player": "Bevon Jacobs",
+          "runs": 50
+        },
+        "most_economical": {
+          "player": "Adam Zampa",
+          "economy": 5.25,
+          "overs": 4.0
+        },
         "locked": false,
-        "looked_up_at": "2026-12-18T00:05:52Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545501",
+        "notes": "Heat won by 5 wkts (4b rem)",
+        "looked_up_at": "2026-12-18T07:44:32Z",
+        "status": "final"
       }
     },
     {
@@ -418,54 +454,50 @@
       "venue": "MCG, Melbourne",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-18T00:05:52Z",
+        "made_at": "2026-12-18T07:44:32Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.46,
-            "away_win_prob": 0.54,
+            "home_win_prob": 0.53,
+            "away_win_prob": 0.47,
             "predicted_margin": 10,
-            "predicted_winner": "away",
-            "reasoning": "Adelaide Strikers enter with strong momentum after a dominant 223-run outing in their opener in Canberra, powered by Ben Stokes and Mark Chapman alongside a 5-wicket haul from former Star Haris Rauf. Melbourne Stars face significant squad disruption with Marcus Stoinis, Peter Siddle, and Hilton Cartwright unavailable, leaving their middle order and bowling depth vulnerable."
+            "predicted_winner": "home",
+            "reasoning": "Melbourne Stars hold home ground advantage and elected to bowl first, allowing them to control the chase at the MCG where chasing is statistically favorable. While Adelaide Strikers displayed powerful hitting in their opener, the Stars' balanced attack and explosive batting featuring Finn Allen and Glenn Maxwell give them a slight edge."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
-              "Finn Allen",
               "Ben Stokes",
+              "Finn Allen",
               "Glenn Maxwell",
-              "Mark Chapman",
-              "Thomas Rogers"
+              "Mark Chapman"
             ],
-            "pick": "Finn Allen",
+            "pick": "Ben Stokes",
             "probs": {
+              "Ben Stokes": 0.3,
               "Finn Allen": 0.28,
-              "Ben Stokes": 0.26,
-              "Glenn Maxwell": 0.2,
-              "Mark Chapman": 0.14,
-              "Thomas Rogers": 0.12
+              "Glenn Maxwell": 0.24,
+              "Mark Chapman": 0.18
             },
-            "reasoning": "Finn Allen is Melbourne's marquee signing at the top of the order and has the license to maximize the powerplay overs. Ben Stokes looked solid opening with 34 in match one for Adelaide, but Allen offers the highest individual ceiling across the eligible pool."
+            "reasoning": "Ben Stokes opened the batting for the Strikers in their tournament opener, sharing a century opening stand. Batting first at the MCG gives him the best opportunity to build a substantial innings through the powerplay and anchor the top order."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Todd Murphy",
-              "Mitchell Swepson",
-              "Haris Rauf",
               "Craig Overton",
-              "Henry Thornton"
+              "Haris Rauf",
+              "Lloyd Pope"
             ],
             "pick": "Todd Murphy",
             "probs": {
-              "Todd Murphy": 0.26,
-              "Mitchell Swepson": 0.2,
+              "Todd Murphy": 0.32,
+              "Craig Overton": 0.28,
               "Haris Rauf": 0.22,
-              "Craig Overton": 0.18,
-              "Henry Thornton": 0.14
+              "Lloyd Pope": 0.18
             },
-            "reasoning": "Todd Murphy's accurate line and length should exploit the expansive MCG square boundaries during middle overs. While Haris Rauf is lethal at the MCG, his death overs typically drive up economy rates compared to control spin.",
+            "reasoning": "Todd Murphy is an elite defensive off-spinner whose tight lines and flight suit the expansive square boundaries of the MCG, making him difficult to score heavily against through the middle overs.",
             "min_overs": 2.0
           }
         }
