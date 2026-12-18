@@ -32,12 +32,13 @@ SCOREBOARD_JSON = DOCS_DIR / "scoreboard.json"
 
 SDK_VERSION = "google-genai==2.34.0"
 DEFAULT_MODEL = "gemini-3.8-flash"
+FALLBACK_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
 LOOKAHEAD_HOURS = 12
 MIN_VERSION_GAP_HOURS = 3
 XI_LOCK_MINUTES = 20
 MIN_OVERS_DEFAULT = 2.0
 RESULT_LOCK_HOURS = 24
-GEMINI_RETRY_SECONDS = (20, 45, 90)
+GEMINI_RETRY_SECONDS = (15, 30, 60)
 SEASON_START = datetime(2026, 12, 12, tzinfo=timezone.utc)
 SEASON_END = datetime(2027, 1, 27, tzinfo=timezone.utc)
 FINALS_STAGES = frozenset({"qualifier", "knockout", "challenger", "final"})
@@ -554,8 +555,17 @@ def _is_retryable_gemini_error(exc: BaseException) -> bool:
     )
 
 
-def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
-    """Call Gemini without Google Search (free-tier Search is unavailable for Gemini 3.x)."""
+def _candidate_models() -> list[str]:
+    primary = model_id()
+    models = [primary]
+    for fb in FALLBACK_MODELS:
+        if fb not in models:
+            models.append(fb)
+    return models
+
+
+def gemini_json_with_model(prompt: str, *, label: str) -> tuple[dict[str, Any], str]:
+    """Call Gemini without Google Search, falling back on sustained 503/429."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise FatalError("GEMINI_API_KEY is not set")
@@ -567,50 +577,62 @@ def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
         raise FatalError(f"Failed to import google-genai ({SDK_VERSION}): {exc}") from exc
 
     client = genai.Client(api_key=api_key)
-    model = model_id()
-    print(f"[gemini] {label} model={model} sdk={SDK_VERSION} search=off", flush=True)
-
+    models = _candidate_models()
     last_exc: BaseException | None = None
-    attempts = len(GEMINI_RETRY_SECONDS) + 1
-    for attempt in range(1, attempts + 1):
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.2),
-            )
-            text = getattr(response, "text", None)
-            if not text:
-                try:
-                    parts = response.candidates[0].content.parts
-                    text = "".join(getattr(p, "text", "") or "" for p in parts)
-                except Exception as exc:  # noqa: BLE001
-                    raise FatalError(
-                        f"Gemini returned empty response ({label}): {exc}"
-                    ) from exc
-            if not text or not str(text).strip():
-                raise FatalError(f"Gemini returned empty text ({label})")
+
+    for idx, model in enumerate(models):
+        retry_schedule = GEMINI_RETRY_SECONDS if idx == 0 else (15, 30)
+        attempts = len(retry_schedule) + 1
+        print(f"[gemini] {label} model={model} sdk={SDK_VERSION} search=off", flush=True)
+        for attempt in range(1, attempts + 1):
             try:
-                return extract_json_object(str(text))
+                response = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(temperature=0.2),
+                )
+                text = getattr(response, "text", None)
+                if not text:
+                    try:
+                        parts = response.candidates[0].content.parts
+                        text = "".join(getattr(p, "text", "") or "" for p in parts)
+                    except Exception as exc:  # noqa: BLE001
+                        raise FatalError(
+                            f"Gemini returned empty response ({label}): {exc}"
+                        ) from exc
+                if not text or not str(text).strip():
+                    raise FatalError(f"Gemini returned empty text ({label})")
+                try:
+                    return extract_json_object(str(text)), model
+                except Exception as exc:  # noqa: BLE001
+                    raise FatalError(f"Gemini schema/parse failure ({label}): {exc}") from exc
+            except FatalError:
+                raise
             except Exception as exc:  # noqa: BLE001
-                raise FatalError(f"Gemini schema/parse failure ({label}): {exc}") from exc
-        except FatalError:
-            raise
-        except Exception as exc:  # noqa: BLE001
-            last_exc = exc
-            if not _is_retryable_gemini_error(exc):
-                raise FatalError(f"Gemini API call failed ({label}): {exc}") from exc
-            if attempt >= attempts:
-                break
-            wait_for = GEMINI_RETRY_SECONDS[min(attempt - 1, len(GEMINI_RETRY_SECONDS) - 1)]
+                last_exc = exc
+                if not _is_retryable_gemini_error(exc):
+                    raise FatalError(f"Gemini API call failed ({label}, {model}): {exc}") from exc
+                if attempt >= attempts:
+                    break
+                wait_for = retry_schedule[min(attempt - 1, len(retry_schedule) - 1)]
+                print(
+                    f"[gemini] {label} ({model}) transient error "
+                    f"(attempt {attempt}/{attempts}); sleeping {wait_for}s: {exc}",
+                    flush=True,
+                )
+                time.sleep(wait_for)
+        if idx + 1 < len(models):
             print(
-                f"[gemini] {label} transient error "
-                f"(attempt {attempt}/{attempts}); sleeping {wait_for}s: {exc}",
+                f"[gemini] {label} {model} exhausted retries; falling back to {models[idx + 1]}",
                 flush=True,
             )
-            time.sleep(wait_for)
 
     raise FatalError(f"Gemini API call failed ({label}): {last_exc}")
+
+
+def gemini_json(prompt: str, *, label: str) -> dict[str, Any]:
+    parsed, _ = gemini_json_with_model(prompt, label=label)
+    return parsed
 
 
 def in_xi_lock_window(first_ball: datetime, now: datetime) -> bool:
@@ -763,13 +785,13 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
         flush=True,
     )
 
-    raw = gemini_json(
+    raw, used_model = gemini_json_with_model(
         build_predict_prompt(fx, research_text=str(research.get("context_text") or "")),
         label=f"predict:{fx['match_id']}",
     )
     version = {
         "made_at": iso_z(now),
-        "model": model_id(),
+        "model": used_model,
         "sdk": SDK_VERSION,
         "first_ball_utc": fx["first_ball_utc"],
         "venue": fx.get("venue", ""),
