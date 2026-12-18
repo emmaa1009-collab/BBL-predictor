@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-17T13:56:19Z` (UTC).
+Generated at `2026-12-18T00:11:01Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -20,7 +20,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 2 | Brisbane Heat vs Sydney Sixers | The Gabba, Brisbane | 2026-12-15T08:15:00Z | Away 48%/52% (margin 8) | Josh Philippe 94 | Matthew Kuhnemann → Joel Davies 4.00 (2 ov) | away 169-225 |
 | 3 | Sydney Thunder vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2026-12-16T08:15:00Z | Home 53%/47% (margin 12) | David Warner → Matthew Short 78 | Chris Green 6.75 (4 ov) | away 205-223 |
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | Home 54%/46% (margin 14) | Ben McDermott | Adam Zampa | unavailable |
-| 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | pending | pending | pending | — |
+| 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | Away 46%/54% (margin 10) | Finn Allen | Todd Murphy | — |
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | pending | pending | pending | — |
 | 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | pending | pending | pending | — |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | pending | pending | pending | — |

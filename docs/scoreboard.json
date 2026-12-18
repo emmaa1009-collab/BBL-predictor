@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:56:19Z",
+  "generated_at": "2026-12-18T00:11:01Z",
   "markets": {
     "winner": {
       "n": 3,
@@ -402,7 +402,7 @@
         "match_id": "2026-12-17_men_hobart-hurricanes_brisbane-heat",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-17T13:56:19Z",
+        "looked_up_at": "2026-12-18T00:05:52Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -417,7 +417,59 @@
       "first_ball_utc": "2026-12-18T08:15:00Z",
       "venue": "MCG, Melbourne",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-18T00:05:52Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.46,
+            "away_win_prob": 0.54,
+            "predicted_margin": 10,
+            "predicted_winner": "away",
+            "reasoning": "Adelaide Strikers enter with strong momentum after a dominant 223-run outing in their opener in Canberra, powered by Ben Stokes and Mark Chapman alongside a 5-wicket haul from former Star Haris Rauf. Melbourne Stars face significant squad disruption with Marcus Stoinis, Peter Siddle, and Hilton Cartwright unavailable, leaving their middle order and bowling depth vulnerable."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Finn Allen",
+              "Ben Stokes",
+              "Glenn Maxwell",
+              "Mark Chapman",
+              "Thomas Rogers"
+            ],
+            "pick": "Finn Allen",
+            "probs": {
+              "Finn Allen": 0.28,
+              "Ben Stokes": 0.26,
+              "Glenn Maxwell": 0.2,
+              "Mark Chapman": 0.14,
+              "Thomas Rogers": 0.12
+            },
+            "reasoning": "Finn Allen is Melbourne's marquee signing at the top of the order and has the license to maximize the powerplay overs. Ben Stokes looked solid opening with 34 in match one for Adelaide, but Allen offers the highest individual ceiling across the eligible pool."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Todd Murphy",
+              "Mitchell Swepson",
+              "Haris Rauf",
+              "Craig Overton",
+              "Henry Thornton"
+            ],
+            "pick": "Todd Murphy",
+            "probs": {
+              "Todd Murphy": 0.26,
+              "Mitchell Swepson": 0.2,
+              "Haris Rauf": 0.22,
+              "Craig Overton": 0.18,
+              "Henry Thornton": 0.14
+            },
+            "reasoning": "Todd Murphy's accurate line and length should exploit the expansive MCG square boundaries during middle overs. While Haris Rauf is lethal at the MCG, his death overs typically drive up economy rates compared to control spin.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {

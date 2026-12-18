@@ -1,0 +1,455 @@
+{
+  "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
+  "versions": [
+    {
+      "made_at": "2026-12-18T00:05:52Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-18T08:15:00Z",
+      "venue": "MCG, Melbourne",
+      "conditions_notes": "Clear and cool evening at the MCG with temperatures around 15-17°C, low humidity (54-65%), and zero rain threat. Big boundary dimensions will reward spinners and disciplined back-of-length pacers, while dew is expected to be minimal.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.46,
+          "away_win_prob": 0.54,
+          "predicted_margin": 10,
+          "predicted_winner": "away",
+          "reasoning": "Adelaide Strikers enter with strong momentum after a dominant 223-run outing in their opener in Canberra, powered by Ben Stokes and Mark Chapman alongside a 5-wicket haul from former Star Haris Rauf. Melbourne Stars face significant squad disruption with Marcus Stoinis, Peter Siddle, and Hilton Cartwright unavailable, leaving their middle order and bowling depth vulnerable."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Finn Allen",
+            "Ben Stokes",
+            "Glenn Maxwell",
+            "Mark Chapman",
+            "Thomas Rogers"
+          ],
+          "pick": "Finn Allen",
+          "probs": {
+            "Finn Allen": 0.28,
+            "Ben Stokes": 0.26,
+            "Glenn Maxwell": 0.2,
+            "Mark Chapman": 0.14,
+            "Thomas Rogers": 0.12
+          },
+          "reasoning": "Finn Allen is Melbourne's marquee signing at the top of the order and has the license to maximize the powerplay overs. Ben Stokes looked solid opening with 34 in match one for Adelaide, but Allen offers the highest individual ceiling across the eligible pool."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Todd Murphy",
+            "Mitchell Swepson",
+            "Haris Rauf",
+            "Craig Overton",
+            "Henry Thornton"
+          ],
+          "pick": "Todd Murphy",
+          "probs": {
+            "Todd Murphy": 0.26,
+            "Mitchell Swepson": 0.2,
+            "Haris Rauf": 0.22,
+            "Craig Overton": 0.18,
+            "Henry Thornton": 0.14
+          },
+          "reasoning": "Todd Murphy's accurate line and length should exploit the expansive MCG square boundaries during middle overs. While Haris Rauf is lethal at the MCG, his death overs typically drive up economy rates compared to control spin.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-18T00:05:53Z",
+        "espn_event_id": "1545502",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545502",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50796188",
+          "https://content.core.api.espn.com/v1/sports/news/50804009",
+          "https://content.core.api.espn.com/v1/sports/news/50808839",
+          "https://api.open-meteo.com/v1/forecast?latitude=-37.8200&longitude=144.9834&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-18T07%3A00&end_hour=2026-12-18T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Melbourne Stars": [
+            {
+              "name": "Finn Allen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Austin Anlezark",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hilton Cartwright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Harper",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Hatcher",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Blake Macdonald",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Todd Murphy",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Craig Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jamie Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Rogers",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Peter Siddle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Spoors",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Swepson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Paul Walter",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Whitney",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Macalister Wright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Adelaide Strikers": [
+            {
+              "name": "Lachlan Bangs",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Alex Carey",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mark Chapman",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Haris Rauf",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harjas Singh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mackenzie Harvey",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Kelly",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McAndrew",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Nielsen",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Perry",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lloyd Pope",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Sangha",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Scott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Short",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Stokes",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Straker",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Henry Thornton",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jerrssis Wadia",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Hilton Cartwright",
+            "evidence": "oinis, Mitch Swepson, Paul Walter, Tom Whitney, Mac Wright How they stack up Stars have suffered a massive blow with captain Marcus Stoinis ruled out of the whole season after he picked up a hamstring injury at the ILT20"
+          },
+          {
+            "name": "Peter Siddle",
+            "evidence": "ght to fill in if Siddle is unavailable. Campbell Kellaway and Mark Steketee are is also out for the entire season due to a back injury and hamstring injuries respectively. There has been changes off field with Cameron W"
+          },
+          {
+            "name": "Matthew Short",
+            "evidence": "captain's seventh BBL half-century. Opposing captain Matt Short , who earlier flayed 78 off 40 balls, took an excellent return catch to dismiss Warner for the second wicket, in a massive breakthrough for Strikers. \"I don"
+          }
+        ],
+        "batting_pool": [
+          "Finn Allen",
+          "Sam Harper",
+          "Blake Macdonald",
+          "Glenn Maxwell",
+          "Craig Overton",
+          "Jamie Overton",
+          "Thomas Rogers",
+          "Matthew Spoors",
+          "Paul Walter",
+          "Macalister Wright",
+          "Lachlan Bangs",
+          "Alex Carey",
+          "Mark Chapman",
+          "Harjas Singh",
+          "Mackenzie Harvey",
+          "Thomas Kelly",
+          "Harry Nielsen",
+          "Jason Sangha",
+          "Liam Scott",
+          "Ben Stokes",
+          "Jerrssis Wadia"
+        ],
+        "bowling_pool": [
+          "Austin Anlezark",
+          "Liam Hatcher",
+          "Glenn Maxwell",
+          "Todd Murphy",
+          "Craig Overton",
+          "Jamie Overton",
+          "Mitchell Swepson",
+          "Paul Walter",
+          "Tom Whitney",
+          "Lachlan Bangs",
+          "Mark Chapman",
+          "Haris Rauf",
+          "Nathan McAndrew",
+          "Mitchell Perry",
+          "Lloyd Pope",
+          "Liam Scott",
+          "Ben Stokes",
+          "Tom Straker",
+          "Henry Thornton",
+          "Jerrssis Wadia"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-37.8200&longitude=144.9834&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-18T07%3A00&end_hour=2026-12-18T11%3A00&timezone=UTC",
+          "lat": -37.82,
+          "lon": 144.9834,
+          "hours": [
+            {
+              "time_utc": "2026-12-18T07:00",
+              "temp_c": 17.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 54,
+              "cloud_cover_pct": 44,
+              "wind_kmh": 22.4
+            },
+            {
+              "time_utc": "2026-12-18T08:00",
+              "temp_c": 16.5,
+              "precip_prob_pct": 0,
+              "humidity_pct": 56,
+              "cloud_cover_pct": 39,
+              "wind_kmh": 20.8
+            },
+            {
+              "time_utc": "2026-12-18T09:00",
+              "temp_c": 15.9,
+              "precip_prob_pct": 0,
+              "humidity_pct": 58,
+              "cloud_cover_pct": 4,
+              "wind_kmh": 18.4
+            },
+            {
+              "time_utc": "2026-12-18T10:00",
+              "temp_c": 15.3,
+              "precip_prob_pct": 0,
+              "humidity_pct": 63,
+              "cloud_cover_pct": 11,
+              "wind_kmh": 17.5
+            },
+            {
+              "time_utc": "2026-12-18T11:00",
+              "temp_c": 14.9,
+              "precip_prob_pct": 0,
+              "humidity_pct": 66,
+              "cloud_cover_pct": 39,
+              "wind_kmh": 16.5
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
+            "published": "2026-12-16T06:30:13Z"
+          },
+          {
+            "headline": "Warner, Bancroft club fifties but Rauf seals Adelaide Strikers victory",
+            "published": "2026-12-17T00:43:26Z"
+          },
+          {
+            "headline": "All-round Labuschagne stars for Heat as wounded Hurricanes go down",
+            "published": "2026-12-17T13:25:07Z"
+          },
+          {
+            "headline": "Hazlewood suffers back pain, ruled out of Adelaide Test",
+            "published": "2026-12-16T11:06:27Z"
+          },
+          {
+            "headline": "Tribe called up to Test squad as McKinney heads home with fractured finger",
+            "published": "2026-12-16T16:15:46Z"
+          },
+          {
+            "headline": "Sangakkara: Jaiswal 'wanted to explore some options' but is 'fully committed' to Rajasthan Royals",
+            "published": "2026-12-17T04:43:08Z"
+          },
+          {
+            "headline": "Tribe makes Test debut at Wanderers as Smith is ruled out with illness ",
+            "published": "2026-12-17T07:57:48Z"
+          },
+          {
+            "headline": "How the squads stack up after the IPL 2027 auction",
+            "published": "2026-12-17T11:51:53Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "BBL previews: Ellis, David key for Hurricanes; Stars lose Stoinis",
+            "published": "2026-12-16T06:30:13Z"
+          },
+          {
+            "headline": "Warner, Bancroft club fifties but Rauf seals Adelaide Strikers victory",
+            "published": "2026-12-17T00:40:26Z"
+          },
+          {
+            "headline": "All-round Labuschagne stars for Heat as wounded Hurricanes go down",
+            "published": "2026-12-17T13:19:02Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Melbourne Stars",
+  "away": "Adelaide Strikers"
+}
