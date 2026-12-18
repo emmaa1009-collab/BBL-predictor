@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:44:47Z",
+  "generated_at": "2026-12-18T13:34:33Z",
   "markets": {
     "winner": {
       "n": 4,
@@ -502,7 +502,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2026-12-18T13:34:32Z",
+        "source": "espn",
+        "notes": "No eligible bowling figures found on ESPN scorecard"
+      }
     },
     {
       "match_id": "2026-12-19_men_sydney-thunder_sydney-sixers",
