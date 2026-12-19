@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-19T10:54:34Z",
+  "generated_at": "2026-12-19T12:54:48Z",
   "markets": {
     "winner": {
-      "n": 5,
-      "hit_rate": 0.6,
-      "brier": 0.24348,
-      "margin_mae": 15.6,
+      "n": 6,
+      "hit_rate": 0.5,
+      "brier": 0.2515,
+      "margin_mae": 14.5,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 5,
-      "hit_rate": 0.2,
+      "n": 6,
+      "hit_rate": 0.16666666666666666,
       "brier": 0.77285,
       "missed": 0
     },
     "most_economical": {
-      "n": 5,
-      "hit_rate": 0.4,
-      "brier": 0.6056999999999999,
+      "n": 6,
+      "hit_rate": 0.3333333333333333,
+      "brier": 0.6611333333333332,
       "missed": 0
     }
   },
@@ -540,11 +540,17 @@
           "economy": 5.5,
           "overs": 2.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545502",
         "notes": "Stars won by 5 wkts (4b rem)",
-        "looked_up_at": "2026-12-19T08:10:55Z",
-        "status": "final"
+        "looked_up_at": "2026-12-19T12:54:47Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 157,
+          "away_score": 155,
+          "winner": "home",
+          "looked_up_at": "2026-12-19T08:10:55Z"
+        }
       }
     },
     {
@@ -610,7 +616,44 @@
           }
         }
       },
-      "result": null
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.2916,
+        "margin_error": 9,
+        "predicted_winner": "away",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "David Warner",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Chris Green",
+        "brier": 0.772
+      },
+      "result": {
+        "match_id": "2026-12-19_men_sydney-thunder_sydney-sixers",
+        "home_score": 163,
+        "away_score": 163,
+        "winner": "home",
+        "margin": 5,
+        "top_runs": {
+          "player": "Lachlan Shaw",
+          "runs": 47
+        },
+        "most_economical": {
+          "player": "Jafer Chohan",
+          "economy": 5.5,
+          "overs": 2.0
+        },
+        "locked": false,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545503",
+        "notes": "Thunder won by 5 runs (DLS)",
+        "looked_up_at": "2026-12-19T12:54:47Z",
+        "status": "final"
+      }
     },
     {
       "match_id": "2026-12-20_men_perth-scorchers_hobart-hurricanes",

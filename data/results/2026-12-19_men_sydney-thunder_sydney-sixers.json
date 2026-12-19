@@ -1,0 +1,21 @@
+{
+  "match_id": "2026-12-19_men_sydney-thunder_sydney-sixers",
+  "home_score": 163,
+  "away_score": 163,
+  "winner": "home",
+  "margin": 5,
+  "top_runs": {
+    "player": "Lachlan Shaw",
+    "runs": 47
+  },
+  "most_economical": {
+    "player": "Jafer Chohan",
+    "economy": 5.5,
+    "overs": 2.0
+  },
+  "locked": false,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545503",
+  "notes": "Thunder won by 5 runs (DLS)",
+  "looked_up_at": "2026-12-19T12:54:47Z",
+  "status": "final"
+}
