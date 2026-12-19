@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-19T05:28:40Z` (UTC).
+Generated at `2026-12-19T08:12:00Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,9 +8,9 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 4 | 50.0% | 0.249 | margin MAE 18.2; coin 0.250; book —; missed 0 |
-| Top run scorer | 4 | 25.0% | 0.771 | missed 0 |
-| Most economical | 4 | 50.0% | 0.606 | missed 0 |
+| Match winner | 5 | 60.0% | 0.243 | margin MAE 15.6; coin 0.250; book —; missed 0 |
+| Top run scorer | 5 | 20.0% | 0.773 | missed 0 |
+| Most economical | 5 | 40.0% | 0.606 | missed 0 |
 
 ## Matches
 
@@ -20,7 +20,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 2 | Brisbane Heat vs Sydney Sixers | The Gabba, Brisbane | 2026-12-15T08:15:00Z | Away 48%/52% (margin 8) | Josh Philippe 94 | Matthew Kuhnemann → Joel Davies 4.00 (2 ov) | away 169-225 |
 | 3 | Sydney Thunder vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2026-12-16T08:15:00Z | Home 53%/47% (margin 12) | David Warner → Matthew Short 78 | Chris Green 6.75 (4 ov) | away 205-223 |
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | Home 54%/46% (margin 14) | Ben McDermott → Bevon Jacobs 50 | Adam Zampa 5.25 (4 ov) | away 157-158 |
-| 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | Home 53%/47% (margin 10) | Ben Stokes | Todd Murphy | unavailable |
+| 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | Home 53%/47% (margin 10) | Ben Stokes → Glenn Maxwell 53 | Todd Murphy → Matthew Short 5.50 (2 ov) | home 157-155 |
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | Away 46%/54% (margin 14) | David Warner | Chris Green | — |
 | 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | pending | pending | pending | — |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | pending | pending | pending | — |

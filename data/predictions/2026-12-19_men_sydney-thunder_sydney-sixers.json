@@ -748,6 +748,341 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-19T08:10:55Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-19T08:15:00Z",
+      "venue": "ENGIE Stadium, Sydney",
+      "conditions_notes": "ENGIE Stadium (Sydney Showground) generally offers a balanced T20 surface where spin can grip in the middle overs. Sixers won the toss and elected to field, looking to exploit fresh conditions before chasing under lights where dew may assist batting.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.46,
+          "away_win_prob": 0.54,
+          "predicted_margin": 14,
+          "predicted_winner": "away",
+          "reasoning": "Sydney Sixers hold a strong historical dominance in the Sydney Smash and possess a well-balanced bowling unit featuring Abbott, Dwarshuis, Kerr, and Chohan. Electing to bowl first provides them with a chasing advantage at the Showground."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "David Warner",
+            "Josh Philippe",
+            "Tim Seifert",
+            "Sam Konstas",
+            "Cameron Bancroft"
+          ],
+          "pick": "David Warner",
+          "probs": {
+            "David Warner": 0.28,
+            "Josh Philippe": 0.22,
+            "Tim Seifert": 0.2,
+            "Sam Konstas": 0.16,
+            "Cameron Bancroft": 0.14
+          },
+          "reasoning": "David Warner opens the batting for Thunder and will have the full 20 overs to build a significant innings batting first, making him the highest floor and ceiling run-scorer."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Chris Green",
+            "Trent Boult",
+            "Jafer Chohan",
+            "Ben Dwarshuis",
+            "Sean Abbott"
+          ],
+          "pick": "Chris Green",
+          "probs": {
+            "Chris Green": 0.28,
+            "Trent Boult": 0.2,
+            "Jafer Chohan": 0.22,
+            "Ben Dwarshuis": 0.16,
+            "Sean Abbott": 0.14
+          },
+          "reasoning": "Chris Green excels at his home venue with accurate, flat off-breaks that consistently restrict boundary-hitting across the powerplay and middle overs.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-19T08:10:56Z",
+        "espn_event_id": "1545503",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545503",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50806312",
+          "https://content.core.api.espn.com/v1/sports/news/50807516",
+          "https://content.core.api.espn.com/v1/sports/news/50810464",
+          "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40724"
+        ],
+        "gaps": [
+          "weather: Could not geocode venue: Sydney Showground Stadium"
+        ],
+        "squads": {
+          "Sydney Thunder": [
+            {
+              "name": "David Warner",
+              "role": "Batter",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Konstas",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Bancroft",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Gilkes",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Billings",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "yes"
+            },
+            {
+              "name": "James Bazley",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Green",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Daniel Sams",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Andrews",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Trent Boult",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lockie Ferguson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Sydney Sixers": [
+            {
+              "name": "Tim Seifert",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ollie Davies",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Philippe",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "yes"
+            },
+            {
+              "name": "Lachlan Shaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Edwards",
+              "role": "Allrounder",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Jordan Silk",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Davies",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Dwarshuis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hayden Kerr",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sean Abbott",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jafer Chohan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Hugo Burdon",
+            "evidence": "Designated fielder on cricket.com.au Teams tab (not in playing XI)"
+          },
+          {
+            "name": "Jake Scott",
+            "evidence": "Designated fielder on cricket.com.au Teams tab (not in playing XI)"
+          }
+        ],
+        "batting_pool": [
+          "David Warner",
+          "Sam Konstas",
+          "Cameron Bancroft",
+          "Matthew Gilkes",
+          "Sam Billings",
+          "James Bazley",
+          "Chris Green",
+          "Daniel Sams",
+          "Tom Andrews",
+          "Trent Boult",
+          "Lockie Ferguson",
+          "Tim Seifert",
+          "Ollie Davies",
+          "Josh Philippe",
+          "Lachlan Shaw",
+          "Jack Edwards",
+          "Jordan Silk",
+          "Joel Davies",
+          "Ben Dwarshuis",
+          "Hayden Kerr",
+          "Sean Abbott",
+          "Jafer Chohan"
+        ],
+        "bowling_pool": [
+          "James Bazley",
+          "Chris Green",
+          "Daniel Sams",
+          "Tom Andrews",
+          "Trent Boult",
+          "Lockie Ferguson",
+          "Jack Edwards",
+          "Ben Dwarshuis",
+          "Hayden Kerr",
+          "Sean Abbott",
+          "Jafer Chohan"
+        ],
+        "weather": {
+          "status": "unavailable",
+          "reason": "Could not geocode venue: Sydney Showground Stadium"
+        },
+        "xi_locked": true,
+        "xi_status": "ready",
+        "xi_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40724",
+        "ca_fixture_id": 40724,
+        "xi_fingerprint": "David Warner|Sam Konstas|Cameron Bancroft|Matthew Gilkes|Sam Billings|James Bazley|Chris Green|Daniel Sams|Tom Andrews|Trent Boult|Lockie Ferguson|df:Hugo Burdon|Tim Seifert|Ollie Davies|Josh Philippe|Lachlan Shaw|Jack Edwards|Jordan Silk|Joel Davies|Ben Dwarshuis|Hayden Kerr|Sean Abbott|Jafer Chohan|df:Jake Scott",
+        "xi_toss_result": "Sydney Sixers won the toss and elected to field.",
+        "xi": {
+          "home": [
+            "David Warner",
+            "Sam Konstas",
+            "Cameron Bancroft",
+            "Matthew Gilkes",
+            "Sam Billings",
+            "James Bazley",
+            "Chris Green",
+            "Daniel Sams",
+            "Tom Andrews",
+            "Trent Boult",
+            "Lockie Ferguson"
+          ],
+          "away": [
+            "Tim Seifert",
+            "Ollie Davies",
+            "Josh Philippe",
+            "Lachlan Shaw",
+            "Jack Edwards",
+            "Jordan Silk",
+            "Joel Davies",
+            "Ben Dwarshuis",
+            "Hayden Kerr",
+            "Sean Abbott",
+            "Jafer Chohan"
+          ],
+          "designated_fielders": {
+            "Sydney Thunder": [
+              "Hugo Burdon"
+            ],
+            "Sydney Sixers": [
+              "Jake Scott"
+            ]
+          }
+        },
+        "news_headlines": [
+          {
+            "headline": "Sangakkara: Jaiswal 'wanted to explore some options' but is 'fully committed' to Rajasthan Royals",
+            "published": "2026-12-17T04:43:08Z"
+          },
+          {
+            "headline": "Tribe makes Test debut at Wanderers as Smith is ruled out with illness ",
+            "published": "2026-12-17T07:57:48Z"
+          },
+          {
+            "headline": "Balbirnie left out of Ireland's ODI squad for Pakistan tour",
+            "published": "2026-12-18T04:28:03Z"
+          },
+          {
+            "headline": "Owen and Meredith likely to miss rest of the BBL through injury",
+            "published": "2026-12-19T04:59:43Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Sangakkara: Jaiswal 'wanted to explore some options' but is 'fully committed' to Rajasthan Royals",
+            "published": "2026-12-17T04:43:08Z"
+          },
+          {
+            "headline": "Tribe makes Test debut at Wanderers as Smith is ruled out with illness ",
+            "published": "2026-12-17T07:54:04Z"
+          },
+          {
+            "headline": "Balbirnie left out of Ireland's ODI squad for Pakistan tour",
+            "published": "2026-12-18T04:28:03Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Sydney Thunder",

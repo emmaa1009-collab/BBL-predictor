@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
-  "status": "unavailable",
+  "home_score": 157,
+  "away_score": 155,
+  "winner": "home",
+  "margin": 5,
+  "top_runs": {
+    "player": "Glenn Maxwell",
+    "runs": 53
+  },
+  "most_economical": {
+    "player": "Matthew Short",
+    "economy": 5.5,
+    "overs": 2.0
+  },
   "locked": false,
-  "looked_up_at": "2026-12-19T05:27:43Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545502",
+  "notes": "Stars won by 5 wkts (4b rem)",
+  "looked_up_at": "2026-12-19T08:10:55Z",
+  "status": "final"
 }

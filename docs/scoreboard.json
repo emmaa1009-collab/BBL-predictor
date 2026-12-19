@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-19T05:28:40Z",
+  "generated_at": "2026-12-19T08:12:00Z",
   "markets": {
     "winner": {
-      "n": 4,
-      "hit_rate": 0.5,
-      "brier": 0.249125,
-      "margin_mae": 18.25,
+      "n": 5,
+      "hit_rate": 0.6,
+      "brier": 0.24348,
+      "margin_mae": 15.6,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 4,
-      "hit_rate": 0.25,
-      "brier": 0.7709999999999999,
+      "n": 5,
+      "hit_rate": 0.2,
+      "brier": 0.77285,
       "missed": 0
     },
     "most_economical": {
-      "n": 4,
-      "hit_rate": 0.5,
+      "n": 5,
+      "hit_rate": 0.4,
       "brier": 0.6056999999999999,
       "missed": 0
     }
@@ -436,11 +436,17 @@
           "economy": 5.25,
           "overs": 4.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545501",
         "notes": "Heat won by 5 wkts (4b rem)",
-        "looked_up_at": "2026-12-18T07:44:32Z",
-        "status": "final"
+        "looked_up_at": "2026-12-19T08:10:55Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 157,
+          "away_score": 158,
+          "winner": "away",
+          "looked_up_at": "2026-12-18T07:44:32Z"
+        }
       }
     },
     {
@@ -502,13 +508,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.22089999999999999,
+        "margin_error": 5,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Ben Stokes",
+        "brier": 0.7784
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Todd Murphy",
+        "brier": null
+      },
       "result": {
         "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
-        "status": "unavailable",
+        "home_score": 157,
+        "away_score": 155,
+        "winner": "home",
+        "margin": 5,
+        "top_runs": {
+          "player": "Glenn Maxwell",
+          "runs": 53
+        },
+        "most_economical": {
+          "player": "Matthew Short",
+          "economy": 5.5,
+          "overs": 2.0
+        },
         "locked": false,
-        "looked_up_at": "2026-12-19T05:27:43Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545502",
+        "notes": "Stars won by 5 wkts (4b rem)",
+        "looked_up_at": "2026-12-19T08:10:55Z",
+        "status": "final"
       }
     },
     {
@@ -522,7 +558,7 @@
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-19T05:27:43Z",
+        "made_at": "2026-12-19T08:10:55Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
@@ -531,45 +567,45 @@
             "away_win_prob": 0.54,
             "predicted_margin": 14,
             "predicted_winner": "away",
-            "reasoning": "Sydney Sixers possess a well-balanced squad with extensive Sydney Smash experience and bowling depth across all phases through Abbott, Dwarshuis, and Jordan. While Thunder boast high-profile weapons in Warner and Boult, Sixers have historically dominated this rivalry and have superior middle-order consistency."
+            "reasoning": "Sydney Sixers hold a strong historical dominance in the Sydney Smash and possess a well-balanced bowling unit featuring Abbott, Dwarshuis, Kerr, and Chohan. Electing to bowl first provides them with a chasing advantage at the Showground."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "David Warner",
               "Josh Philippe",
-              "Cameron Bancroft",
               "Tim Seifert",
-              "Oliver Davies"
+              "Sam Konstas",
+              "Cameron Bancroft"
             ],
             "pick": "David Warner",
             "probs": {
               "David Warner": 0.28,
-              "Josh Philippe": 0.24,
-              "Cameron Bancroft": 0.18,
-              "Tim Seifert": 0.16,
-              "Oliver Davies": 0.14
+              "Josh Philippe": 0.22,
+              "Tim Seifert": 0.2,
+              "Sam Konstas": 0.16,
+              "Cameron Bancroft": 0.14
             },
-            "reasoning": "David Warner is the focal point of Thunder's top order at his home ground. Opening the batting gives him the maximum overs against the new ball during the powerplay, making him the highest floor and ceiling run-scorer pick."
+            "reasoning": "David Warner opens the batting for Thunder and will have the full 20 overs to build a significant innings batting first, making him the highest floor and ceiling run-scorer."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Chris Green",
-              "Tanveer Sangha",
-              "Ben Dwarshuis",
               "Trent Boult",
-              "Jack Edwards"
+              "Jafer Chohan",
+              "Ben Dwarshuis",
+              "Sean Abbott"
             ],
             "pick": "Chris Green",
             "probs": {
-              "Chris Green": 0.31,
-              "Tanveer Sangha": 0.22,
-              "Ben Dwarshuis": 0.18,
-              "Trent Boult": 0.16,
-              "Jack Edwards": 0.13
+              "Chris Green": 0.28,
+              "Trent Boult": 0.2,
+              "Jafer Chohan": 0.22,
+              "Ben Dwarshuis": 0.16,
+              "Sean Abbott": 0.14
             },
-            "reasoning": "Chris Green is exceptionally reliable at ENGIE Stadium, where his flat off-breaks and darting trajectories are difficult to get under in the powerplay and middle overs. He routinely finishes with an economy well under 7.0 at this ground.",
+            "reasoning": "Chris Green excels at his home venue with accurate, flat off-breaks that consistently restrict boundary-hitting across the powerplay and middle overs.",
             "min_overs": 2.0
           }
         }

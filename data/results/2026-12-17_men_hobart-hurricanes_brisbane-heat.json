@@ -13,9 +13,15 @@
     "economy": 5.25,
     "overs": 4.0
   },
-  "locked": false,
+  "locked": true,
   "source": "https://www.espn.com/cricket/series/8044/scorecard/1545501",
   "notes": "Heat won by 5 wkts (4b rem)",
-  "looked_up_at": "2026-12-18T07:44:32Z",
-  "status": "final"
+  "looked_up_at": "2026-12-19T08:10:55Z",
+  "status": "final",
+  "prior_lookup": {
+    "home_score": 157,
+    "away_score": 158,
+    "winner": "away",
+    "looked_up_at": "2026-12-18T07:44:32Z"
+  }
 }
