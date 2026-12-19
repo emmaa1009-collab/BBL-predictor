@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:34:33Z",
+  "generated_at": "2026-12-19T00:41:37Z",
   "markets": {
     "winner": {
       "n": 4,
@@ -506,7 +506,7 @@
         "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-18T13:34:32Z",
+        "looked_up_at": "2026-12-19T00:41:20Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -521,7 +521,55 @@
       "first_ball_utc": "2026-12-19T08:15:00Z",
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-19T00:41:20Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.47,
+            "away_win_prob": 0.53,
+            "predicted_margin": 6,
+            "predicted_winner": "away",
+            "reasoning": "The Sydney Sixers maintain a strong historical record in the Sydney Smash and boast an exceptionally well-balanced bowling unit featuring Sean Abbott, Ben Dwarshuis, and Chris Jordan. Thunder field an explosive pace attack with Trent Boult and Lockie Ferguson, but Sixers' depth and composure in derby situations give them a narrow edge."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "David Warner",
+              "Josh Philippe",
+              "Steven Smith",
+              "Cameron Bancroft"
+            ],
+            "pick": "David Warner",
+            "probs": {
+              "David Warner": 0.32,
+              "Josh Philippe": 0.28,
+              "Steven Smith": 0.24,
+              "Cameron Bancroft": 0.16
+            },
+            "reasoning": "David Warner takes full advantage of the field restrictions in the powerplay at ENGIE Stadium. Facing a potent Sixers attack, his role as the primary accumulator and aggressor makes him Thunder's highest-probability run-scorer."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Chris Green",
+              "Tanveer Sangha",
+              "Ben Dwarshuis",
+              "Trent Boult"
+            ],
+            "pick": "Chris Green",
+            "probs": {
+              "Chris Green": 0.34,
+              "Tanveer Sangha": 0.26,
+              "Ben Dwarshuis": 0.22,
+              "Trent Boult": 0.18
+            },
+            "reasoning": "Chris Green regularly bowls during the powerplay and middle overs with exceptional control on this ground, using subtle variations in pace and trajectory that prove difficult to hit cleanly.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
