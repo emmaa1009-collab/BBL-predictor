@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:54:48Z",
+  "generated_at": "2026-12-19T23:55:52Z",
   "markets": {
     "winner": {
       "n": 6,
@@ -665,7 +665,59 @@
       "first_ball_utc": "2026-12-20T08:15:00Z",
       "venue": "Optus Stadium, Perth",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-19T23:55:34Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.67,
+            "away_win_prob": 0.33,
+            "predicted_margin": 18,
+            "predicted_winner": "home",
+            "reasoning": "Perth Scorchers have formidable home advantage at Optus Stadium and field a potent bowling unit led by Jhye Richardson and Lance Morris alongside Mitchell Marsh and Aaron Hardie. Hobart Hurricanes are heavily depleted by injuries to key players Nathan Ellis, Riley Meredith, Ben McDermott, and Mitchell Owen."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Mitchell Marsh",
+              "Aaron Hardie",
+              "Zak Crawley",
+              "Jake Weatherald",
+              "Shai Hope"
+            ],
+            "pick": "Mitchell Marsh",
+            "probs": {
+              "Mitchell Marsh": 0.32,
+              "Aaron Hardie": 0.24,
+              "Zak Crawley": 0.18,
+              "Jake Weatherald": 0.14,
+              "Shai Hope": 0.12
+            },
+            "reasoning": "Mitchell Marsh thrives in Perth conditions where fast, bouncy surfaces play directly into his dominant back-foot game and power hitting. With Hurricanes missing key pace spearheads Ellis and Meredith, Scorchers top-order batters have an excellent matchup."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Ashton Agar",
+              "Adam Zampa",
+              "Jhye Richardson",
+              "Lance Morris",
+              "Beau Webster"
+            ],
+            "pick": "Ashton Agar",
+            "probs": {
+              "Ashton Agar": 0.3,
+              "Adam Zampa": 0.25,
+              "Jhye Richardson": 0.2,
+              "Lance Morris": 0.13,
+              "Beau Webster": 0.12
+            },
+            "reasoning": "Ashton Agar routinely restricts scoring at Optus Stadium by utilizing defensive lines, skid, and the venue's large square boundaries. Adam Zampa is also a threat, but Scorchers' control and home familiarity give Agar the edge.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {

@@ -1,0 +1,380 @@
+{
+  "match_id": "2026-12-20_men_perth-scorchers_hobart-hurricanes",
+  "versions": [
+    {
+      "made_at": "2026-12-19T23:55:34Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-20T08:15:00Z",
+      "venue": "Optus Stadium, Perth",
+      "conditions_notes": "Perth Stadium (Optus Stadium) typically offers trademark pace, carry, and steep bounce. Night fixtures provide ideal batting surfaces once settled with some early swing and bounce for quicks. Weather in Perth is expected to be clear and warm for an evening match.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.67,
+          "away_win_prob": 0.33,
+          "predicted_margin": 18,
+          "predicted_winner": "home",
+          "reasoning": "Perth Scorchers have formidable home advantage at Optus Stadium and field a potent bowling unit led by Jhye Richardson and Lance Morris alongside Mitchell Marsh and Aaron Hardie. Hobart Hurricanes are heavily depleted by injuries to key players Nathan Ellis, Riley Meredith, Ben McDermott, and Mitchell Owen."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Mitchell Marsh",
+            "Aaron Hardie",
+            "Zak Crawley",
+            "Jake Weatherald",
+            "Shai Hope"
+          ],
+          "pick": "Mitchell Marsh",
+          "probs": {
+            "Mitchell Marsh": 0.32,
+            "Aaron Hardie": 0.24,
+            "Zak Crawley": 0.18,
+            "Jake Weatherald": 0.14,
+            "Shai Hope": 0.12
+          },
+          "reasoning": "Mitchell Marsh thrives in Perth conditions where fast, bouncy surfaces play directly into his dominant back-foot game and power hitting. With Hurricanes missing key pace spearheads Ellis and Meredith, Scorchers top-order batters have an excellent matchup."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Ashton Agar",
+            "Adam Zampa",
+            "Jhye Richardson",
+            "Lance Morris",
+            "Beau Webster"
+          ],
+          "pick": "Ashton Agar",
+          "probs": {
+            "Ashton Agar": 0.3,
+            "Adam Zampa": 0.25,
+            "Jhye Richardson": 0.2,
+            "Lance Morris": 0.13,
+            "Beau Webster": 0.12
+          },
+          "reasoning": "Ashton Agar routinely restricts scoring at Optus Stadium by utilizing defensive lines, skid, and the venue's large square boundaries. Adam Zampa is also a threat, but Scorchers' control and home familiarity give Agar the edge.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-19T23:55:36Z",
+        "espn_event_id": "1545504",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545504",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50824504"
+        ],
+        "gaps": [
+          "weather: Could not geocode venue: Perth Stadium"
+        ],
+        "squads": {
+          "Perth Scorchers": [
+            {
+              "name": "Ashton Agar",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mahli Beardman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cooper Connolly",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brody Couch",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Zak Crawley",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Curtis",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aneurin Donald",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Albert Esterhuysen",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Fanning",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aaron Hardie",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Calvin Harrison",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Malajczuk",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Marsh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lance Morris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Paris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jhye Richardson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ashton Turner",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Wasley",
+              "role": "Unknown",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Hobart Hurricanes": [
+            {
+              "name": "Marcus Bean",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Iain Carlisle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nikhil Chaudhary",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim David",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan Ellis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Gannon",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nick Hobson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Shai Hope",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben McDermott",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Meredith",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Owen",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Prestwidge",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Rishad Hossain",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Billy Stanlake",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Ward",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Weatherald",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Beau Webster",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Adam Zampa",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Riley Meredith",
+            "evidence": "Hobart Hurricanes have been dealt a major blow with Mitchell Owen and Riley Meredith all but certain to be ruled out of the remainder of the BBL following bizarre injuries in the opening game of the season. Owen suffered"
+          },
+          {
+            "name": "Nathan Ellis",
+            "evidence": "Mitch, who were looking to make a big impact on the Big Bash following their recent time in the Australian T20 squad.\" Hurricanes are still missing their skipper Nathan Ellis , who is yet to return from a side strain he "
+          },
+          {
+            "name": "Ben McDermott",
+            "evidence": "He was expected to be fit for the recent T20I series against England but missed all five matches and then the opening BBL game. He has been ruled out of Hurricanes' second match against Perth Scorchers on Sunday in Perth"
+          }
+        ],
+        "batting_pool": [
+          "Cooper Connolly",
+          "Zak Crawley",
+          "Joel Curtis",
+          "Aneurin Donald",
+          "Sam Fanning",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Mitchell Marsh",
+          "Ashton Turner",
+          "Corey Wasley",
+          "Nikhil Chaudhary",
+          "Tim David",
+          "Nick Hobson",
+          "Shai Hope",
+          "Mitchell Owen",
+          "Rishad Hossain",
+          "Tim Ward",
+          "Jake Weatherald",
+          "Beau Webster"
+        ],
+        "bowling_pool": [
+          "Ashton Agar",
+          "Mahli Beardman",
+          "Cooper Connolly",
+          "Brody Couch",
+          "Albert Esterhuysen",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Lance Morris",
+          "Joel Paris",
+          "Jhye Richardson",
+          "Marcus Bean",
+          "Iain Carlisle",
+          "Nikhil Chaudhary",
+          "Cameron Gannon",
+          "Mitchell Owen",
+          "Will Prestwidge",
+          "Rishad Hossain",
+          "Billy Stanlake",
+          "Beau Webster",
+          "Adam Zampa"
+        ],
+        "weather": {
+          "status": "unavailable",
+          "reason": "Could not geocode venue: Perth Stadium"
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Owen and Meredith likely to miss rest of the BBL through injury",
+            "published": "2026-12-19T04:59:43Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Owen and Meredith likely to miss rest of the BBL through injury",
+            "published": "2026-12-19T04:59:43Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Perth Scorchers",
+  "away": "Hobart Hurricanes"
+}
