@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:41:37Z",
+  "generated_at": "2026-12-19T05:28:40Z",
   "markets": {
     "winner": {
       "n": 4,
@@ -506,7 +506,7 @@
         "match_id": "2026-12-18_men_melbourne-stars_adelaide-strikers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-19T00:41:20Z",
+        "looked_up_at": "2026-12-19T05:27:43Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -522,33 +522,35 @@
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-19T00:41:20Z",
+        "made_at": "2026-12-19T05:27:43Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.47,
-            "away_win_prob": 0.53,
-            "predicted_margin": 6,
+            "home_win_prob": 0.46,
+            "away_win_prob": 0.54,
+            "predicted_margin": 14,
             "predicted_winner": "away",
-            "reasoning": "The Sydney Sixers maintain a strong historical record in the Sydney Smash and boast an exceptionally well-balanced bowling unit featuring Sean Abbott, Ben Dwarshuis, and Chris Jordan. Thunder field an explosive pace attack with Trent Boult and Lockie Ferguson, but Sixers' depth and composure in derby situations give them a narrow edge."
+            "reasoning": "Sydney Sixers possess a well-balanced squad with extensive Sydney Smash experience and bowling depth across all phases through Abbott, Dwarshuis, and Jordan. While Thunder boast high-profile weapons in Warner and Boult, Sixers have historically dominated this rivalry and have superior middle-order consistency."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "David Warner",
               "Josh Philippe",
-              "Steven Smith",
-              "Cameron Bancroft"
+              "Cameron Bancroft",
+              "Tim Seifert",
+              "Oliver Davies"
             ],
             "pick": "David Warner",
             "probs": {
-              "David Warner": 0.32,
-              "Josh Philippe": 0.28,
-              "Steven Smith": 0.24,
-              "Cameron Bancroft": 0.16
+              "David Warner": 0.28,
+              "Josh Philippe": 0.24,
+              "Cameron Bancroft": 0.18,
+              "Tim Seifert": 0.16,
+              "Oliver Davies": 0.14
             },
-            "reasoning": "David Warner takes full advantage of the field restrictions in the powerplay at ENGIE Stadium. Facing a potent Sixers attack, his role as the primary accumulator and aggressor makes him Thunder's highest-probability run-scorer."
+            "reasoning": "David Warner is the focal point of Thunder's top order at his home ground. Opening the batting gives him the maximum overs against the new ball during the powerplay, making him the highest floor and ceiling run-scorer pick."
           },
           "most_economical": {
             "status": "ok",
@@ -556,16 +558,18 @@
               "Chris Green",
               "Tanveer Sangha",
               "Ben Dwarshuis",
-              "Trent Boult"
+              "Trent Boult",
+              "Jack Edwards"
             ],
             "pick": "Chris Green",
             "probs": {
-              "Chris Green": 0.34,
-              "Tanveer Sangha": 0.26,
-              "Ben Dwarshuis": 0.22,
-              "Trent Boult": 0.18
+              "Chris Green": 0.31,
+              "Tanveer Sangha": 0.22,
+              "Ben Dwarshuis": 0.18,
+              "Trent Boult": 0.16,
+              "Jack Edwards": 0.13
             },
-            "reasoning": "Chris Green regularly bowls during the powerplay and middle overs with exceptional control on this ground, using subtle variations in pace and trajectory that prove difficult to hit cleanly.",
+            "reasoning": "Chris Green is exceptionally reliable at ENGIE Stadium, where his flat off-breaks and darting trajectories are difficult to get under in the powerplay and middle overs. He routinely finishes with an economy well under 7.0 at this ground.",
             "min_overs": 2.0
           }
         }
