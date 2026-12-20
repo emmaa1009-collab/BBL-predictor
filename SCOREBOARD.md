@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-19T23:55:52Z` (UTC).
+Generated at `2026-12-20T05:18:11Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -22,7 +22,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | Home 54%/46% (margin 14) | Ben McDermott → Bevon Jacobs 50 | Adam Zampa 5.25 (4 ov) | away 157-158 |
 | 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | Home 53%/47% (margin 10) | Ben Stokes → Glenn Maxwell 53 | Todd Murphy → Matthew Short 5.50 (2 ov) | home 157-155 |
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | Away 46%/54% (margin 14) | David Warner → Lachlan Shaw 47 | Chris Green → Jafer Chohan 5.50 (2 ov) | home 163-163 |
-| 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 67%/33% (margin 18) | Mitchell Marsh | Ashton Agar | — |
+| 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 68%/32% (margin 22) | Mitchell Marsh | Ashton Agar | — |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | pending | pending | pending | — |
 | 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | pending | pending | pending | — |
 | 10 | Adelaide Strikers vs Sydney Thunder | Adelaide Oval, Adelaide | 2026-12-23T08:15:00Z | pending | pending | pending | — |

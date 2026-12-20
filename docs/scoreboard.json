@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:55:52Z",
+  "generated_at": "2026-12-20T05:18:11Z",
   "markets": {
     "winner": {
       "n": 6,
@@ -666,16 +666,16 @@
       "venue": "Optus Stadium, Perth",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-19T23:55:34Z",
+        "made_at": "2026-12-20T05:17:42Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.67,
-            "away_win_prob": 0.33,
-            "predicted_margin": 18,
+            "home_win_prob": 0.68,
+            "away_win_prob": 0.32,
+            "predicted_margin": 22,
             "predicted_winner": "home",
-            "reasoning": "Perth Scorchers have formidable home advantage at Optus Stadium and field a potent bowling unit led by Jhye Richardson and Lance Morris alongside Mitchell Marsh and Aaron Hardie. Hobart Hurricanes are heavily depleted by injuries to key players Nathan Ellis, Riley Meredith, Ben McDermott, and Mitchell Owen."
+            "reasoning": "Perth Scorchers are historically formidable at Optus Stadium and field a potent lineup led by Mitchell Marsh, Aaron Hardie, and Jhye Richardson. Hobart Hurricanes are heavily depleted with injuries sidelining captain Nathan Ellis, lead pacer Riley Meredith, allrounder Mitchell Owen, and keeper-batter Ben McDermott."
           },
           "top_runs": {
             "status": "ok",
@@ -688,13 +688,13 @@
             ],
             "pick": "Mitchell Marsh",
             "probs": {
-              "Mitchell Marsh": 0.32,
-              "Aaron Hardie": 0.24,
-              "Zak Crawley": 0.18,
-              "Jake Weatherald": 0.14,
-              "Shai Hope": 0.12
+              "Mitchell Marsh": 0.28,
+              "Aaron Hardie": 0.22,
+              "Zak Crawley": 0.2,
+              "Jake Weatherald": 0.16,
+              "Shai Hope": 0.14
             },
-            "reasoning": "Mitchell Marsh thrives in Perth conditions where fast, bouncy surfaces play directly into his dominant back-foot game and power hitting. With Hurricanes missing key pace spearheads Ellis and Meredith, Scorchers top-order batters have an excellent matchup."
+            "reasoning": "Mitchell Marsh excels on his bouncy home surface in Perth, batting at the top of the order with immense boundary-clearing power against a weakened Hurricanes pace attack."
           },
           "most_economical": {
             "status": "ok",
@@ -702,18 +702,16 @@
               "Ashton Agar",
               "Adam Zampa",
               "Jhye Richardson",
-              "Lance Morris",
-              "Beau Webster"
+              "Aaron Hardie"
             ],
             "pick": "Ashton Agar",
             "probs": {
               "Ashton Agar": 0.3,
-              "Adam Zampa": 0.25,
-              "Jhye Richardson": 0.2,
-              "Lance Morris": 0.13,
-              "Beau Webster": 0.12
+              "Adam Zampa": 0.28,
+              "Jhye Richardson": 0.24,
+              "Aaron Hardie": 0.18
             },
-            "reasoning": "Ashton Agar routinely restricts scoring at Optus Stadium by utilizing defensive lines, skid, and the venue's large square boundaries. Adam Zampa is also a threat, but Scorchers' control and home familiarity give Agar the edge.",
+            "reasoning": "Ashton Agar has a proven track record of controlling the middle overs at Optus Stadium, firing through flat, accurate deliveries that deny batters room to hit.",
             "min_overs": 2.0
           }
         }
