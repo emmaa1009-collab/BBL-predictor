@@ -13,9 +13,15 @@
     "economy": 5.5,
     "overs": 2.0
   },
-  "locked": false,
+  "locked": true,
   "source": "https://www.espn.com/cricket/series/8044/scorecard/1545503",
   "notes": "Thunder won by 5 runs (DLS)",
-  "looked_up_at": "2026-12-19T12:54:47Z",
-  "status": "final"
+  "looked_up_at": "2026-12-20T12:59:59Z",
+  "status": "final",
+  "prior_lookup": {
+    "home_score": 163,
+    "away_score": 163,
+    "winner": "home",
+    "looked_up_at": "2026-12-19T12:54:47Z"
+  }
 }

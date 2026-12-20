@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-20T10:58:14Z` (UTC).
+Generated at `2026-12-20T13:00:00Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,9 +8,9 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 6 | 50.0% | 0.252 | margin MAE 14.5; coin 0.250; book —; missed 0 |
-| Top run scorer | 6 | 16.7% | 0.773 | missed 0 |
-| Most economical | 6 | 33.3% | 0.661 | missed 0 |
+| Match winner | 7 | 57.1% | 0.230 | margin MAE 14.7; coin 0.250; book —; missed 0 |
+| Top run scorer | 7 | 28.6% | 0.749 | missed 0 |
+| Most economical | 7 | 28.6% | 0.661 | missed 0 |
 
 ## Matches
 
@@ -22,7 +22,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 4 | Hobart Hurricanes vs Brisbane Heat | Ninja Stadium, Hobart | 2026-12-17T08:15:00Z | Home 54%/46% (margin 14) | Ben McDermott → Bevon Jacobs 50 | Adam Zampa 5.25 (4 ov) | away 157-158 |
 | 5 | Melbourne Stars vs Adelaide Strikers | MCG, Melbourne | 2026-12-18T08:15:00Z | Home 53%/47% (margin 10) | Ben Stokes → Glenn Maxwell 53 | Todd Murphy → Matthew Short 5.50 (2 ov) | home 157-155 |
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | Away 46%/54% (margin 14) | David Warner → Lachlan Shaw 47 | Chris Green → Jafer Chohan 5.50 (2 ov) | home 163-163 |
-| 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 68%/32% (margin 22) | Mitchell Marsh | Ashton Agar | — |
+| 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 68%/32% (margin 22) | Mitchell Marsh 44 | Ashton Agar → Lance Morris 2.75 (4 ov) | home 131-130 |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | pending | pending | pending | — |
 | 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | pending | pending | pending | — |
 | 10 | Adelaide Strikers vs Sydney Thunder | Adelaide Oval, Adelaide | 2026-12-23T08:15:00Z | pending | pending | pending | — |

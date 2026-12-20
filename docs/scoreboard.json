@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-20T10:58:14Z",
+  "generated_at": "2026-12-20T13:00:00Z",
   "markets": {
     "winner": {
-      "n": 6,
-      "hit_rate": 0.5,
-      "brier": 0.2515,
-      "margin_mae": 14.5,
+      "n": 7,
+      "hit_rate": 0.5714285714285714,
+      "brier": 0.2302,
+      "margin_mae": 14.714285714285714,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 6,
-      "hit_rate": 0.16666666666666666,
-      "brier": 0.77285,
+      "n": 7,
+      "hit_rate": 0.2857142857142857,
+      "brier": 0.74868,
       "missed": 0
     },
     "most_economical": {
-      "n": 6,
-      "hit_rate": 0.3333333333333333,
+      "n": 7,
+      "hit_rate": 0.2857142857142857,
       "brier": 0.6611333333333332,
       "missed": 0
     }
@@ -648,11 +648,17 @@
           "economy": 5.5,
           "overs": 2.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545503",
         "notes": "Thunder won by 5 runs (DLS)",
-        "looked_up_at": "2026-12-19T12:54:47Z",
-        "status": "final"
+        "looked_up_at": "2026-12-20T12:59:59Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 163,
+          "away_score": 163,
+          "winner": "home",
+          "looked_up_at": "2026-12-19T12:54:47Z"
+        }
       }
     },
     {
@@ -716,7 +722,44 @@
           }
         }
       },
-      "result": null
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.10239999999999996,
+        "margin_error": 16,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 1.0,
+        "pick": "Mitchell Marsh",
+        "brier": 0.6519999999999999
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Ashton Agar",
+        "brier": null
+      },
+      "result": {
+        "match_id": "2026-12-20_men_perth-scorchers_hobart-hurricanes",
+        "home_score": 131,
+        "away_score": 130,
+        "winner": "home",
+        "margin": 6,
+        "top_runs": {
+          "player": "Mitchell Marsh",
+          "runs": 44
+        },
+        "most_economical": {
+          "player": "Lance Morris",
+          "economy": 2.75,
+          "overs": 4.0
+        },
+        "locked": false,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545504",
+        "notes": "Scorchers won by 6 wkts (36b rem)",
+        "looked_up_at": "2026-12-20T12:59:59Z",
+        "status": "final"
+      }
     },
     {
       "match_id": "2026-12-21_men_melbourne-stars_brisbane-heat",

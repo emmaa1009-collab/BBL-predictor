@@ -1,0 +1,21 @@
+{
+  "match_id": "2026-12-20_men_perth-scorchers_hobart-hurricanes",
+  "home_score": 131,
+  "away_score": 130,
+  "winner": "home",
+  "margin": 6,
+  "top_runs": {
+    "player": "Mitchell Marsh",
+    "runs": 44
+  },
+  "most_economical": {
+    "player": "Lance Morris",
+    "economy": 2.75,
+    "overs": 4.0
+  },
+  "locked": false,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545504",
+  "notes": "Scorchers won by 6 wkts (36b rem)",
+  "looked_up_at": "2026-12-20T12:59:59Z",
+  "status": "final"
+}
