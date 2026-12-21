@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-21T09:15:00Z",
+  "generated_at": "2026-12-21T13:21:43Z",
   "markets": {
     "winner": {
-      "n": 7,
-      "hit_rate": 0.5714285714285714,
-      "brier": 0.2302,
-      "margin_mae": 14.714285714285714,
+      "n": 8,
+      "hit_rate": 0.625,
+      "brier": 0.2290375,
+      "margin_mae": 13.75,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 7,
-      "hit_rate": 0.2857142857142857,
+      "n": 8,
+      "hit_rate": 0.25,
       "brier": 0.74868,
       "missed": 0
     },
     "most_economical": {
-      "n": 7,
-      "hit_rate": 0.2857142857142857,
+      "n": 8,
+      "hit_rate": 0.25,
       "brier": 0.6611333333333332,
       "missed": 0
     }
@@ -754,11 +754,17 @@
           "economy": 2.75,
           "overs": 4.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545504",
         "notes": "Scorchers won by 6 wkts (36b rem)",
-        "looked_up_at": "2026-12-20T12:59:59Z",
-        "status": "final"
+        "looked_up_at": "2026-12-21T13:21:42Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 131,
+          "away_score": 130,
+          "winner": "home",
+          "looked_up_at": "2026-12-20T12:59:59Z"
+        }
       }
     },
     {
@@ -820,7 +826,47 @@
           }
         }
       },
-      "result": null
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.22089999999999999,
+        "margin_error": 7,
+        "predicted_winner": "away",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Finn Allen",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Matthew Kuhnemann",
+        "brier": null
+      },
+      "result": {
+        "match_id": "2026-12-21_men_melbourne-stars_brisbane-heat",
+        "home_score": 149,
+        "away_score": 152,
+        "winner": "away",
+        "margin": 5,
+        "top_runs": {
+          "player": "Hugh Weibgen",
+          "runs": 55
+        },
+        "most_economical": {
+          "tied_players": [
+            "Nathan McSweeney",
+            "Jamie Overton"
+          ],
+          "economy": 5.0,
+          "overs": 2.0
+        },
+        "locked": false,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545505",
+        "notes": "Heat won by 5 wkts (11b rem)",
+        "looked_up_at": "2026-12-21T13:21:42Z",
+        "status": "final"
+      }
     },
     {
       "match_id": "2026-12-22_men_sydney-sixers_melbourne-renegades",
