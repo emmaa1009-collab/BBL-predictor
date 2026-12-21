@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:00:00Z",
+  "generated_at": "2026-12-21T00:31:32Z",
   "markets": {
     "winner": {
       "n": 7,
@@ -771,7 +771,55 @@
       "first_ball_utc": "2026-12-21T08:15:00Z",
       "venue": "Junction Oval, Melbourne",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-21T00:31:03Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.48,
+            "away_win_prob": 0.52,
+            "predicted_margin": 8,
+            "predicted_winner": "away",
+            "reasoning": "Brisbane Heat hold a dominant recent head-to-head record over the Melbourne Stars, having won each of their last five meetings. While Melbourne started their campaign with a solid win against Adelaide, Heat's balanced bowling group (featuring Johnson, Bartlett, and Kuhnemann) provides them with a slight edge in tight overs."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Glenn Maxwell",
+              "Sam Harper",
+              "Matt Renshaw",
+              "Tim Robinson"
+            ],
+            "pick": "Glenn Maxwell",
+            "probs": {
+              "Glenn Maxwell": 0.32,
+              "Sam Harper": 0.24,
+              "Matt Renshaw": 0.23,
+              "Tim Robinson": 0.21
+            },
+            "reasoning": "Maxwell entered the tournament in sparkling touch, anchoring Stars' chase with 53 off 34 against Adelaide to become the competition's second-highest run scorer. His ability to dominate spin and pace through the middle and death overs makes him the prime run-scoring candidate."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Todd Murphy",
+              "Peter Siddle",
+              "Matthew Kuhnemann",
+              "Spencer Johnson"
+            ],
+            "pick": "Todd Murphy",
+            "probs": {
+              "Todd Murphy": 0.3,
+              "Peter Siddle": 0.25,
+              "Matthew Kuhnemann": 0.25,
+              "Spencer Johnson": 0.2
+            },
+            "reasoning": "Todd Murphy showed superb control in match one, recording 1 for 26 from his full four-over allotment against Strikers. On a warm, dry evening at Junction Oval, his flatter trajectory and tight lines make him well suited to keeping scoring rates restrained.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {

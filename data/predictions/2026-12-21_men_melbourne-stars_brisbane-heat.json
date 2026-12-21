@@ -1,0 +1,436 @@
+{
+  "match_id": "2026-12-21_men_melbourne-stars_brisbane-heat",
+  "versions": [
+    {
+      "made_at": "2026-12-21T00:31:03Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-21T08:15:00Z",
+      "venue": "Junction Oval, Melbourne",
+      "conditions_notes": "Very warm and dry evening in Melbourne with temperatures in the mid-30s dropping to 32C during play. Humidity under 35% with calm winds. Junction Oval offers true bounce and fast outfields with relatively compact square boundaries, favouring high-scoring power hitting.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.48,
+          "away_win_prob": 0.52,
+          "predicted_margin": 8,
+          "predicted_winner": "away",
+          "reasoning": "Brisbane Heat hold a dominant recent head-to-head record over the Melbourne Stars, having won each of their last five meetings. While Melbourne started their campaign with a solid win against Adelaide, Heat's balanced bowling group (featuring Johnson, Bartlett, and Kuhnemann) provides them with a slight edge in tight overs."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Glenn Maxwell",
+            "Sam Harper",
+            "Matt Renshaw",
+            "Tim Robinson"
+          ],
+          "pick": "Glenn Maxwell",
+          "probs": {
+            "Glenn Maxwell": 0.32,
+            "Sam Harper": 0.24,
+            "Matt Renshaw": 0.23,
+            "Tim Robinson": 0.21
+          },
+          "reasoning": "Maxwell entered the tournament in sparkling touch, anchoring Stars' chase with 53 off 34 against Adelaide to become the competition's second-highest run scorer. His ability to dominate spin and pace through the middle and death overs makes him the prime run-scoring candidate."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Todd Murphy",
+            "Peter Siddle",
+            "Matthew Kuhnemann",
+            "Spencer Johnson"
+          ],
+          "pick": "Todd Murphy",
+          "probs": {
+            "Todd Murphy": 0.3,
+            "Peter Siddle": 0.25,
+            "Matthew Kuhnemann": 0.25,
+            "Spencer Johnson": 0.2
+          },
+          "reasoning": "Todd Murphy showed superb control in match one, recording 1 for 26 from his full four-over allotment against Strikers. On a warm, dry evening at Junction Oval, his flatter trajectory and tight lines make him well suited to keeping scoring rates restrained.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-21T00:31:05Z",
+        "espn_event_id": "1545505",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545505",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50817608",
+          "https://content.core.api.espn.com/v1/sports/news/50826516",
+          "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-21T07%3A00&end_hour=2026-12-21T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Melbourne Stars": [
+            {
+              "name": "Finn Allen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Austin Anlezark",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hilton Cartwright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Harper",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Hatcher",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Blake Macdonald",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Todd Murphy",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Craig Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jamie Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Rogers",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Peter Siddle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Spoors",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Swepson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Paul Walter",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Whitney",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Macalister Wright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Brisbane Heat": [
+            {
+              "name": "Thomas Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Xavier Bartlett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Curran",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Hearne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Usman Khawaja",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Kuhnemann",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Neser",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oli Patterson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jimmy Peirson",
+              "role": "Wicketkeeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Renshaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Gurinder Sandhu",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Wildermuth",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Hilton Cartwright",
+            "evidence": "so, Maxwell moved past Moises Henriques into second on the competition's all-time highest run-scorers list, behind Chris Lynn. Maxwell's dismissal in the power surge gave Strikers a sniff again, but Cartwright ensured a "
+          }
+        ],
+        "batting_pool": [
+          "Finn Allen",
+          "Sam Harper",
+          "Blake Macdonald",
+          "Glenn Maxwell",
+          "Craig Overton",
+          "Jamie Overton",
+          "Thomas Rogers",
+          "Matthew Spoors",
+          "Paul Walter",
+          "Macalister Wright",
+          "Max Bryant",
+          "Tom Curran",
+          "Lachlan Hearne",
+          "Bevon Jacobs",
+          "Usman Khawaja",
+          "Marnus Labuschagne",
+          "Nathan McSweeney",
+          "Michael Neser",
+          "Jimmy Peirson",
+          "Matt Renshaw",
+          "Tim Robinson",
+          "Hugh Weibgen",
+          "Jack Wildermuth"
+        ],
+        "bowling_pool": [
+          "Austin Anlezark",
+          "Liam Hatcher",
+          "Glenn Maxwell",
+          "Todd Murphy",
+          "Craig Overton",
+          "Jamie Overton",
+          "Peter Siddle",
+          "Mitchell Swepson",
+          "Paul Walter",
+          "Tom Whitney",
+          "Thomas Balkin",
+          "Xavier Bartlett",
+          "Tom Curran",
+          "Spencer Johnson",
+          "Matthew Kuhnemann",
+          "Michael Neser",
+          "Oli Patterson",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Jack Wildermuth"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-21T07%3A00&end_hour=2026-12-21T11%3A00&timezone=UTC",
+          "lat": -37.855,
+          "lon": 144.98,
+          "hours": [
+            {
+              "time_utc": "2026-12-21T07:00",
+              "temp_c": 34.6,
+              "precip_prob_pct": 0,
+              "humidity_pct": 27,
+              "cloud_cover_pct": 41,
+              "wind_kmh": 5.6
+            },
+            {
+              "time_utc": "2026-12-21T08:00",
+              "temp_c": 34.4,
+              "precip_prob_pct": 0,
+              "humidity_pct": 28,
+              "cloud_cover_pct": 41,
+              "wind_kmh": 3.8
+            },
+            {
+              "time_utc": "2026-12-21T09:00",
+              "temp_c": 33.6,
+              "precip_prob_pct": 0,
+              "humidity_pct": 31,
+              "cloud_cover_pct": 23,
+              "wind_kmh": 0.9
+            },
+            {
+              "time_utc": "2026-12-21T10:00",
+              "temp_c": 32.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 36,
+              "cloud_cover_pct": 5,
+              "wind_kmh": 2.2
+            },
+            {
+              "time_utc": "2026-12-21T11:00",
+              "temp_c": 32.2,
+              "precip_prob_pct": 0,
+              "humidity_pct": 29,
+              "cloud_cover_pct": 4,
+              "wind_kmh": 7.7
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Owen and Meredith likely to miss rest of the BBL through injury",
+            "published": "2026-12-19T04:59:43Z"
+          },
+          {
+            "headline": "Maxwell fifty seals tense five-wicket chase for Melbourne Stars",
+            "published": "2026-12-18T12:30:47Z"
+          },
+          {
+            "headline": "Ferguson stars as Thunder prevail in Sydney derby",
+            "published": "2026-12-19T13:04:46Z"
+          },
+          {
+            "headline": "'Didn't want them to even have a sniff at the win' - Gill on partnership with Kohli",
+            "published": "2026-12-20T05:29:23Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Maxwell fifty seals tense five-wicket chase for Melbourne Stars",
+            "published": "2026-12-18T12:26:49Z"
+          },
+          {
+            "headline": "Ferguson stars as Thunder prevail in Sydney derby",
+            "published": "2026-12-19T12:59:38Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Melbourne Stars",
+  "away": "Brisbane Heat"
+}
