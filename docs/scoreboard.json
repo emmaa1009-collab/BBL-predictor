@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:31:32Z",
+  "generated_at": "2026-12-21T05:54:18Z",
   "markets": {
     "winner": {
       "n": 7,
@@ -772,50 +772,50 @@
       "venue": "Junction Oval, Melbourne",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-21T00:31:03Z",
+        "made_at": "2026-12-21T05:54:00Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.48,
-            "away_win_prob": 0.52,
-            "predicted_margin": 8,
+            "home_win_prob": 0.47,
+            "away_win_prob": 0.53,
+            "predicted_margin": 12,
             "predicted_winner": "away",
-            "reasoning": "Brisbane Heat hold a dominant recent head-to-head record over the Melbourne Stars, having won each of their last five meetings. While Melbourne started their campaign with a solid win against Adelaide, Heat's balanced bowling group (featuring Johnson, Bartlett, and Kuhnemann) provides them with a slight edge in tight overs."
+            "reasoning": "Brisbane Heat bring superior bowling depth and discipline through Bartlett, Spencer Johnson, Neser, and Kuhnemann, which has historically given them an edge over the Stars (winning four of their last five H2H clashes). In a high-scoring contest at Junction Oval, Heat's balanced attack offers slightly better containment."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
+              "Finn Allen",
               "Glenn Maxwell",
-              "Sam Harper",
               "Matt Renshaw",
               "Tim Robinson"
             ],
-            "pick": "Glenn Maxwell",
+            "pick": "Finn Allen",
             "probs": {
-              "Glenn Maxwell": 0.32,
-              "Sam Harper": 0.24,
+              "Finn Allen": 0.31,
+              "Glenn Maxwell": 0.26,
               "Matt Renshaw": 0.23,
-              "Tim Robinson": 0.21
+              "Tim Robinson": 0.2
             },
-            "reasoning": "Maxwell entered the tournament in sparkling touch, anchoring Stars' chase with 53 off 34 against Adelaide to become the competition's second-highest run scorer. His ability to dominate spin and pace through the middle and death overs makes him the prime run-scoring candidate."
+            "reasoning": "Finn Allen is the most explosive top-order boundary hitter in this fixture. The compact dimensions and true surface at Junction Oval under hot, dry conditions play directly to his power-hitting strengths in the powerplay."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
-              "Todd Murphy",
-              "Peter Siddle",
               "Matthew Kuhnemann",
-              "Spencer Johnson"
+              "Spencer Johnson",
+              "Xavier Bartlett",
+              "Todd Murphy"
             ],
-            "pick": "Todd Murphy",
+            "pick": "Matthew Kuhnemann",
             "probs": {
-              "Todd Murphy": 0.3,
-              "Peter Siddle": 0.25,
-              "Matthew Kuhnemann": 0.25,
-              "Spencer Johnson": 0.2
+              "Matthew Kuhnemann": 0.3,
+              "Spencer Johnson": 0.27,
+              "Xavier Bartlett": 0.23,
+              "Todd Murphy": 0.2
             },
-            "reasoning": "Todd Murphy showed superb control in match one, recording 1 for 26 from his full four-over allotment against Strikers. On a warm, dry evening at Junction Oval, his flatter trajectory and tight lines make him well suited to keeping scoring rates restrained.",
+            "reasoning": "On a flat batting track with short boundaries, left-arm orthodox spinner Matthew Kuhnemann's trajectory, flatter trajectory into the pitch, and ability to fire deliveries into the batter's pads make him the least susceptible to leak boundaries compared to the seamers.",
             "min_overs": 2.0
           }
         }

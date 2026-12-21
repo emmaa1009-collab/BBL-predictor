@@ -429,6 +429,430 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-21T05:54:00Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-21T08:15:00Z",
+      "venue": "Junction Oval, Melbourne",
+      "conditions_notes": "Scorching conditions in Melbourne with temperatures around 34-35°C at first ball, very low humidity, clear skies, and negligible wind. Junction Oval features true bounce and relatively short boundaries, making for a very high-scoring batting paradise where bowlers will find little margin for error.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.47,
+          "away_win_prob": 0.53,
+          "predicted_margin": 12,
+          "predicted_winner": "away",
+          "reasoning": "Brisbane Heat bring superior bowling depth and discipline through Bartlett, Spencer Johnson, Neser, and Kuhnemann, which has historically given them an edge over the Stars (winning four of their last five H2H clashes). In a high-scoring contest at Junction Oval, Heat's balanced attack offers slightly better containment."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Finn Allen",
+            "Glenn Maxwell",
+            "Matt Renshaw",
+            "Tim Robinson"
+          ],
+          "pick": "Finn Allen",
+          "probs": {
+            "Finn Allen": 0.31,
+            "Glenn Maxwell": 0.26,
+            "Matt Renshaw": 0.23,
+            "Tim Robinson": 0.2
+          },
+          "reasoning": "Finn Allen is the most explosive top-order boundary hitter in this fixture. The compact dimensions and true surface at Junction Oval under hot, dry conditions play directly to his power-hitting strengths in the powerplay."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Matthew Kuhnemann",
+            "Spencer Johnson",
+            "Xavier Bartlett",
+            "Todd Murphy"
+          ],
+          "pick": "Matthew Kuhnemann",
+          "probs": {
+            "Matthew Kuhnemann": 0.3,
+            "Spencer Johnson": 0.27,
+            "Xavier Bartlett": 0.23,
+            "Todd Murphy": 0.2
+          },
+          "reasoning": "On a flat batting track with short boundaries, left-arm orthodox spinner Matthew Kuhnemann's trajectory, flatter trajectory into the pitch, and ability to fire deliveries into the batter's pads make him the least susceptible to leak boundaries compared to the seamers.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-21T05:54:01Z",
+        "espn_event_id": "1545505",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545505",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50826516",
+          "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-21T07%3A00&end_hour=2026-12-21T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Melbourne Stars": [
+            {
+              "name": "Finn Allen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Austin Anlezark",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hilton Cartwright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Harper",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Hatcher",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Blake Macdonald",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Todd Murphy",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Craig Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jamie Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Rogers",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Peter Siddle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Spoors",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Swepson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Paul Walter",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Whitney",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Macalister Wright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Brisbane Heat": [
+            {
+              "name": "Thomas Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Xavier Bartlett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Curran",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Hearne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Usman Khawaja",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Kuhnemann",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Neser",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oli Patterson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jimmy Peirson",
+              "role": "Wicketkeeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Renshaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Gurinder Sandhu",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Wildermuth",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Finn Allen",
+          "Hilton Cartwright",
+          "Sam Harper",
+          "Blake Macdonald",
+          "Glenn Maxwell",
+          "Craig Overton",
+          "Jamie Overton",
+          "Thomas Rogers",
+          "Matthew Spoors",
+          "Paul Walter",
+          "Macalister Wright",
+          "Max Bryant",
+          "Tom Curran",
+          "Lachlan Hearne",
+          "Bevon Jacobs",
+          "Usman Khawaja",
+          "Marnus Labuschagne",
+          "Nathan McSweeney",
+          "Michael Neser",
+          "Jimmy Peirson",
+          "Matt Renshaw",
+          "Tim Robinson",
+          "Hugh Weibgen",
+          "Jack Wildermuth"
+        ],
+        "bowling_pool": [
+          "Austin Anlezark",
+          "Liam Hatcher",
+          "Glenn Maxwell",
+          "Todd Murphy",
+          "Craig Overton",
+          "Jamie Overton",
+          "Peter Siddle",
+          "Mitchell Swepson",
+          "Paul Walter",
+          "Tom Whitney",
+          "Thomas Balkin",
+          "Xavier Bartlett",
+          "Tom Curran",
+          "Spencer Johnson",
+          "Matthew Kuhnemann",
+          "Michael Neser",
+          "Oli Patterson",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Jack Wildermuth"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-21T07%3A00&end_hour=2026-12-21T11%3A00&timezone=UTC",
+          "lat": -37.855,
+          "lon": 144.98,
+          "hours": [
+            {
+              "time_utc": "2026-12-21T07:00",
+              "temp_c": 35.7,
+              "precip_prob_pct": 0,
+              "humidity_pct": 22,
+              "cloud_cover_pct": 13,
+              "wind_kmh": 6.5
+            },
+            {
+              "time_utc": "2026-12-21T08:00",
+              "temp_c": 34.9,
+              "precip_prob_pct": 0,
+              "humidity_pct": 24,
+              "cloud_cover_pct": 2,
+              "wind_kmh": 3.2
+            },
+            {
+              "time_utc": "2026-12-21T09:00",
+              "temp_c": 34.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 29,
+              "cloud_cover_pct": 16,
+              "wind_kmh": 1.3
+            },
+            {
+              "time_utc": "2026-12-21T10:00",
+              "temp_c": 33.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 30,
+              "cloud_cover_pct": 11,
+              "wind_kmh": 3.9
+            },
+            {
+              "time_utc": "2026-12-21T11:00",
+              "temp_c": 32.4,
+              "precip_prob_pct": 0,
+              "humidity_pct": 28,
+              "cloud_cover_pct": 6,
+              "wind_kmh": 8.9
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Owen and Meredith likely to miss rest of the BBL through injury",
+            "published": "2026-12-19T04:59:43Z"
+          },
+          {
+            "headline": "Ferguson stars as Thunder prevail in Sydney derby",
+            "published": "2026-12-19T13:04:46Z"
+          },
+          {
+            "headline": "'Didn't want them to even have a sniff at the win' - Gill on partnership with Kohli",
+            "published": "2026-12-20T05:29:23Z"
+          },
+          {
+            "headline": "Bracewell is loving the freelance life but has the ODI World Cup 'on the radar'",
+            "published": "2026-12-21T04:18:09Z"
+          },
+          {
+            "headline": "Hamstring injury sidelines Shardul Thakur from Vijay Hazare Trophy",
+            "published": "2026-12-21T05:15:13Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Ferguson stars as Thunder prevail in Sydney derby",
+            "published": "2026-12-19T12:59:38Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Melbourne Stars",
