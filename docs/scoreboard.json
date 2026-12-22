@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:30:50Z",
+  "generated_at": "2026-12-22T02:46:04Z",
   "markets": {
     "winner": {
       "n": 8,
@@ -878,7 +878,59 @@
       "first_ball_utc": "2026-12-22T08:15:00Z",
       "venue": "SCG, Sydney",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-22T02:45:01Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.58,
+            "away_win_prob": 0.42,
+            "predicted_margin": 15,
+            "predicted_winner": "home",
+            "reasoning": "Sydney Sixers possess a dominant recent head-to-head record against Melbourne Renegades, winning five consecutive encounters. Their bowling attack is ideally suited for SCG conditions, balancing powerplay swing with death-overs discipline. While Renegades possess dangerous top-order hitters like Bairstow and Fraser-McGurk, Sixers' structural consistency and home familiarity give them the decisive edge."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Josh Philippe",
+              "Tim Seifert",
+              "Jonny Bairstow",
+              "Chris Lynn",
+              "Jake Fraser-McGurk"
+            ],
+            "pick": "Josh Philippe",
+            "probs": {
+              "Josh Philippe": 0.26,
+              "Tim Seifert": 0.19,
+              "Jonny Bairstow": 0.22,
+              "Chris Lynn": 0.18,
+              "Jake Fraser-McGurk": 0.15
+            },
+            "reasoning": "Josh Philippe opens the batting for Sydney Sixers and has historically enjoyed tremendous success at the SCG, capitalizing on field restrictions against the new ball. His consistency at this venue makes him the safest pick against Renegades' pace attack."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Jason Behrendorff",
+              "Ben Dwarshuis",
+              "Mustafizur Rahman",
+              "Sean Abbott",
+              "Michael Bracewell"
+            ],
+            "pick": "Jason Behrendorff",
+            "probs": {
+              "Jason Behrendorff": 0.27,
+              "Ben Dwarshuis": 0.2,
+              "Mustafizur Rahman": 0.23,
+              "Sean Abbott": 0.14,
+              "Michael Bracewell": 0.16
+            },
+            "reasoning": "Jason Behrendorff remains one of the premier powerplay economy bowlers in BBL history. His disciplined upright seam presentation and swing with the new white ball regularly keep scoring under a run a ball in his opening spell.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
