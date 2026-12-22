@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-22T12:51:51Z",
+  "generated_at": "2026-12-22T14:45:30Z",
   "markets": {
     "winner": {
-      "n": 8,
-      "hit_rate": 0.625,
-      "brier": 0.2290375,
-      "margin_mae": 13.75,
+      "n": 9,
+      "hit_rate": 0.5555555555555556,
+      "brier": 0.2409666666666667,
+      "margin_mae": 13.444444444444445,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 8,
-      "hit_rate": 0.25,
-      "brier": 0.74868,
+      "n": 9,
+      "hit_rate": 0.2222222222222222,
+      "brier": 0.7719999999999999,
       "missed": 0
     },
     "most_economical": {
-      "n": 8,
-      "hit_rate": 0.25,
+      "n": 9,
+      "hit_rate": 0.2222222222222222,
       "brier": 0.6611333333333332,
       "missed": 0
     }
@@ -861,11 +861,17 @@
           "economy": 5.0,
           "overs": 2.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545505",
         "notes": "Heat won by 5 wkts (11b rem)",
-        "looked_up_at": "2026-12-21T13:21:42Z",
-        "status": "final"
+        "looked_up_at": "2026-12-22T14:45:29Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 149,
+          "away_score": 152,
+          "winner": "away",
+          "looked_up_at": "2026-12-21T13:21:42Z"
+        }
       }
     },
     {
@@ -931,13 +937,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.3364000000000001,
+        "margin_error": 11,
+        "predicted_winner": "home",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Josh Philippe",
+        "brier": 0.8885999999999998
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Jason Behrendorff",
+        "brier": null
+      },
       "result": {
         "match_id": "2026-12-22_men_sydney-sixers_melbourne-renegades",
-        "status": "unavailable",
+        "home_score": 203,
+        "away_score": 228,
+        "winner": "away",
+        "margin": 25,
+        "top_runs": {
+          "player": "Jake Fraser-McGurk",
+          "runs": 136
+        },
+        "most_economical": {
+          "player": "Will Sutherland",
+          "economy": 6.85,
+          "overs": 3.3
+        },
         "locked": false,
-        "looked_up_at": "2026-12-22T12:51:51Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545506",
+        "notes": "Renegades won by 25 runs",
+        "looked_up_at": "2026-12-22T14:45:29Z",
+        "status": "final"
       }
     },
     {

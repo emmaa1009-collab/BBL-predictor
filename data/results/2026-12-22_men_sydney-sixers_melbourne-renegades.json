@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-22_men_sydney-sixers_melbourne-renegades",
-  "status": "unavailable",
+  "home_score": 203,
+  "away_score": 228,
+  "winner": "away",
+  "margin": 25,
+  "top_runs": {
+    "player": "Jake Fraser-McGurk",
+    "runs": 136
+  },
+  "most_economical": {
+    "player": "Will Sutherland",
+    "economy": 6.85,
+    "overs": 3.3
+  },
   "locked": false,
-  "looked_up_at": "2026-12-22T12:51:51Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545506",
+  "notes": "Renegades won by 25 runs",
+  "looked_up_at": "2026-12-22T14:45:29Z",
+  "status": "final"
 }

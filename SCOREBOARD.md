@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-22T12:51:51Z` (UTC).
+Generated at `2026-12-22T14:45:30Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,9 +8,9 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 8 | 62.5% | 0.229 | margin MAE 13.8; coin 0.250; book —; missed 0 |
-| Top run scorer | 8 | 25.0% | 0.749 | missed 0 |
-| Most economical | 8 | 25.0% | 0.661 | missed 0 |
+| Match winner | 9 | 55.6% | 0.241 | margin MAE 13.4; coin 0.250; book —; missed 0 |
+| Top run scorer | 9 | 22.2% | 0.772 | missed 0 |
+| Most economical | 9 | 22.2% | 0.661 | missed 0 |
 
 ## Matches
 
@@ -24,7 +24,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | Away 46%/54% (margin 14) | David Warner → Lachlan Shaw 47 | Chris Green → Jafer Chohan 5.50 (2 ov) | home 163-163 |
 | 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 68%/32% (margin 22) | Mitchell Marsh 44 | Ashton Agar → Lance Morris 2.75 (4 ov) | home 131-130 |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | Away 47%/53% (margin 12) | Finn Allen → Hugh Weibgen 55 | Matthew Kuhnemann → Nathan McSweeney / Jamie Overton 5.00 (2 ov) | away 149-152 |
-| 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | Home 58%/42% (margin 14) | Josh Philippe | Jason Behrendorff | unavailable |
+| 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | Home 58%/42% (margin 14) | Josh Philippe → Jake Fraser-McGurk 136 | Jason Behrendorff → Will Sutherland 6.85 (3.3 ov) | away 203-228 |
 | 10 | Adelaide Strikers vs Sydney Thunder | Adelaide Oval, Adelaide | 2026-12-23T08:15:00Z | pending | pending | pending | — |
 | 11 | Melbourne Renegades vs Hobart Hurricanes | Junction Oval, Melbourne | 2026-12-24T08:15:00Z | pending | pending | pending | — |
 | 12 | Sydney Sixers vs Brisbane Heat | SCG, Sydney | 2026-12-26T07:05:00Z | pending | pending | pending | — |
