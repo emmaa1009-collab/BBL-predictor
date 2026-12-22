@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:14:40Z",
+  "generated_at": "2026-12-22T12:51:51Z",
   "markets": {
     "winner": {
       "n": 8,
@@ -931,7 +931,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2026-12-22_men_sydney-sixers_melbourne-renegades",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2026-12-22T12:51:51Z",
+        "source": "espn",
+        "notes": "No eligible bowling figures found on ESPN scorecard"
+      }
     },
     {
       "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
