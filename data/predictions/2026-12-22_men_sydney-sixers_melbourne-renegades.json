@@ -423,6 +423,429 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-22T06:51:32Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-22T08:15:00Z",
+      "venue": "SCG, Sydney",
+      "conditions_notes": "Clear and mild evening at the Sydney Cricket Ground with temperatures around 23-25°C, rising humidity up to 80%, and gentle coastal winds. Pitch typically offers balanced carry early on with moderate assistance for spin and cutters as the night progresses.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.58,
+          "away_win_prob": 0.42,
+          "predicted_margin": 14,
+          "predicted_winner": "home",
+          "reasoning": "Sydney Sixers hold a dominant head-to-head record over Melbourne Renegades, having swept their last five encounters. Playing at their SCG fortress with deep bowling options (Abbott, Dwarshuis, Jordan) and dependable top-order stability gives them the decisive edge over an explosive but inconsistent Renegades lineup."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Josh Philippe",
+            "Chris Lynn",
+            "Jonny Bairstow",
+            "Jake Fraser-McGurk",
+            "Tim Seifert"
+          ],
+          "pick": "Josh Philippe",
+          "probs": {
+            "Josh Philippe": 0.26,
+            "Chris Lynn": 0.23,
+            "Jonny Bairstow": 0.2,
+            "Jake Fraser-McGurk": 0.16,
+            "Tim Seifert": 0.15
+          },
+          "reasoning": "Josh Philippe thrives at the SCG as the Sixers' primary opener, getting full advantage of the powerplay overs against Renegades' new-ball attack. With reliable strokeplay and extensive venue experience, he carries the highest floor and ceiling to anchor the innings."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Jason Behrendorff",
+            "Ben Dwarshuis",
+            "Mustafizur Rahman",
+            "Sean Abbott",
+            "Chris Jordan"
+          ],
+          "pick": "Jason Behrendorff",
+          "probs": {
+            "Jason Behrendorff": 0.28,
+            "Ben Dwarshuis": 0.22,
+            "Mustafizur Rahman": 0.2,
+            "Sean Abbott": 0.16,
+            "Chris Jordan": 0.14
+          },
+          "reasoning": "Jason Behrendorff is renowned as one of the most parsimonious powerplay seamers in BBL history, consistently extracting swing and tight lines with the new ball while rarely conceding boundaries early.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-22T06:51:33Z",
+        "espn_event_id": "1545506",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545506",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50845078",
+          "https://content.core.api.espn.com/v1/sports/news/50835147",
+          "https://content.core.api.espn.com/v1/sports/news/50845688",
+          "https://api.open-meteo.com/v1/forecast?latitude=-33.8915&longitude=151.2247&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-22T07%3A00&end_hour=2026-12-22T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Sydney Sixers": [
+            {
+              "name": "Sean Abbott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jafer Chohan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Davies",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Davies",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Dwarshuis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Edwards",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Jordan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hayden Kerr",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Kingsell",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Fergus O'Neill",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Philippe",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Rocchiccioli",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Scott",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Seifert",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Shaw",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jordan Silk",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Steven Smith",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Melbourne Renegades": [
+            {
+              "name": "Michael Archer",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jonny Bairstow",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Behrendorff",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Bracewell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Brown",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Dixon",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brendan Doggett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Elliott",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Fraser-McGurk",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Hennig",
+              "role": "Unknown",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Caleb Jewell",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Lynn",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Manenti",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mustafizur Rahman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Peake",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Rogers",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Stow",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Sutherland",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Sean Abbott",
+          "Joel Davies",
+          "Oliver Davies",
+          "Jack Edwards",
+          "Hayden Kerr",
+          "Riley Kingsell",
+          "Josh Philippe",
+          "Jake Scott",
+          "Tim Seifert",
+          "Lachlan Shaw",
+          "Jordan Silk",
+          "Steven Smith",
+          "Jonny Bairstow",
+          "Michael Bracewell",
+          "Josh Brown",
+          "Harry Dixon",
+          "Jake Fraser-McGurk",
+          "Matt Hennig",
+          "Caleb Jewell",
+          "Chris Lynn",
+          "Oliver Peake",
+          "Tom Rogers",
+          "Will Sutherland"
+        ],
+        "bowling_pool": [
+          "Sean Abbott",
+          "Jafer Chohan",
+          "Joel Davies",
+          "Ben Dwarshuis",
+          "Jack Edwards",
+          "Chris Jordan",
+          "Hayden Kerr",
+          "Fergus O'Neill",
+          "Corey Rocchiccioli",
+          "Jake Scott",
+          "Michael Archer",
+          "Jason Behrendorff",
+          "Michael Bracewell",
+          "Harry Dixon",
+          "Brendan Doggett",
+          "Sam Elliott",
+          "Ben Manenti",
+          "Mustafizur Rahman",
+          "Oliver Peake",
+          "Tom Rogers",
+          "Callum Stow",
+          "Will Sutherland"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-33.8915&longitude=151.2247&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-22T07%3A00&end_hour=2026-12-22T11%3A00&timezone=UTC",
+          "lat": -33.8915,
+          "lon": 151.2247,
+          "hours": [
+            {
+              "time_utc": "2026-12-22T07:00",
+              "temp_c": 25.6,
+              "precip_prob_pct": 0,
+              "humidity_pct": 67,
+              "cloud_cover_pct": 1,
+              "wind_kmh": 23.3
+            },
+            {
+              "time_utc": "2026-12-22T08:00",
+              "temp_c": 24.5,
+              "precip_prob_pct": 0,
+              "humidity_pct": 73,
+              "cloud_cover_pct": 1,
+              "wind_kmh": 23.3
+            },
+            {
+              "time_utc": "2026-12-22T09:00",
+              "temp_c": 23.4,
+              "precip_prob_pct": 0,
+              "humidity_pct": 78,
+              "cloud_cover_pct": 1,
+              "wind_kmh": 22.5
+            },
+            {
+              "time_utc": "2026-12-22T10:00",
+              "temp_c": 23.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 80,
+              "cloud_cover_pct": 1,
+              "wind_kmh": 21.4
+            },
+            {
+              "time_utc": "2026-12-22T11:00",
+              "temp_c": 23.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 82,
+              "cloud_cover_pct": 1,
+              "wind_kmh": 19.8
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Bracewell is loving the freelance life but has the ODI World Cup 'on the radar'",
+            "published": "2026-12-21T04:18:09Z"
+          },
+          {
+            "headline": "'Didn't want them to even have a sniff at the win' - Gill on partnership with Kohli",
+            "published": "2026-12-20T05:29:23Z"
+          },
+          {
+            "headline": "Hamstring injury sidelines Shardul Thakur from Vijay Hazare Trophy",
+            "published": "2026-12-21T05:15:13Z"
+          },
+          {
+            "headline": "Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
+            "published": "2026-12-21T23:56:12Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Bracewell is loving the freelance life but has the ODI World Cup 'on the radar'",
+            "published": "2026-12-21T04:18:09Z"
+          },
+          {
+            "headline": "'Didn't want them to even have a sniff at the win' - Gill on partnership with Kohli",
+            "published": "2026-12-20T05:29:23Z"
+          },
+          {
+            "headline": "Hamstring injury sidelines Shardul Thakur from Vijay Hazare Trophy",
+            "published": "2026-12-21T05:15:13Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Sydney Sixers",
