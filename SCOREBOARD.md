@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-22T14:45:30Z` (UTC).
+Generated at `2026-12-23T01:34:37Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -24,8 +24,8 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 6 | Sydney Thunder vs Sydney Sixers | ENGIE Stadium, Sydney | 2026-12-19T08:15:00Z | Away 46%/54% (margin 14) | David Warner → Lachlan Shaw 47 | Chris Green → Jafer Chohan 5.50 (2 ov) | home 163-163 |
 | 7 | Perth Scorchers vs Hobart Hurricanes | Optus Stadium, Perth | 2026-12-20T08:15:00Z | Home 68%/32% (margin 22) | Mitchell Marsh 44 | Ashton Agar → Lance Morris 2.75 (4 ov) | home 131-130 |
 | 8 | Melbourne Stars vs Brisbane Heat | Junction Oval, Melbourne | 2026-12-21T08:15:00Z | Away 47%/53% (margin 12) | Finn Allen → Hugh Weibgen 55 | Matthew Kuhnemann → Nathan McSweeney / Jamie Overton 5.00 (2 ov) | away 149-152 |
-| 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | Home 58%/42% (margin 14) | Josh Philippe → Jake Fraser-McGurk 136 | Jason Behrendorff → Will Sutherland 6.85 (3.3 ov) | away 203-228 |
-| 10 | Adelaide Strikers vs Sydney Thunder | Adelaide Oval, Adelaide | 2026-12-23T08:15:00Z | pending | pending | pending | — |
+| 9 | Sydney Sixers vs Melbourne Renegades | SCG, Sydney | 2026-12-22T08:15:00Z | Home 58%/42% (margin 14) | Josh Philippe → Jake Fraser-McGurk 136 | Jason Behrendorff → Will Sutherland 8.00 (4 ov) | away 203-228 |
+| 10 | Adelaide Strikers vs Sydney Thunder | Adelaide Oval, Adelaide | 2026-12-23T08:15:00Z | Home 53%/47% (margin 10) | Matthew Short | Chris Green | — |
 | 11 | Melbourne Renegades vs Hobart Hurricanes | Junction Oval, Melbourne | 2026-12-24T08:15:00Z | pending | pending | pending | — |
 | 12 | Sydney Sixers vs Brisbane Heat | SCG, Sydney | 2026-12-26T07:05:00Z | pending | pending | pending | — |
 | 13 | Perth Scorchers vs Melbourne Stars | Optus Stadium, Perth | 2026-12-26T10:15:00Z | pending | pending | pending | — |

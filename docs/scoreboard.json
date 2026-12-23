@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:45:30Z",
+  "generated_at": "2026-12-23T01:34:37Z",
   "markets": {
     "winner": {
       "n": 9,
@@ -966,14 +966,20 @@
         },
         "most_economical": {
           "player": "Will Sutherland",
-          "economy": 6.85,
-          "overs": 3.3
+          "economy": 8.0,
+          "overs": 4.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545506",
         "notes": "Renegades won by 25 runs",
-        "looked_up_at": "2026-12-22T14:45:29Z",
-        "status": "final"
+        "looked_up_at": "2026-12-23T01:28:51Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 203,
+          "away_score": 228,
+          "winner": "away",
+          "looked_up_at": "2026-12-22T14:45:29Z"
+        }
       }
     },
     {
@@ -986,7 +992,55 @@
       "first_ball_utc": "2026-12-23T08:15:00Z",
       "venue": "Adelaide Oval, Adelaide",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-23T01:28:51Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.53,
+            "away_win_prob": 0.47,
+            "predicted_margin": 10,
+            "predicted_winner": "home",
+            "reasoning": "Adelaide Strikers return to their home deck where their batting lineup, spearheaded by Matthew Short and Alex Carey, regularly exploits the short square boundaries. Although Thunder took the previous encounter a week prior with 223 on the board, Strikers' familiarity with Adelaide Oval gives them a slight home advantage."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Matthew Short",
+              "David Warner",
+              "Cameron Bancroft",
+              "Alex Carey"
+            ],
+            "pick": "Matthew Short",
+            "probs": {
+              "Matthew Short": 0.32,
+              "David Warner": 0.28,
+              "Cameron Bancroft": 0.21,
+              "Alex Carey": 0.19
+            },
+            "reasoning": "Matthew Short has historically been one of the most prolific run-scorers at Adelaide Oval in the BBL, opening the batting with full access to the powerplay overs."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Chris Green",
+              "Tanveer Sangha",
+              "Trent Boult",
+              "Lloyd Pope"
+            ],
+            "pick": "Chris Green",
+            "probs": {
+              "Chris Green": 0.34,
+              "Tanveer Sangha": 0.26,
+              "Trent Boult": 0.22,
+              "Lloyd Pope": 0.18
+            },
+            "reasoning": "Chris Green routinely delivers tight, defensive off-spin through the powerplay and middle overs with minimal boundary concession, making him the top candidate for most economical bowler.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {

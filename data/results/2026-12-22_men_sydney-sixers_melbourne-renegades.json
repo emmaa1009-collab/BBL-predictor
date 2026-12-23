@@ -10,12 +10,18 @@
   },
   "most_economical": {
     "player": "Will Sutherland",
-    "economy": 6.85,
-    "overs": 3.3
+    "economy": 8.0,
+    "overs": 4.0
   },
-  "locked": false,
+  "locked": true,
   "source": "https://www.espn.com/cricket/series/8044/scorecard/1545506",
   "notes": "Renegades won by 25 runs",
-  "looked_up_at": "2026-12-22T14:45:29Z",
-  "status": "final"
+  "looked_up_at": "2026-12-23T01:28:51Z",
+  "status": "final",
+  "prior_lookup": {
+    "home_score": 203,
+    "away_score": 228,
+    "winner": "away",
+    "looked_up_at": "2026-12-22T14:45:29Z"
+  }
 }

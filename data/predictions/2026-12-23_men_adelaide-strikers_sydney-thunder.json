@@ -1,0 +1,442 @@
+{
+  "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
+  "versions": [
+    {
+      "made_at": "2026-12-23T01:28:51Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-23T08:15:00Z",
+      "venue": "Adelaide Oval, Adelaide",
+      "conditions_notes": "Adelaide Oval expected to offer typical true bounce with short square boundaries. Cool evening conditions around 16-17C with moderate breezes (25-27 km/h) and overcast skies, with zero chance of rain.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.53,
+          "away_win_prob": 0.47,
+          "predicted_margin": 10,
+          "predicted_winner": "home",
+          "reasoning": "Adelaide Strikers return to their home deck where their batting lineup, spearheaded by Matthew Short and Alex Carey, regularly exploits the short square boundaries. Although Thunder took the previous encounter a week prior with 223 on the board, Strikers' familiarity with Adelaide Oval gives them a slight home advantage."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Matthew Short",
+            "David Warner",
+            "Cameron Bancroft",
+            "Alex Carey"
+          ],
+          "pick": "Matthew Short",
+          "probs": {
+            "Matthew Short": 0.32,
+            "David Warner": 0.28,
+            "Cameron Bancroft": 0.21,
+            "Alex Carey": 0.19
+          },
+          "reasoning": "Matthew Short has historically been one of the most prolific run-scorers at Adelaide Oval in the BBL, opening the batting with full access to the powerplay overs."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Chris Green",
+            "Tanveer Sangha",
+            "Trent Boult",
+            "Lloyd Pope"
+          ],
+          "pick": "Chris Green",
+          "probs": {
+            "Chris Green": 0.34,
+            "Tanveer Sangha": 0.26,
+            "Trent Boult": 0.22,
+            "Lloyd Pope": 0.18
+          },
+          "reasoning": "Chris Green routinely delivers tight, defensive off-spin through the powerplay and middle overs with minimal boundary concession, making him the top candidate for most economical bowler.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-23T01:28:52Z",
+        "espn_event_id": "1545507",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545507",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50845078",
+          "https://content.core.api.espn.com/v1/sports/news/50845688",
+          "https://content.core.api.espn.com/v1/sports/news/50851937",
+          "https://api.open-meteo.com/v1/forecast?latitude=-34.9156&longitude=138.5962&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-23T07%3A00&end_hour=2026-12-23T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Adelaide Strikers": [
+            {
+              "name": "Lachlan Bangs",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Alex Carey",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mark Chapman",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Haris Rauf",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harjas Singh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mackenzie Harvey",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Kelly",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McAndrew",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Nielsen",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Perry",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lloyd Pope",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Sangha",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Scott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Short",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Stokes",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Straker",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Henry Thornton",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jerrssis Wadia",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Sydney Thunder": [
+            {
+              "name": "Wes Agar",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Bancroft",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "James Bazley",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Billings",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Trent Boult",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugo Burdon",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lockie Ferguson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Gilkes",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Green",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ryan Hadley",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Hoekstra",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Konstas",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nic Maddinson",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aidan O’Connor",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "William Salzmann",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Daniel Sams",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tanveer Sangha",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "David Warner",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Lachlan Bangs",
+          "Alex Carey",
+          "Mark Chapman",
+          "Harjas Singh",
+          "Mackenzie Harvey",
+          "Thomas Kelly",
+          "Harry Nielsen",
+          "Jason Sangha",
+          "Liam Scott",
+          "Matthew Short",
+          "Ben Stokes",
+          "Jerrssis Wadia",
+          "Cameron Bancroft",
+          "James Bazley",
+          "Sam Billings",
+          "Hugo Burdon",
+          "Matthew Gilkes",
+          "Chris Green",
+          "Sam Konstas",
+          "Nic Maddinson",
+          "Aidan O’Connor",
+          "William Salzmann",
+          "Daniel Sams",
+          "David Warner"
+        ],
+        "bowling_pool": [
+          "Lachlan Bangs",
+          "Mark Chapman",
+          "Haris Rauf",
+          "Nathan McAndrew",
+          "Mitchell Perry",
+          "Lloyd Pope",
+          "Liam Scott",
+          "Matthew Short",
+          "Ben Stokes",
+          "Tom Straker",
+          "Henry Thornton",
+          "Jerrssis Wadia",
+          "Wes Agar",
+          "James Bazley",
+          "Trent Boult",
+          "Lockie Ferguson",
+          "Chris Green",
+          "Ryan Hadley",
+          "Harry Hoekstra",
+          "Aidan O’Connor",
+          "William Salzmann",
+          "Daniel Sams",
+          "Tanveer Sangha"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-34.9156&longitude=138.5962&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-23T07%3A00&end_hour=2026-12-23T11%3A00&timezone=UTC",
+          "lat": -34.9156,
+          "lon": 138.5962,
+          "hours": [
+            {
+              "time_utc": "2026-12-23T07:00",
+              "temp_c": 17.9,
+              "precip_prob_pct": 0,
+              "humidity_pct": 51,
+              "cloud_cover_pct": 53,
+              "wind_kmh": 27.5
+            },
+            {
+              "time_utc": "2026-12-23T08:00",
+              "temp_c": 17.4,
+              "precip_prob_pct": 0,
+              "humidity_pct": 52,
+              "cloud_cover_pct": 98,
+              "wind_kmh": 27.1
+            },
+            {
+              "time_utc": "2026-12-23T09:00",
+              "temp_c": 16.7,
+              "precip_prob_pct": 0,
+              "humidity_pct": 54,
+              "cloud_cover_pct": 100,
+              "wind_kmh": 25.4
+            },
+            {
+              "time_utc": "2026-12-23T10:00",
+              "temp_c": 16.0,
+              "precip_prob_pct": 0,
+              "humidity_pct": 59,
+              "cloud_cover_pct": 40,
+              "wind_kmh": 23.0
+            },
+            {
+              "time_utc": "2026-12-23T11:00",
+              "temp_c": 15.3,
+              "precip_prob_pct": 0,
+              "humidity_pct": 62,
+              "cloud_cover_pct": 24,
+              "wind_kmh": 21.2
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Bracewell is loving the freelance life but has the ODI World Cup 'on the radar'",
+            "published": "2026-12-21T04:18:09Z"
+          },
+          {
+            "headline": "Hamstring injury sidelines Shardul Thakur from Vijay Hazare Trophy",
+            "published": "2026-12-21T05:15:13Z"
+          },
+          {
+            "headline": "Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
+            "published": "2026-12-21T23:56:12Z"
+          },
+          {
+            "headline": "Fraser-McGurk smashes 32-ball century, the fastest in BBL history",
+            "published": "2026-12-22T11:18:59Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          },
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:21:40Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Bracewell is loving the freelance life but has the ODI World Cup 'on the radar'",
+            "published": "2026-12-21T04:18:09Z"
+          },
+          {
+            "headline": "Hamstring injury sidelines Shardul Thakur from Vijay Hazare Trophy",
+            "published": "2026-12-21T05:15:13Z"
+          },
+          {
+            "headline": "Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
+            "published": "2026-12-21T23:56:12Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Adelaide Strikers",
+  "away": "Sydney Thunder"
+}
