@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:32:13Z",
+  "generated_at": "2026-12-23T14:36:07Z",
   "markets": {
     "winner": {
       "n": 9,
@@ -1049,7 +1049,7 @@
         "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-23T12:32:13Z",
+        "looked_up_at": "2026-12-23T14:36:06Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
