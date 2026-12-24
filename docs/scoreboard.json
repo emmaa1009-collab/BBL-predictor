@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:00:46Z",
+  "generated_at": "2026-12-24T12:40:47Z",
   "markets": {
     "winner": {
       "n": 9,
@@ -1049,7 +1049,7 @@
         "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-24T09:00:45Z",
+        "looked_up_at": "2026-12-24T12:40:46Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1117,7 +1117,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2026-12-24_men_melbourne-renegades_hobart-hurricanes",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2026-12-24T12:40:46Z",
+        "source": "espn",
+        "notes": "No eligible bowling figures found on ESPN scorecard"
+      }
     },
     {
       "match_id": "2026-12-26_men_sydney-sixers_brisbane-heat",
