@@ -425,6 +425,433 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-24T06:23:08Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-24T08:15:00Z",
+      "venue": "Junction Oval, Melbourne",
+      "conditions_notes": "Junction Oval is traditionally a true, fast-scoring surface with relatively short square boundaries. Overcast and cool evening conditions (15-16C) with moderate southerly breeze and humidity rising above 70%, offering some early swing under lights.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.53,
+          "away_win_prob": 0.47,
+          "predicted_margin": 14,
+          "predicted_winner": "home",
+          "reasoning": "Melbourne Renegades carry immense batting momentum into this fixture following Jake Fraser-McGurk's historic 32-ball century against the Sixers. While Hobart Hurricanes have dominated recent head-to-head encounters and possess a quality bowling attack led by Ellis and Zampa, the Renegades' home conditions and firepower at Junction Oval give them a slight edge."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Jake Fraser-McGurk",
+            "Ben McDermott",
+            "Jonny Bairstow",
+            "Jake Weatherald",
+            "Tim David"
+          ],
+          "pick": "Jake Fraser-McGurk",
+          "probs": {
+            "Jake Fraser-McGurk": 0.28,
+            "Ben McDermott": 0.22,
+            "Jonny Bairstow": 0.2,
+            "Jake Weatherald": 0.16,
+            "Tim David": 0.14
+          },
+          "reasoning": "Jake Fraser-McGurk is in transcendent form after hammering 136 off 50 balls just 48 hours earlier. On the compact boundaries of Junction Oval, his aggressive intent from ball one makes him the clear frontrunner to top-score across both teams."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Adam Zampa",
+            "Jason Behrendorff",
+            "Nathan Ellis",
+            "Will Sutherland",
+            "Riley Meredith"
+          ],
+          "pick": "Adam Zampa",
+          "probs": {
+            "Adam Zampa": 0.26,
+            "Jason Behrendorff": 0.23,
+            "Nathan Ellis": 0.2,
+            "Will Sutherland": 0.16,
+            "Riley Meredith": 0.15
+          },
+          "reasoning": "Adam Zampa remains one of the world's most disciplined T20 legspinners, adept at using subtle pace and trajectory variations through the middle overs to stem boundaries even on shorter grounds.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-24T06:23:09Z",
+        "espn_event_id": "1545508",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545508",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50862412",
+          "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-24T07%3A00&end_hour=2026-12-24T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Melbourne Renegades": [
+            {
+              "name": "Michael Archer",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jonny Bairstow",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Behrendorff",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Bracewell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Brown",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Dixon",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brendan Doggett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Elliott",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Fraser-McGurk",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Hennig",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Caleb Jewell",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Lynn",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Manenti",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mustafizur Rahman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Peake",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Rogers",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Stow",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Sutherland",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Hobart Hurricanes": [
+            {
+              "name": "Marcus Bean",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Iain Carlisle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nikhil Chaudhary",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim David",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan Ellis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Gannon",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nick Hobson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Shai Hope",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben McDermott",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Meredith",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Owen",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Prestwidge",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Rishad Hossain",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Billy Stanlake",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Ward",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Weatherald",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Beau Webster",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Adam Zampa",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Jonny Bairstow",
+          "Michael Bracewell",
+          "Josh Brown",
+          "Harry Dixon",
+          "Jake Fraser-McGurk",
+          "Caleb Jewell",
+          "Chris Lynn",
+          "Oliver Peake",
+          "Tom Rogers",
+          "Will Sutherland",
+          "Nikhil Chaudhary",
+          "Tim David",
+          "Nick Hobson",
+          "Shai Hope",
+          "Ben McDermott",
+          "Mitchell Owen",
+          "Rishad Hossain",
+          "Tim Ward",
+          "Jake Weatherald",
+          "Beau Webster"
+        ],
+        "bowling_pool": [
+          "Michael Archer",
+          "Jason Behrendorff",
+          "Michael Bracewell",
+          "Harry Dixon",
+          "Brendan Doggett",
+          "Sam Elliott",
+          "Matt Hennig",
+          "Ben Manenti",
+          "Mustafizur Rahman",
+          "Oliver Peake",
+          "Tom Rogers",
+          "Callum Stow",
+          "Will Sutherland",
+          "Marcus Bean",
+          "Iain Carlisle",
+          "Nikhil Chaudhary",
+          "Nathan Ellis",
+          "Cameron Gannon",
+          "Riley Meredith",
+          "Mitchell Owen",
+          "Will Prestwidge",
+          "Rishad Hossain",
+          "Billy Stanlake",
+          "Beau Webster",
+          "Adam Zampa"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-37.8550&longitude=144.9800&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-24T07%3A00&end_hour=2026-12-24T11%3A00&timezone=UTC",
+          "lat": -37.855,
+          "lon": 144.98,
+          "hours": [
+            {
+              "time_utc": "2026-12-24T07:00",
+              "temp_c": 16.2,
+              "precip_prob_pct": 2,
+              "humidity_pct": 66,
+              "cloud_cover_pct": 100,
+              "wind_kmh": 23.0
+            },
+            {
+              "time_utc": "2026-12-24T08:00",
+              "temp_c": 15.7,
+              "precip_prob_pct": 2,
+              "humidity_pct": 71,
+              "cloud_cover_pct": 84,
+              "wind_kmh": 22.0
+            },
+            {
+              "time_utc": "2026-12-24T09:00",
+              "temp_c": 15.2,
+              "precip_prob_pct": 8,
+              "humidity_pct": 77,
+              "cloud_cover_pct": 87,
+              "wind_kmh": 20.8
+            },
+            {
+              "time_utc": "2026-12-24T10:00",
+              "temp_c": 15.0,
+              "precip_prob_pct": 23,
+              "humidity_pct": 79,
+              "cloud_cover_pct": 76,
+              "wind_kmh": 19.7
+            },
+            {
+              "time_utc": "2026-12-24T11:00",
+              "temp_c": 14.9,
+              "precip_prob_pct": 44,
+              "humidity_pct": 80,
+              "cloud_cover_pct": 63,
+              "wind_kmh": 17.7
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:21:40Z"
+          },
+          {
+            "headline": "Santner joins New Zealand squad for Melbourne, Patel heads to Super Smash",
+            "published": "2026-12-21T23:56:12Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          },
+          {
+            "headline": "Shreyas Iyer to lead India in Zimbabwe ODIs as Test regulars prepare for BGT",
+            "published": "2026-12-23T07:41:33Z"
+          },
+          {
+            "headline": "Pope drafted into England Test squad as batting and wicketkeeping cover for South Africa tour",
+            "published": "2026-12-23T08:02:16Z"
+          },
+          {
+            "headline": "Fraser-McGurk smashes 32-ball century, the fastest in BBL history",
+            "published": "2026-12-24T03:56:21Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:18:26Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Melbourne Renegades",
