@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:36:07Z",
+  "generated_at": "2026-12-24T01:38:21Z",
   "markets": {
     "winner": {
       "n": 9,
@@ -1049,7 +1049,7 @@
         "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-23T14:36:06Z",
+        "looked_up_at": "2026-12-24T01:34:07Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1064,7 +1064,57 @@
       "first_ball_utc": "2026-12-24T08:15:00Z",
       "venue": "Junction Oval, Melbourne",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-24T01:34:07Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.48,
+            "away_win_prob": 0.52,
+            "predicted_margin": 10,
+            "predicted_winner": "away",
+            "reasoning": "While Melbourne Renegades possess immense momentum following Jake Fraser-McGurk's historic 32-ball century against the Sixers, Hobart Hurricanes boast superior head-to-head consistency (winning 4 of the last 5 encounters) and a well-rounded bowling attack featuring Nathan Ellis, Riley Meredith, and Adam Zampa capable of controlling scoring through the middle and death overs."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Jake Fraser-McGurk",
+              "Ben McDermott",
+              "Jonny Bairstow",
+              "Jake Weatherald",
+              "Harry Dixon"
+            ],
+            "pick": "Jake Fraser-McGurk",
+            "probs": {
+              "Jake Fraser-McGurk": 0.28,
+              "Ben McDermott": 0.24,
+              "Jonny Bairstow": 0.18,
+              "Jake Weatherald": 0.16,
+              "Harry Dixon": 0.14
+            },
+            "reasoning": "Fraser-McGurk is in extraordinary touch following his 136 off 50 deliveries against Sydney Sixers. Junction Oval's compact dimensions suit his aggressive bat swing and boundary striking from the outset."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Adam Zampa",
+              "Jason Behrendorff",
+              "Nathan Ellis",
+              "Will Sutherland"
+            ],
+            "pick": "Adam Zampa",
+            "probs": {
+              "Adam Zampa": 0.3,
+              "Jason Behrendorff": 0.26,
+              "Nathan Ellis": 0.24,
+              "Will Sutherland": 0.2
+            },
+            "reasoning": "Adam Zampa's world-class control and variations in the middle overs make him the prime candidate to restrict boundary scoring and keep economy well below venue par.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
