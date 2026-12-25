@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-25T01:27:20Z",
+  "generated_at": "2026-12-25T06:26:09Z",
   "markets": {
     "winner": {
-      "n": 9,
-      "hit_rate": 0.5555555555555556,
-      "brier": 0.2409666666666667,
-      "margin_mae": 13.444444444444445,
+      "n": 11,
+      "hit_rate": 0.6363636363636364,
+      "brier": 0.2381818181818182,
+      "margin_mae": 12.727272727272727,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 9,
-      "hit_rate": 0.2222222222222222,
+      "n": 11,
+      "hit_rate": 0.18181818181818182,
       "brier": 0.7719999999999999,
       "missed": 0
     },
     "most_economical": {
-      "n": 9,
-      "hit_rate": 0.2222222222222222,
-      "brier": 0.6611333333333332,
+      "n": 11,
+      "hit_rate": 0.22727272727272727,
+      "brier": 0.568,
       "missed": 0
     }
   },
@@ -1045,13 +1045,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.2304,
+        "margin_error": 11,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Matthew Short",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Trent Boult",
+        "brier": null
+      },
       "result": {
         "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
-        "status": "unavailable",
-        "locked": false,
-        "looked_up_at": "2026-12-25T01:27:20Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "home_score": 135,
+        "away_score": 133,
+        "winner": "home",
+        "margin": 4,
+        "top_runs": {
+          "player": "Daniel Sams",
+          "runs": 52
+        },
+        "most_economical": {
+          "player": "Ben Stokes",
+          "economy": 4.0,
+          "overs": 2.0
+        },
+        "locked": true,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545507",
+        "notes": "Strikers won by 4 wkts (14b rem)",
+        "looked_up_at": "2026-12-25T06:26:09Z",
+        "status": "final"
       }
     },
     {
@@ -1117,13 +1147,46 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.22089999999999999,
+        "margin_error": 8,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Jake Fraser-McGurk",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.5,
+        "pick": "Adam Zampa",
+        "brier": 0.2886
+      },
       "result": {
         "match_id": "2026-12-24_men_melbourne-renegades_hobart-hurricanes",
-        "status": "unavailable",
+        "home_score": 134,
+        "away_score": 153,
+        "winner": "home",
+        "margin": 6,
+        "top_runs": {
+          "player": "Shai Hope",
+          "runs": 74
+        },
+        "most_economical": {
+          "tied_players": [
+            "Will Sutherland",
+            "Adam Zampa"
+          ],
+          "economy": 5.0,
+          "overs": 4.0
+        },
         "locked": false,
-        "looked_up_at": "2026-12-25T01:27:20Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545508",
+        "notes": "Renegades won by 6 wkts (9b rem) (DLS)",
+        "looked_up_at": "2026-12-25T06:26:09Z",
+        "status": "final"
       }
     },
     {

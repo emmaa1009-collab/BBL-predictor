@@ -1,8 +1,24 @@
 {
   "match_id": "2026-12-24_men_melbourne-renegades_hobart-hurricanes",
-  "status": "unavailable",
+  "home_score": 134,
+  "away_score": 153,
+  "winner": "home",
+  "margin": 6,
+  "top_runs": {
+    "player": "Shai Hope",
+    "runs": 74
+  },
+  "most_economical": {
+    "tied_players": [
+      "Will Sutherland",
+      "Adam Zampa"
+    ],
+    "economy": 5.0,
+    "overs": 4.0
+  },
   "locked": false,
-  "looked_up_at": "2026-12-25T01:27:20Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545508",
+  "notes": "Renegades won by 6 wkts (9b rem) (DLS)",
+  "looked_up_at": "2026-12-25T06:26:09Z",
+  "status": "final"
 }

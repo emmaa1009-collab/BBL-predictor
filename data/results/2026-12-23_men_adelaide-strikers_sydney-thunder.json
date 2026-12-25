@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-23_men_adelaide-strikers_sydney-thunder",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-25T01:27:20Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "home_score": 135,
+  "away_score": 133,
+  "winner": "home",
+  "margin": 4,
+  "top_runs": {
+    "player": "Daniel Sams",
+    "runs": 52
+  },
+  "most_economical": {
+    "player": "Ben Stokes",
+    "economy": 4.0,
+    "overs": 2.0
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545507",
+  "notes": "Strikers won by 4 wkts (14b rem)",
+  "looked_up_at": "2026-12-25T06:26:09Z",
+  "status": "final"
 }
