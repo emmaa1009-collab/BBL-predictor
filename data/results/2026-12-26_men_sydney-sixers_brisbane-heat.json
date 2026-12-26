@@ -1,0 +1,21 @@
+{
+  "match_id": "2026-12-26_men_sydney-sixers_brisbane-heat",
+  "home_score": 169,
+  "away_score": 142,
+  "winner": "home",
+  "margin": 27,
+  "top_runs": {
+    "player": "Nathan McSweeney",
+    "runs": 43
+  },
+  "most_economical": {
+    "player": "Jafer Chohan",
+    "economy": 5.0,
+    "overs": 3.0
+  },
+  "locked": false,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545509",
+  "notes": "Sixers won by 27 runs",
+  "looked_up_at": "2026-12-26T11:49:22Z",
+  "status": "final"
+}

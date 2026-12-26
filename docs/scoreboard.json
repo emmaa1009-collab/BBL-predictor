@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-26T08:49:43Z",
+  "generated_at": "2026-12-26T11:49:23Z",
   "markets": {
     "winner": {
-      "n": 11,
-      "hit_rate": 0.6363636363636364,
-      "brier": 0.2381818181818182,
-      "margin_mae": 12.727272727272727,
+      "n": 12,
+      "hit_rate": 0.6666666666666666,
+      "brier": 0.23674166666666666,
+      "margin_mae": 13.25,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 11,
-      "hit_rate": 0.18181818181818182,
+      "n": 12,
+      "hit_rate": 0.16666666666666666,
       "brier": 0.7719999999999999,
       "missed": 0
     },
     "most_economical": {
-      "n": 11,
-      "hit_rate": 0.22727272727272727,
+      "n": 12,
+      "hit_rate": 0.20833333333333334,
       "brier": 0.568,
       "missed": 0
     }
@@ -1256,7 +1256,44 @@
           }
         }
       },
-      "result": null
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.22089999999999999,
+        "margin_error": 19,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Josh Philippe",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Matthew Kuhnemann",
+        "brier": null
+      },
+      "result": {
+        "match_id": "2026-12-26_men_sydney-sixers_brisbane-heat",
+        "home_score": 169,
+        "away_score": 142,
+        "winner": "home",
+        "margin": 27,
+        "top_runs": {
+          "player": "Nathan McSweeney",
+          "runs": 43
+        },
+        "most_economical": {
+          "player": "Jafer Chohan",
+          "economy": 5.0,
+          "overs": 3.0
+        },
+        "locked": false,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545509",
+        "notes": "Sixers won by 27 runs",
+        "looked_up_at": "2026-12-26T11:49:22Z",
+        "status": "final"
+      }
     },
     {
       "match_id": "2026-12-26_men_perth-scorchers_melbourne-stars",
