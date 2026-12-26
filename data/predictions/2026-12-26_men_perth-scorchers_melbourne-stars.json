@@ -390,6 +390,396 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-26T06:12:44Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-26T10:15:00Z",
+      "venue": "Optus Stadium, Perth",
+      "conditions_notes": "Optus Stadium features true bounce, pace, and carry that traditionally benefits fast bowling early and hard-hitting batters once settled. Summer evening in Perth typically brings warm, dry conditions with a reliable sea breeze.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.58,
+          "away_win_prob": 0.42,
+          "predicted_margin": 16,
+          "predicted_winner": "home",
+          "reasoning": "Perth Scorchers possess exceptional home-ground dominance at Optus Stadium, complemented by a head-to-head record heavily tilted in their favor against Melbourne Stars. Scorchers' pace depth featuring Richardson and Morris is tailored for Perth's bouncy surface."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Aaron Hardie",
+            "Zak Crawley",
+            "Finn Allen",
+            "Glenn Maxwell",
+            "Ashton Turner"
+          ],
+          "pick": "Aaron Hardie",
+          "probs": {
+            "Aaron Hardie": 0.26,
+            "Zak Crawley": 0.24,
+            "Finn Allen": 0.21,
+            "Glenn Maxwell": 0.16,
+            "Ashton Turner": 0.13
+          },
+          "reasoning": "Aaron Hardie regularly bats at number three for Perth and possesses an outstanding record playing at Optus Stadium, where he can exploit the pace on the ball. Zak Crawley provides strong opening competition, while Finn Allen carries higher dismissal risk against Perth's express seamers."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Ashton Agar",
+            "Craig Overton",
+            "Todd Murphy",
+            "Jhye Richardson",
+            "Lance Morris"
+          ],
+          "pick": "Ashton Agar",
+          "probs": {
+            "Ashton Agar": 0.28,
+            "Craig Overton": 0.22,
+            "Todd Murphy": 0.2,
+            "Jhye Richardson": 0.16,
+            "Lance Morris": 0.14
+          },
+          "reasoning": "Ashton Agar consistently delivers disciplined middle-overs spells at Optus Stadium, drying up boundary options with flat trajectories and stump-to-stump lines, avoiding expensive death-over volatility.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-26T06:21:17Z",
+        "espn_event_id": "1545510",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545510",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50871127",
+          "https://content.core.api.espn.com/v1/sports/news/50877648",
+          "https://content.core.api.espn.com/v1/sports/news/50857625"
+        ],
+        "gaps": [
+          "weather: Could not geocode venue: Perth Stadium"
+        ],
+        "squads": {
+          "Perth Scorchers": [
+            {
+              "name": "Ashton Agar",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mahli Beardman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cooper Connolly",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brody Couch",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Zak Crawley",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Curtis",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aneurin Donald",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Albert Esterhuysen",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Fanning",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aaron Hardie",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Calvin Harrison",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Malajczuk",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Marsh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lance Morris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Paris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jhye Richardson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ashton Turner",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Wasley",
+              "role": "Unknown",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Melbourne Stars": [
+            {
+              "name": "Finn Allen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Austin Anlezark",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hilton Cartwright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Harper",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Hatcher",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Blake Macdonald",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Todd Murphy",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Craig Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jamie Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Rogers",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Peter Siddle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Spoors",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Swepson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Paul Walter",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Whitney",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Macalister Wright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Mitchell Marsh",
+            "evidence": "ring those overseas players here. When you pay Marsh US$8.4 million over three years, you're paying him for the other leagues he's going to miss for breaking the mould and taking a decision that shook the franchise ecosy"
+          }
+        ],
+        "batting_pool": [
+          "Cooper Connolly",
+          "Zak Crawley",
+          "Joel Curtis",
+          "Aneurin Donald",
+          "Sam Fanning",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Ashton Turner",
+          "Corey Wasley",
+          "Finn Allen",
+          "Hilton Cartwright",
+          "Sam Harper",
+          "Blake Macdonald",
+          "Glenn Maxwell",
+          "Craig Overton",
+          "Jamie Overton",
+          "Thomas Rogers",
+          "Matthew Spoors",
+          "Paul Walter",
+          "Macalister Wright"
+        ],
+        "bowling_pool": [
+          "Ashton Agar",
+          "Mahli Beardman",
+          "Cooper Connolly",
+          "Brody Couch",
+          "Albert Esterhuysen",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Lance Morris",
+          "Joel Paris",
+          "Jhye Richardson",
+          "Austin Anlezark",
+          "Liam Hatcher",
+          "Glenn Maxwell",
+          "Todd Murphy",
+          "Craig Overton",
+          "Jamie Overton",
+          "Peter Siddle",
+          "Mitchell Swepson",
+          "Paul Walter",
+          "Tom Whitney"
+        ],
+        "weather": {
+          "status": "unavailable",
+          "reason": "Could not geocode venue: Perth Stadium"
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Pay disparity between overseas and local players - PSL under scrutiny",
+            "published": "2026-12-24T04:17:24Z"
+          },
+          {
+            "headline": "Archer sees no need to wobble, as England's quicks begin to gel",
+            "published": "2026-12-25T09:06:44Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          },
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:21:40Z"
+          },
+          {
+            "headline": "Shreyas Iyer to lead India in Zimbabwe ODIs as Test regulars prepare for BGT",
+            "published": "2026-12-23T07:41:33Z"
+          },
+          {
+            "headline": "Pope drafted into England Test squad as batting and wicketkeeping cover for South Africa tour",
+            "published": "2026-12-23T08:02:16Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Pay disparity between overseas and local players - PSL under scrutiny",
+            "published": "2026-12-24T04:17:24Z"
+          },
+          {
+            "headline": "Archer sees no need to wobble, as England's quicks begin to gel",
+            "published": "2026-12-25T09:06:44Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Perth Scorchers",

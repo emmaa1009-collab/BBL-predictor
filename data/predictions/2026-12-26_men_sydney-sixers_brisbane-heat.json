@@ -439,6 +439,443 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2026-12-26T06:12:44Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-26T07:05:00Z",
+      "venue": "SCG, Sydney",
+      "conditions_notes": "Mild evening at the SCG with temperatures around 21-22°C, high cloud cover, and low rain probability (10-25%). The SCG pitch has played true and favoured stroke play, as evidenced by the high-scoring affair (228 vs 203) earlier in the week.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.53,
+          "away_win_prob": 0.47,
+          "predicted_margin": 8,
+          "predicted_winner": "home",
+          "reasoning": "Sydney Sixers return home to the SCG where their top-order showed deep batting firepower chasing 229 against Melbourne Renegades. Although Brisbane Heat won their previous encounter, Sixers have historically strong home ground familiarity and bowling depth to edge a close contest."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Josh Philippe",
+            "Oliver Davies",
+            "Matt Renshaw",
+            "Max Bryant"
+          ],
+          "pick": "Josh Philippe",
+          "probs": {
+            "Josh Philippe": 0.28,
+            "Oliver Davies": 0.26,
+            "Matt Renshaw": 0.24,
+            "Max Bryant": 0.22
+          },
+          "reasoning": "Philippe opens the batting for Sixers and has a prolific history at the SCG, having made a crisp 40 off 27 in their last match. Davies is also in blistering form (56 off 23), but Philippe's powerplay overs offer greater volume potential."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Matthew Kuhnemann",
+            "Spencer Johnson",
+            "Xavier Bartlett",
+            "Ben Dwarshuis",
+            "Sean Abbott"
+          ],
+          "pick": "Matthew Kuhnemann",
+          "probs": {
+            "Matthew Kuhnemann": 0.26,
+            "Spencer Johnson": 0.22,
+            "Xavier Bartlett": 0.2,
+            "Ben Dwarshuis": 0.17,
+            "Sean Abbott": 0.15
+          },
+          "reasoning": "Kuhnemann operates primarily through the middle overs where batting teams look to consolidate. The SCG typically offers grip for finger spin, allowing him to keep a tighter lid on run rates compared to pace bowlers tasked with death overs.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-26T06:12:45Z",
+        "espn_event_id": "1545509",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545509",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50862412",
+          "https://content.core.api.espn.com/v1/sports/news/50877648",
+          "https://content.core.api.espn.com/v1/sports/news/50857625",
+          "https://api.open-meteo.com/v1/forecast?latitude=-33.8915&longitude=151.2247&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-26T06%3A00&end_hour=2026-12-26T10%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Sydney Sixers": [
+            {
+              "name": "Sean Abbott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jafer Chohan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Davies",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Davies",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Dwarshuis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Edwards",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Jordan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hayden Kerr",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Kingsell",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Fergus O'Neill",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Philippe",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Rocchiccioli",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Scott",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Seifert",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Shaw",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jordan Silk",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Steven Smith",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Brisbane Heat": [
+            {
+              "name": "Thomas Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Xavier Bartlett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Curran",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Hearne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Usman Khawaja",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Kuhnemann",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Neser",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oli Patterson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jimmy Peirson",
+              "role": "Wicketkeeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Renshaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Gurinder Sandhu",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Wildermuth",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Sean Abbott",
+          "Joel Davies",
+          "Oliver Davies",
+          "Jack Edwards",
+          "Hayden Kerr",
+          "Riley Kingsell",
+          "Josh Philippe",
+          "Jake Scott",
+          "Tim Seifert",
+          "Lachlan Shaw",
+          "Jordan Silk",
+          "Steven Smith",
+          "Max Bryant",
+          "Tom Curran",
+          "Lachlan Hearne",
+          "Bevon Jacobs",
+          "Usman Khawaja",
+          "Marnus Labuschagne",
+          "Nathan McSweeney",
+          "Michael Neser",
+          "Jimmy Peirson",
+          "Matt Renshaw",
+          "Tim Robinson",
+          "Hugh Weibgen",
+          "Jack Wildermuth"
+        ],
+        "bowling_pool": [
+          "Sean Abbott",
+          "Jafer Chohan",
+          "Joel Davies",
+          "Ben Dwarshuis",
+          "Jack Edwards",
+          "Chris Jordan",
+          "Hayden Kerr",
+          "Fergus O'Neill",
+          "Corey Rocchiccioli",
+          "Jake Scott",
+          "Thomas Balkin",
+          "Xavier Bartlett",
+          "Tom Curran",
+          "Spencer Johnson",
+          "Matthew Kuhnemann",
+          "Michael Neser",
+          "Oli Patterson",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Jack Wildermuth"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-33.8915&longitude=151.2247&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-26T06%3A00&end_hour=2026-12-26T10%3A00&timezone=UTC",
+          "lat": -33.8915,
+          "lon": 151.2247,
+          "hours": [
+            {
+              "time_utc": "2026-12-26T06:00",
+              "temp_c": 22.3,
+              "precip_prob_pct": 27,
+              "humidity_pct": 72,
+              "cloud_cover_pct": 35,
+              "wind_kmh": 10.1
+            },
+            {
+              "time_utc": "2026-12-26T07:00",
+              "temp_c": 21.8,
+              "precip_prob_pct": 22,
+              "humidity_pct": 76,
+              "cloud_cover_pct": 93,
+              "wind_kmh": 9.3
+            },
+            {
+              "time_utc": "2026-12-26T08:00",
+              "temp_c": 21.6,
+              "precip_prob_pct": 15,
+              "humidity_pct": 77,
+              "cloud_cover_pct": 99,
+              "wind_kmh": 7.7
+            },
+            {
+              "time_utc": "2026-12-26T09:00",
+              "temp_c": 21.0,
+              "precip_prob_pct": 10,
+              "humidity_pct": 80,
+              "cloud_cover_pct": 27,
+              "wind_kmh": 5.5
+            },
+            {
+              "time_utc": "2026-12-26T10:00",
+              "temp_c": 20.2,
+              "precip_prob_pct": 11,
+              "humidity_pct": 85,
+              "cloud_cover_pct": 73,
+              "wind_kmh": 2.7
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:21:40Z"
+          },
+          {
+            "headline": "Archer sees no need to wobble, as England's quicks begin to gel",
+            "published": "2026-12-25T09:06:44Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          },
+          {
+            "headline": "Shreyas Iyer to lead India in Zimbabwe ODIs as Test regulars prepare for BGT",
+            "published": "2026-12-23T07:41:33Z"
+          },
+          {
+            "headline": "Pope drafted into England Test squad as batting and wicketkeeping cover for South Africa tour",
+            "published": "2026-12-23T08:02:16Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Fraser-McGurk's record BBL hundreds sets up Renegades victory",
+            "published": "2026-12-22T23:18:26Z"
+          },
+          {
+            "headline": "Archer sees no need to wobble, as England's quicks begin to gel",
+            "published": "2026-12-25T09:06:44Z"
+          },
+          {
+            "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
+            "published": "2026-12-22T13:45:52Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Sydney Sixers",

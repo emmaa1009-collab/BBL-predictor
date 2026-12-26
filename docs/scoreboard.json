@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T01:31:39Z",
+  "generated_at": "2026-12-26T06:25:46Z",
   "markets": {
     "winner": {
       "n": 11,
@@ -1206,16 +1206,16 @@
       "venue": "SCG, Sydney",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-26T01:20:29Z",
+        "made_at": "2026-12-26T06:12:44Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.52,
-            "away_win_prob": 0.48,
-            "predicted_margin": 10,
+            "home_win_prob": 0.53,
+            "away_win_prob": 0.47,
+            "predicted_margin": 8,
             "predicted_winner": "home",
-            "reasoning": "Sydney Sixers have a slight edge at their home fortress (SCG), bouncing back from a high-scoring loss to the Renegades. Despite Brisbane Heat's potent batting lineup that powered them to 225 against Sixers earlier this month, the Sixers' deep bowling attack and top-order familiarity with SCG conditions make them narrow favorites."
+            "reasoning": "Sydney Sixers return home to the SCG where their top-order showed deep batting firepower chasing 229 against Melbourne Renegades. Although Brisbane Heat won their previous encounter, Sixers have historically strong home ground familiarity and bowling depth to edge a close contest."
           },
           "top_runs": {
             "status": "ok",
@@ -1223,37 +1223,35 @@
               "Josh Philippe",
               "Oliver Davies",
               "Matt Renshaw",
-              "Tim Robinson",
-              "Tim Seifert"
+              "Max Bryant"
             ],
             "pick": "Josh Philippe",
             "probs": {
               "Josh Philippe": 0.28,
-              "Oliver Davies": 0.24,
-              "Matt Renshaw": 0.2,
-              "Tim Robinson": 0.15,
-              "Tim Seifert": 0.13
+              "Oliver Davies": 0.26,
+              "Matt Renshaw": 0.24,
+              "Max Bryant": 0.22
             },
-            "reasoning": "Josh Philippe showed sharp form with 40 off 27 at the SCG against Melbourne Renegades and consistently maximizes the powerplay overs at his home ground. Oliver Davies is also in blistering form after his 56 off 23 balls, but Philippe's role as opener gives him the highest volume expectation."
+            "reasoning": "Philippe opens the batting for Sixers and has a prolific history at the SCG, having made a crisp 40 off 27 in their last match. Davies is also in blistering form (56 off 23), but Philippe's powerplay overs offer greater volume potential."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Matthew Kuhnemann",
               "Spencer Johnson",
-              "Ben Dwarshuis",
               "Xavier Bartlett",
+              "Ben Dwarshuis",
               "Sean Abbott"
             ],
             "pick": "Matthew Kuhnemann",
             "probs": {
-              "Matthew Kuhnemann": 0.28,
+              "Matthew Kuhnemann": 0.26,
               "Spencer Johnson": 0.22,
-              "Ben Dwarshuis": 0.19,
-              "Xavier Bartlett": 0.17,
-              "Sean Abbott": 0.14
+              "Xavier Bartlett": 0.2,
+              "Ben Dwarshuis": 0.17,
+              "Sean Abbott": 0.15
             },
-            "reasoning": "Matthew Kuhnemann offers defensive left-arm orthodox spin suited to holding down an end through the middle overs at the SCG, where boundary dimensions and pitch grip favor disciplined spin bowling over pace in the death overs.",
+            "reasoning": "Kuhnemann operates primarily through the middle overs where batting teams look to consolidate. The SCG typically offers grip for finger spin, allowing him to keep a tighter lid on run rates compared to pace bowlers tasked with death overs.",
             "min_overs": 2.0
           }
         }
@@ -1271,16 +1269,16 @@
       "venue": "Optus Stadium, Perth",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-26T01:20:29Z",
+        "made_at": "2026-12-26T06:12:44Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
             "home_win_prob": 0.58,
             "away_win_prob": 0.42,
-            "predicted_margin": 15,
+            "predicted_margin": 16,
             "predicted_winner": "home",
-            "reasoning": "Perth Scorchers boast an exceptional home record at Optus Stadium and have dominated recent head-to-head fixtures against Melbourne Stars. Their fast-bowling unit is purpose-built to exploit Perth's pace and bounce, giving them the edge despite the firepower of Finn Allen and Glenn Maxwell."
+            "reasoning": "Perth Scorchers possess exceptional home-ground dominance at Optus Stadium, complemented by a head-to-head record heavily tilted in their favor against Melbourne Stars. Scorchers' pace depth featuring Richardson and Morris is tailored for Perth's bouncy surface."
           },
           "top_runs": {
             "status": "ok",
@@ -1289,36 +1287,36 @@
               "Zak Crawley",
               "Finn Allen",
               "Glenn Maxwell",
-              "Hilton Cartwright"
+              "Ashton Turner"
             ],
             "pick": "Aaron Hardie",
             "probs": {
               "Aaron Hardie": 0.26,
               "Zak Crawley": 0.24,
-              "Finn Allen": 0.22,
+              "Finn Allen": 0.21,
               "Glenn Maxwell": 0.16,
-              "Hilton Cartwright": 0.12
+              "Ashton Turner": 0.13
             },
-            "reasoning": "Aaron Hardie bats in the vital top order (typically No. 3) and possesses the technique and back-foot game to thrive on the steep bounce at Optus Stadium, giving him the highest consistency floor."
+            "reasoning": "Aaron Hardie regularly bats at number three for Perth and possesses an outstanding record playing at Optus Stadium, where he can exploit the pace on the ball. Zak Crawley provides strong opening competition, while Finn Allen carries higher dismissal risk against Perth's express seamers."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Ashton Agar",
               "Craig Overton",
-              "Jhye Richardson",
               "Todd Murphy",
-              "Aaron Hardie"
+              "Jhye Richardson",
+              "Lance Morris"
             ],
             "pick": "Ashton Agar",
             "probs": {
               "Ashton Agar": 0.28,
               "Craig Overton": 0.22,
-              "Jhye Richardson": 0.2,
-              "Todd Murphy": 0.16,
-              "Aaron Hardie": 0.14
+              "Todd Murphy": 0.2,
+              "Jhye Richardson": 0.16,
+              "Lance Morris": 0.14
             },
-            "reasoning": "Ashton Agar has mastery over his lengths and pace variation at Optus Stadium, routinely firing flatter deliveries that restrict batters from getting underneath the ball in middle overs.",
+            "reasoning": "Ashton Agar consistently delivers disciplined middle-overs spells at Optus Stadium, drying up boundary options with flat trajectories and stump-to-stump lines, avoiding expensive death-over volatility.",
             "min_overs": 2.0
           }
         }
