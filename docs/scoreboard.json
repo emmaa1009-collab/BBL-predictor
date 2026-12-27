@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:56:07Z",
+  "generated_at": "2026-12-27T00:58:29Z",
   "markets": {
     "winner": {
       "n": 12,
@@ -1362,7 +1362,7 @@
         "match_id": "2026-12-26_men_perth-scorchers_melbourne-stars",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-26T13:56:06Z",
+        "looked_up_at": "2026-12-27T00:56:21Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1377,7 +1377,59 @@
       "first_ball_utc": "2026-12-27T08:15:00Z",
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-27T00:56:21Z",
+        "model": "gemini-2.5-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.48,
+            "away_win_prob": 0.52,
+            "predicted_margin": 15,
+            "predicted_winner": "away",
+            "reasoning": "Sydney Thunder are coming off a concerning batting collapse against the Strikers where they were restricted to 133/9, with David Warner and Matt Gilkes falling for ducks and Cameron Bancroft unavailable. The Melbourne Renegades feature a strong, well-balanced squad including explosive hitters like Jake Fraser-McGurk and Josh Brown alongside experienced international recruits such as Jonny Bairstow and Michael Bracewell, giving them a slight edge."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "David Warner",
+              "Jake Fraser-McGurk",
+              "Jonny Bairstow",
+              "Chris Lynn",
+              "Daniel Sams"
+            ],
+            "pick": "Jake Fraser-McGurk",
+            "probs": {
+              "David Warner": 0.25,
+              "Jake Fraser-McGurk": 0.3,
+              "Jonny Bairstow": 0.2,
+              "Chris Lynn": 0.15,
+              "Daniel Sams": 0.1
+            },
+            "reasoning": "Jake Fraser-McGurk is an explosive top-order option for the Melbourne Renegades who can exploit any early vulnerabilities in the Sydney Thunder bowling attack. Despite Warner's pedigree, his recent duck against the Strikers highlights a fragile Thunder top order, making Fraser-McGurk a solid pick for top scorer."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Trent Boult",
+              "Lockie Ferguson",
+              "Mustafizur Rahman",
+              "Jason Behrendorff",
+              "Chris Green"
+            ],
+            "pick": "Trent Boult",
+            "probs": {
+              "Trent Boult": 0.35,
+              "Lockie Ferguson": 0.25,
+              "Mustafizur Rahman": 0.2,
+              "Jason Behrendorff": 0.1,
+              "Chris Green": 0.1
+            },
+            "reasoning": "Trent Boult showed excellent form in the Thunder's previous match, bowling a maiden and picking up early wickets against the Strikers. His world-class swing bowling in the Powerplay makes him the prime candidate to maintain a low economy rate.",
+            "min_overs": 3.0
+          }
+        }
+      },
       "result": null
     },
     {
