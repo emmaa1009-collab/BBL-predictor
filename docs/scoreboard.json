@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:58:29Z",
+  "generated_at": "2026-12-27T06:08:11Z",
   "markets": {
     "winner": {
       "n": 12,
@@ -1362,7 +1362,7 @@
         "match_id": "2026-12-26_men_perth-scorchers_melbourne-stars",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-27T00:56:21Z",
+        "looked_up_at": "2026-12-27T05:59:44Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1378,54 +1378,54 @@
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-27T00:56:21Z",
+        "made_at": "2026-12-27T05:59:44Z",
         "model": "gemini-2.5-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.48,
-            "away_win_prob": 0.52,
+            "home_win_prob": 0.52,
+            "away_win_prob": 0.48,
             "predicted_margin": 15,
-            "predicted_winner": "away",
-            "reasoning": "Sydney Thunder are coming off a concerning batting collapse against the Strikers where they were restricted to 133/9, with David Warner and Matt Gilkes falling for ducks and Cameron Bancroft unavailable. The Melbourne Renegades feature a strong, well-balanced squad including explosive hitters like Jake Fraser-McGurk and Josh Brown alongside experienced international recruits such as Jonny Bairstow and Michael Bracewell, giving them a slight edge."
+            "predicted_winner": "home",
+            "reasoning": "Sydney Thunder return home after a tough loss to the Strikers where their top order collapsed. However, with a strong squad featuring David Warner, Daniel Sams, and Trent Boult, they hold a slight edge over the Melbourne Renegades in home conditions, despite recent head-to-head struggles."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "David Warner",
-              "Jake Fraser-McGurk",
               "Jonny Bairstow",
-              "Chris Lynn",
-              "Daniel Sams"
+              "Jake Fraser-McGurk",
+              "Daniel Sams",
+              "Chris Lynn"
             ],
-            "pick": "Jake Fraser-McGurk",
+            "pick": "David Warner",
             "probs": {
-              "David Warner": 0.25,
-              "Jake Fraser-McGurk": 0.3,
-              "Jonny Bairstow": 0.2,
-              "Chris Lynn": 0.15,
-              "Daniel Sams": 0.1
+              "David Warner": 0.3,
+              "Jonny Bairstow": 0.22,
+              "Jake Fraser-McGurk": 0.2,
+              "Daniel Sams": 0.15,
+              "Chris Lynn": 0.13
             },
-            "reasoning": "Jake Fraser-McGurk is an explosive top-order option for the Melbourne Renegades who can exploit any early vulnerabilities in the Sydney Thunder bowling attack. Despite Warner's pedigree, his recent duck against the Strikers highlights a fragile Thunder top order, making Fraser-McGurk a solid pick for top scorer."
+            "reasoning": "David Warner will be keen to bounce back immediately after a duck in the previous fixture. As a world-class opening batter, he anchors the Thunder top order and offers high upside."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Trent Boult",
               "Lockie Ferguson",
+              "Chris Green",
               "Mustafizur Rahman",
-              "Jason Behrendorff",
-              "Chris Green"
+              "Will Sutherland"
             ],
             "pick": "Trent Boult",
             "probs": {
-              "Trent Boult": 0.35,
+              "Trent Boult": 0.3,
               "Lockie Ferguson": 0.25,
-              "Mustafizur Rahman": 0.2,
-              "Jason Behrendorff": 0.1,
-              "Chris Green": 0.1
+              "Chris Green": 0.2,
+              "Mustafizur Rahman": 0.15,
+              "Will Sutherland": 0.1
             },
-            "reasoning": "Trent Boult showed excellent form in the Thunder's previous match, bowling a maiden and picking up early wickets against the Strikers. His world-class swing bowling in the Powerplay makes him the prime candidate to maintain a low economy rate.",
+            "reasoning": "Trent Boult showed excellent form with the new ball in the previous match, taking wickets and bowling a maiden, making him a prime candidate to keep scoring restricted.",
             "min_overs": 3.0
           }
         }
