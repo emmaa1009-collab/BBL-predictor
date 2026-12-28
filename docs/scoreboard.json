@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:25:56Z",
+  "generated_at": "2026-12-28T06:58:04Z",
   "markets": {
     "winner": {
       "n": 14,
@@ -1516,54 +1516,54 @@
       "venue": "The Gabba, Brisbane",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-28T01:21:59Z",
+        "made_at": "2026-12-28T06:56:25Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
             "home_win_prob": 0.53,
             "away_win_prob": 0.47,
-            "predicted_margin": 12,
+            "predicted_margin": 7,
             "predicted_winner": "home",
-            "reasoning": "Brisbane Heat hold home advantage at The Gabba where their pace attack featuring Spencer Johnson and Xavier Bartlett is well-suited to exploit extra carry. While Adelaide Strikers boast elite firepower in Matthew Short, Heat's bowling depth at home gives them a narrow edge."
+            "reasoning": "Brisbane Heat hold a slight edge playing at home at The Gabba, where their pace attack (led by Spencer Johnson and Xavier Bartlett) is tailored to the bouncy surface. Both sides feature explosive top orders, but Heat's familiarity with local conditions should narrowly tilt the balance."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "Matthew Short",
               "Marnus Labuschagne",
-              "Alex Carey",
               "Matt Renshaw",
+              "Alex Carey",
               "Tim Robinson"
             ],
             "pick": "Matthew Short",
             "probs": {
-              "Matthew Short": 0.2778,
-              "Marnus Labuschagne": 0.2222,
-              "Alex Carey": 0.2,
-              "Matt Renshaw": 0.1778,
-              "Tim Robinson": 0.1222
+              "Matthew Short": 0.28,
+              "Marnus Labuschagne": 0.24,
+              "Matt Renshaw": 0.2,
+              "Alex Carey": 0.16,
+              "Tim Robinson": 0.12
             },
-            "reasoning": "Matthew Short opens the batting for Adelaide and consistently capitalises on the Powerplay overs with boundary scoring. With Nathan McSweeney unavailable for Heat, Short presents the most reliable high-volume run-scoring profile across both teams."
+            "reasoning": "Matthew Short is Adelaide's talismanic opening batter with proven high-volume scoring and powerplay dominance. He gets maximum exposure at the top of the order on a Gabba pitch that rewards true-hitting strokeplay."
           },
           "most_economical": {
             "status": "ok",
             "candidates": [
               "Spencer Johnson",
               "Matthew Kuhnemann",
-              "Xavier Bartlett",
               "Haris Rauf",
-              "Nathan McAndrew"
+              "Henry Thornton",
+              "Matthew Short"
             ],
             "pick": "Spencer Johnson",
             "probs": {
-              "Spencer Johnson": 0.26,
-              "Matthew Kuhnemann": 0.24,
-              "Xavier Bartlett": 0.18,
-              "Haris Rauf": 0.17,
-              "Nathan McAndrew": 0.15
+              "Spencer Johnson": 0.3,
+              "Matthew Kuhnemann": 0.25,
+              "Haris Rauf": 0.2,
+              "Henry Thornton": 0.15,
+              "Matthew Short": 0.1
             },
-            "reasoning": "Spencer Johnson showed excellent control in the previous match (2-26) and his high-release left-arm pace is notoriously difficult to score freely against on the bouncy Gabba surface.",
+            "reasoning": "Spencer Johnson's express left-arm pace and steep bounce are lethal at The Gabba, making him difficult to hit cleanly even in the powerplay and death overs, as shown by his disciplined 2-26 in the previous outing.",
             "min_overs": 2.0
           }
         }
