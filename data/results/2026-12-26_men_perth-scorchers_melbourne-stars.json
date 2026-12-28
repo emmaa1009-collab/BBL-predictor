@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-26_men_perth-scorchers_melbourne-stars",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-27T14:10:16Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "home_score": 148,
+  "away_score": 179,
+  "winner": "away",
+  "margin": 31,
+  "top_runs": {
+    "player": "Finn Allen",
+    "runs": 52
+  },
+  "most_economical": {
+    "player": "Peter Siddle",
+    "economy": 3.25,
+    "overs": 4.0
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545510",
+  "notes": "Stars won by 31 runs",
+  "looked_up_at": "2026-12-28T01:21:59Z",
+  "status": "final"
 }

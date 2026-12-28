@@ -1,0 +1,443 @@
+{
+  "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
+  "versions": [
+    {
+      "made_at": "2026-12-28T01:21:59Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-28T08:15:00Z",
+      "venue": "The Gabba, Brisbane",
+      "conditions_notes": "Night fixture at The Gabba with mild temperatures dropping from 27C to 24C. Humidity is very high (84-93%), likely inducing significant dew in the second innings that favors the chasing side. True bounce and pace expected typical of Brisbane.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.53,
+          "away_win_prob": 0.47,
+          "predicted_margin": 12,
+          "predicted_winner": "home",
+          "reasoning": "Brisbane Heat hold home advantage at The Gabba where their pace attack featuring Spencer Johnson and Xavier Bartlett is well-suited to exploit extra carry. While Adelaide Strikers boast elite firepower in Matthew Short, Heat's bowling depth at home gives them a narrow edge."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Matthew Short",
+            "Marnus Labuschagne",
+            "Alex Carey",
+            "Matt Renshaw",
+            "Tim Robinson"
+          ],
+          "pick": "Matthew Short",
+          "probs": {
+            "Matthew Short": 0.2778,
+            "Marnus Labuschagne": 0.2222,
+            "Alex Carey": 0.2,
+            "Matt Renshaw": 0.1778,
+            "Tim Robinson": 0.1222
+          },
+          "reasoning": "Matthew Short opens the batting for Adelaide and consistently capitalises on the Powerplay overs with boundary scoring. With Nathan McSweeney unavailable for Heat, Short presents the most reliable high-volume run-scoring profile across both teams."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Spencer Johnson",
+            "Matthew Kuhnemann",
+            "Xavier Bartlett",
+            "Haris Rauf",
+            "Nathan McAndrew"
+          ],
+          "pick": "Spencer Johnson",
+          "probs": {
+            "Spencer Johnson": 0.26,
+            "Matthew Kuhnemann": 0.24,
+            "Xavier Bartlett": 0.18,
+            "Haris Rauf": 0.17,
+            "Nathan McAndrew": 0.15
+          },
+          "reasoning": "Spencer Johnson showed excellent control in the previous match (2-26) and his high-release left-arm pace is notoriously difficult to score freely against on the bouncy Gabba surface.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-28T01:22:00Z",
+        "espn_event_id": "1545512",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545512",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50883514",
+          "https://api.open-meteo.com/v1/forecast?latitude=-27.4858&longitude=153.0381&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-28T07%3A00&end_hour=2026-12-28T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Brisbane Heat": [
+            {
+              "name": "Thomas Balkin",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Xavier Bartlett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Max Bryant",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Curran",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Hearne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Bevon Jacobs",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Spencer Johnson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Usman Khawaja",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Kuhnemann",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Marnus Labuschagne",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McSweeney",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Neser",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oli Patterson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jimmy Peirson",
+              "role": "Wicketkeeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Renshaw",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Robinson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Gurinder Sandhu",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Vidler",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugh Weibgen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Wildermuth",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Adelaide Strikers": [
+            {
+              "name": "Lachlan Bangs",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Alex Carey",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mark Chapman",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Haris Rauf",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harjas Singh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mackenzie Harvey",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Kelly",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan McAndrew",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Nielsen",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Perry",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lloyd Pope",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Sangha",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Scott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Short",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Stokes",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Straker",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Henry Thornton",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jerrssis Wadia",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Max Bryant",
+            "evidence": "g in a six to Max Bryant. But the main concern centred on Chohan after he took the brunt of the collision, with blood immediately streaming out of his nose. Chohan was assessed for more than five minutes before being hel"
+          },
+          {
+            "name": "Nathan McSweeney",
+            "evidence": "with left-arm spinner Joel Davies snaring Hugh Weibgen and Tim Robinson in the first over to leave the visitors 2 for 2. With Usman Khawaja missing for family reasons, it was left to Jack Wildermuth and Nathan McSweeney "
+          }
+        ],
+        "batting_pool": [
+          "Tom Curran",
+          "Lachlan Hearne",
+          "Bevon Jacobs",
+          "Usman Khawaja",
+          "Marnus Labuschagne",
+          "Michael Neser",
+          "Jimmy Peirson",
+          "Matt Renshaw",
+          "Tim Robinson",
+          "Hugh Weibgen",
+          "Jack Wildermuth",
+          "Lachlan Bangs",
+          "Alex Carey",
+          "Mark Chapman",
+          "Harjas Singh",
+          "Mackenzie Harvey",
+          "Thomas Kelly",
+          "Harry Nielsen",
+          "Jason Sangha",
+          "Liam Scott",
+          "Matthew Short",
+          "Ben Stokes",
+          "Jerrssis Wadia"
+        ],
+        "bowling_pool": [
+          "Thomas Balkin",
+          "Xavier Bartlett",
+          "Tom Curran",
+          "Spencer Johnson",
+          "Matthew Kuhnemann",
+          "Michael Neser",
+          "Oli Patterson",
+          "Gurinder Sandhu",
+          "Callum Vidler",
+          "Jack Wildermuth",
+          "Lachlan Bangs",
+          "Mark Chapman",
+          "Haris Rauf",
+          "Nathan McAndrew",
+          "Mitchell Perry",
+          "Lloyd Pope",
+          "Liam Scott",
+          "Matthew Short",
+          "Ben Stokes",
+          "Tom Straker",
+          "Henry Thornton",
+          "Jerrssis Wadia"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-27.4858&longitude=153.0381&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-28T07%3A00&end_hour=2026-12-28T11%3A00&timezone=UTC",
+          "lat": -27.4858,
+          "lon": 153.0381,
+          "hours": [
+            {
+              "time_utc": "2026-12-28T07:00",
+              "temp_c": 28.3,
+              "precip_prob_pct": 11,
+              "humidity_pct": 76,
+              "cloud_cover_pct": 6,
+              "wind_kmh": 7.7
+            },
+            {
+              "time_utc": "2026-12-28T08:00",
+              "temp_c": 26.6,
+              "precip_prob_pct": 4,
+              "humidity_pct": 84,
+              "cloud_cover_pct": 100,
+              "wind_kmh": 13.2
+            },
+            {
+              "time_utc": "2026-12-28T09:00",
+              "temp_c": 25.3,
+              "precip_prob_pct": 0,
+              "humidity_pct": 90,
+              "cloud_cover_pct": 77,
+              "wind_kmh": 10.8
+            },
+            {
+              "time_utc": "2026-12-28T10:00",
+              "temp_c": 24.8,
+              "precip_prob_pct": 0,
+              "humidity_pct": 92,
+              "cloud_cover_pct": 9,
+              "wind_kmh": 9.5
+            },
+            {
+              "time_utc": "2026-12-28T11:00",
+              "temp_c": 24.5,
+              "precip_prob_pct": 1,
+              "humidity_pct": 93,
+              "cloud_cover_pct": 18,
+              "wind_kmh": 8.1
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Chohan to undergo surgery after SCG outfield collision",
+            "published": "2026-12-27T00:41:44Z"
+          },
+          {
+            "headline": "Archer sees no need to wobble, as England's quicks begin to gel",
+            "published": "2026-12-25T09:06:44Z"
+          },
+          {
+            "headline": "Davies, Dwarshuis star as Sixers do the double over Heat",
+            "published": "2026-12-26T11:39:47Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Davies, Dwarshuis star as Sixers do the double over Heat",
+            "published": "2026-12-26T11:36:55Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Brisbane Heat",
+  "away": "Adelaide Strikers"
+}
