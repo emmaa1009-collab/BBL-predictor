@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:47:38Z",
+  "generated_at": "2026-12-29T07:26:31Z",
   "markets": {
     "winner": {
       "n": 14,
@@ -1572,7 +1572,7 @@
         "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-29T03:46:45Z",
+        "looked_up_at": "2026-12-29T07:23:57Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1588,7 +1588,7 @@
       "venue": "Ninja Stadium, Hobart",
       "predictable": true,
       "prediction": {
-        "made_at": "2026-12-29T03:46:45Z",
+        "made_at": "2026-12-29T07:23:57Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
@@ -1597,7 +1597,7 @@
             "away_win_prob": 0.54,
             "predicted_margin": 14,
             "predicted_winner": "away",
-            "reasoning": "Melbourne Stars arrive with high confidence after a clinical 31-run away victory over Perth Scorchers, powered by Finn Allen's explosive top-order form and disciplined spells from Peter Siddle and Glenn Maxwell. Conversely, Hobart Hurricanes remain winless this season, suffering from middle-order collapses despite Shai Hope's brisk batting."
+            "reasoning": "Melbourne Stars enter the clash with strong momentum at 2-1 after an impressive 31-run road win over Perth Scorchers, powered by Finn Allen's hitting and disciplined bowling from Peter Siddle and Glenn Maxwell. Hobart Hurricanes remain winless this season, struggling for batting depth beyond Shai Hope, making the Stars slight favourites despite Hobart playing at home."
           },
           "top_runs": {
             "status": "ok",
@@ -1605,18 +1605,18 @@
               "Finn Allen",
               "Shai Hope",
               "Ben McDermott",
-              "Thomas Rogers",
-              "Glenn Maxwell"
+              "Glenn Maxwell",
+              "Thomas Rogers"
             ],
             "pick": "Finn Allen",
             "probs": {
               "Finn Allen": 0.28,
-              "Shai Hope": 0.25,
+              "Shai Hope": 0.24,
               "Ben McDermott": 0.2,
-              "Thomas Rogers": 0.15,
-              "Glenn Maxwell": 0.12
+              "Glenn Maxwell": 0.15,
+              "Thomas Rogers": 0.13
             },
-            "reasoning": "Finn Allen broke through with a commanding 52 off 36 balls against Scorchers and will relish the true bounce and short square boundaries at Ninja Stadium. Shai Hope is also in fine touch following a 74-run salvo, but Allen gets prime powerplay usage."
+            "reasoning": "Finn Allen is in top gear as Stars opener, coming off a match-winning 52 off 36 against Perth. His maximum powerplay utilisation makes him the highest-ceiling run-scorer against Hobart's attack."
           },
           "most_economical": {
             "status": "ok",
@@ -1624,16 +1624,18 @@
               "Adam Zampa",
               "Peter Siddle",
               "Glenn Maxwell",
+              "Craig Overton",
               "Nathan Ellis"
             ],
             "pick": "Adam Zampa",
             "probs": {
-              "Adam Zampa": 0.32,
-              "Peter Siddle": 0.28,
-              "Glenn Maxwell": 0.22,
-              "Nathan Ellis": 0.18
+              "Adam Zampa": 0.28,
+              "Peter Siddle": 0.25,
+              "Glenn Maxwell": 0.18,
+              "Craig Overton": 0.15,
+              "Nathan Ellis": 0.14
             },
-            "reasoning": "Adam Zampa returned to his best with 2 for 20 against Renegades, controlling the middle overs adeptly. With both teams featuring aggressive middle orders vulnerable to legspin, Zampa is well poised to maintain the lowest economy rate.",
+            "reasoning": "Adam Zampa returned to his best form in the previous outing with 2 for 20 from his full 4-over allocation. Bowling through the middle overs against his former franchise, his control and wicket-taking threat give him the highest probability of leading the economy charts.",
             "min_overs": 2.0
           }
         }
