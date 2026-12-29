@@ -1,0 +1,430 @@
+{
+  "match_id": "2026-12-29_men_hobart-hurricanes_melbourne-stars",
+  "versions": [
+    {
+      "made_at": "2026-12-29T03:46:45Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2026-12-29T08:15:00Z",
+      "venue": "Ninja Stadium, Hobart",
+      "conditions_notes": "Unusually warm conditions in Hobart with temperatures starting above 31C and dropping to the mid-20s. Breezy conditions around 24-28 km/h. Pitch at Bellerive Oval typically offers good bounce and carry with short square boundaries favouring aggressive strokeplay.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.46,
+          "away_win_prob": 0.54,
+          "predicted_margin": 14,
+          "predicted_winner": "away",
+          "reasoning": "Melbourne Stars arrive with high confidence after a clinical 31-run away victory over Perth Scorchers, powered by Finn Allen's explosive top-order form and disciplined spells from Peter Siddle and Glenn Maxwell. Conversely, Hobart Hurricanes remain winless this season, suffering from middle-order collapses despite Shai Hope's brisk batting."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Finn Allen",
+            "Shai Hope",
+            "Ben McDermott",
+            "Thomas Rogers",
+            "Glenn Maxwell"
+          ],
+          "pick": "Finn Allen",
+          "probs": {
+            "Finn Allen": 0.28,
+            "Shai Hope": 0.25,
+            "Ben McDermott": 0.2,
+            "Thomas Rogers": 0.15,
+            "Glenn Maxwell": 0.12
+          },
+          "reasoning": "Finn Allen broke through with a commanding 52 off 36 balls against Scorchers and will relish the true bounce and short square boundaries at Ninja Stadium. Shai Hope is also in fine touch following a 74-run salvo, but Allen gets prime powerplay usage."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Adam Zampa",
+            "Peter Siddle",
+            "Glenn Maxwell",
+            "Nathan Ellis"
+          ],
+          "pick": "Adam Zampa",
+          "probs": {
+            "Adam Zampa": 0.32,
+            "Peter Siddle": 0.28,
+            "Glenn Maxwell": 0.22,
+            "Nathan Ellis": 0.18
+          },
+          "reasoning": "Adam Zampa returned to his best with 2 for 20 against Renegades, controlling the middle overs adeptly. With both teams featuring aggressive middle orders vulnerable to legspin, Zampa is well poised to maintain the lowest economy rate.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2026-12-29T03:46:46Z",
+        "espn_event_id": "1545513",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545513",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50886701",
+          "https://content.core.api.espn.com/v1/sports/news/50899804",
+          "https://content.core.api.espn.com/v1/sports/news/50899400",
+          "https://api.open-meteo.com/v1/forecast?latitude=-42.8794&longitude=147.3294&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-29T07%3A00&end_hour=2026-12-29T11%3A00&timezone=UTC"
+        ],
+        "gaps": [],
+        "squads": {
+          "Hobart Hurricanes": [
+            {
+              "name": "Marcus Bean",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Iain Carlisle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nikhil Chaudhary",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim David",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nathan Ellis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Gannon",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nick Hobson",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Shai Hope",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben McDermott",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Meredith",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Owen",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Prestwidge",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Rishad Hossain",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Billy Stanlake",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Ward",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Weatherald",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Beau Webster",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Adam Zampa",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Melbourne Stars": [
+            {
+              "name": "Finn Allen",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Austin Anlezark",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hilton Cartwright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Harper",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Liam Hatcher",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Blake Macdonald",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Todd Murphy",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Craig Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jamie Overton",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Thomas Rogers",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Peter Siddle",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Spoors",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Swepson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Paul Walter",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Whitney",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Macalister Wright",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [],
+        "batting_pool": [
+          "Nikhil Chaudhary",
+          "Tim David",
+          "Nick Hobson",
+          "Shai Hope",
+          "Ben McDermott",
+          "Mitchell Owen",
+          "Rishad Hossain",
+          "Tim Ward",
+          "Jake Weatherald",
+          "Beau Webster",
+          "Finn Allen",
+          "Hilton Cartwright",
+          "Sam Harper",
+          "Blake Macdonald",
+          "Glenn Maxwell",
+          "Craig Overton",
+          "Jamie Overton",
+          "Thomas Rogers",
+          "Matthew Spoors",
+          "Paul Walter",
+          "Macalister Wright"
+        ],
+        "bowling_pool": [
+          "Marcus Bean",
+          "Iain Carlisle",
+          "Nikhil Chaudhary",
+          "Nathan Ellis",
+          "Cameron Gannon",
+          "Riley Meredith",
+          "Mitchell Owen",
+          "Will Prestwidge",
+          "Rishad Hossain",
+          "Billy Stanlake",
+          "Beau Webster",
+          "Adam Zampa",
+          "Austin Anlezark",
+          "Liam Hatcher",
+          "Glenn Maxwell",
+          "Todd Murphy",
+          "Craig Overton",
+          "Jamie Overton",
+          "Peter Siddle",
+          "Mitchell Swepson",
+          "Paul Walter",
+          "Tom Whitney"
+        ],
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-42.8794&longitude=147.3294&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2026-12-29T07%3A00&end_hour=2026-12-29T11%3A00&timezone=UTC",
+          "lat": -42.87936,
+          "lon": 147.3294,
+          "hours": [
+            {
+              "time_utc": "2026-12-29T07:00",
+              "temp_c": 32.4,
+              "precip_prob_pct": 2,
+              "humidity_pct": 33,
+              "cloud_cover_pct": 19,
+              "wind_kmh": 25.7
+            },
+            {
+              "time_utc": "2026-12-29T08:00",
+              "temp_c": 31.0,
+              "precip_prob_pct": 5,
+              "humidity_pct": 39,
+              "cloud_cover_pct": 32,
+              "wind_kmh": 24.6
+            },
+            {
+              "time_utc": "2026-12-29T09:00",
+              "temp_c": 29.0,
+              "precip_prob_pct": 8,
+              "humidity_pct": 45,
+              "cloud_cover_pct": 5,
+              "wind_kmh": 23.3
+            },
+            {
+              "time_utc": "2026-12-29T10:00",
+              "temp_c": 26.1,
+              "precip_prob_pct": 12,
+              "humidity_pct": 52,
+              "cloud_cover_pct": 12,
+              "wind_kmh": 24.1
+            },
+            {
+              "time_utc": "2026-12-29T11:00",
+              "temp_c": 23.2,
+              "precip_prob_pct": 15,
+              "humidity_pct": 47,
+              "cloud_cover_pct": 19,
+              "wind_kmh": 27.9
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "Allen stars against former team to topple Perth Scorchers",
+            "published": "2026-12-26T22:21:35Z"
+          },
+          {
+            "headline": "Hennig, Fraser-McGurk, Bairstow keep Hurricanes winless",
+            "published": "2026-12-28T12:44:16Z"
+          },
+          {
+            "headline": "Bedingham stars with 182 as South Africa seize command of Centurion Test",
+            "published": "2026-12-28T16:12:43Z"
+          },
+          {
+            "headline": "Jack Leach drafted into England squad ahead of Cape Town Test",
+            "published": "2026-12-28T09:12:16Z"
+          },
+          {
+            "headline": "Miller returns to full-strength South Africa squad for England ODIs",
+            "published": "2026-12-28T13:04:26Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "Allen stars against former team to topple Perth Scorchers",
+            "published": "2026-12-26T22:19:00Z"
+          },
+          {
+            "headline": "Hennig, Fraser-McGurk, Bairstow keep Hurricanes winless",
+            "published": "2026-12-28T12:34:21Z"
+          },
+          {
+            "headline": "Bedingham stars with 182 as South Africa seize command of Centurion Test",
+            "published": "2026-12-28T16:08:21Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Hobart Hurricanes",
+  "away": "Melbourne Stars"
+}
