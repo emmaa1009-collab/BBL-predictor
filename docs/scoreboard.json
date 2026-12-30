@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:34:43Z",
+  "generated_at": "2026-12-30T01:57:13Z",
   "markets": {
     "winner": {
       "n": 14,
@@ -1572,7 +1572,7 @@
         "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-29T15:34:42Z",
+        "looked_up_at": "2026-12-30T01:56:52Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1644,7 +1644,7 @@
         "match_id": "2026-12-29_men_hobart-hurricanes_melbourne-stars",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-29T15:34:42Z",
+        "looked_up_at": "2026-12-30T01:56:52Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1659,7 +1659,55 @@
       "first_ball_utc": "2026-12-30T08:15:00Z",
       "venue": "Optus Stadium, Perth",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-30T01:56:52Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.57,
+            "away_win_prob": 0.43,
+            "predicted_margin": 14,
+            "predicted_winner": "home",
+            "reasoning": "Perth Scorchers hold a formidable home-ground advantage at Optus Stadium, where their pace battery excels in local bouncy conditions. Despite a narrow stumble against the Stars on Boxing Day, Scorchers (2-1) match up well against Sydney Thunder (2-2), whose batting lineup faces a steep challenge against the Scorchers' high-pace attack of Morris, Richardson, and Beardman."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Mitchell Marsh",
+              "David Warner",
+              "Zak Crawley",
+              "Cameron Bancroft"
+            ],
+            "pick": "Mitchell Marsh",
+            "probs": {
+              "Mitchell Marsh": 0.3,
+              "David Warner": 0.28,
+              "Zak Crawley": 0.22,
+              "Cameron Bancroft": 0.2
+            },
+            "reasoning": "Mitchell Marsh top-scored for Perth with 46 in their previous outing and thrives against pace on his home deck at Optus Stadium. David Warner is Thunder's primary run-threat coming off a brisk 40 against the Renegades, but Marsh's role in the top order at home gives him the edge."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Mahli Beardman",
+              "Chris Green",
+              "Jhye Richardson",
+              "Trent Boult"
+            ],
+            "pick": "Mahli Beardman",
+            "probs": {
+              "Mahli Beardman": 0.28,
+              "Chris Green": 0.26,
+              "Jhye Richardson": 0.24,
+              "Trent Boult": 0.22
+            },
+            "reasoning": "Mahli Beardman was the standout bowler at Optus Stadium on Boxing Day, delivering 2 for 21 from his full 4 overs against Melbourne Stars. His hit-the-deck style and deceptive changes of pace make him difficult to score freely against in Perth conditions, marginally ahead of Thunder's Chris Green who was also outstanding in his last match.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
