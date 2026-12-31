@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-30_men_perth-scorchers_sydney-thunder",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-31T09:38:08Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "home_score": 112,
+  "away_score": 195,
+  "winner": "away",
+  "margin": 83,
+  "top_runs": {
+    "player": "Matthew Gilkes",
+    "runs": 99
+  },
+  "most_economical": {
+    "player": "Trent Boult",
+    "economy": 4.12,
+    "overs": 2.4
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545514",
+  "notes": "Thunder won by 83 runs",
+  "looked_up_at": "2026-12-31T13:20:05Z",
+  "status": "final"
 }

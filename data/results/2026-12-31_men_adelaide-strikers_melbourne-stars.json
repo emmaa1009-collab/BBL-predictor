@@ -1,0 +1,21 @@
+{
+  "match_id": "2026-12-31_men_adelaide-strikers_melbourne-stars",
+  "home_score": 167,
+  "away_score": 103,
+  "winner": "home",
+  "margin": 64,
+  "top_runs": {
+    "player": "Ben Stokes",
+    "runs": 59
+  },
+  "most_economical": {
+    "player": "Haris Rauf",
+    "economy": 4.63,
+    "overs": 3.4
+  },
+  "locked": false,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545515",
+  "notes": "Strikers won by 64 runs",
+  "looked_up_at": "2026-12-31T13:20:05Z",
+  "status": "final"
+}

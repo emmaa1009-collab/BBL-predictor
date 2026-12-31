@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-31T09:38:09Z",
+  "generated_at": "2026-12-31T13:20:08Z",
   "markets": {
     "winner": {
-      "n": 14,
-      "hit_rate": 0.6428571428571429,
-      "brier": 0.24340714285714288,
-      "margin_mae": 13.857142857142858,
+      "n": 18,
+      "hit_rate": 0.6111111111111112,
+      "brier": 0.24705555555555556,
+      "margin_mae": 20.22222222222222,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 14,
-      "hit_rate": 0.21428571428571427,
+      "n": 18,
+      "hit_rate": 0.16666666666666666,
       "brier": 0.7552,
       "missed": 0
     },
     "most_economical": {
-      "n": 14,
-      "hit_rate": 0.17857142857142858,
-      "brier": 0.6194,
+      "n": 18,
+      "hit_rate": 0.1388888888888889,
+      "brier": 0.6862571428571428,
       "missed": 0
     }
   },
@@ -1498,11 +1498,17 @@
           "economy": 3.5,
           "overs": 4.0
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545511",
         "notes": "Thunder won by 35 runs",
-        "looked_up_at": "2026-12-28T01:21:59Z",
-        "status": "final"
+        "looked_up_at": "2026-12-31T13:20:05Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 176,
+          "away_score": 141,
+          "winner": "home",
+          "looked_up_at": "2026-12-28T01:21:59Z"
+        }
       }
     },
     {
@@ -1568,13 +1574,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.22089999999999999,
+        "margin_error": 4,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Matthew Short",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Spencer Johnson",
+        "brier": null
+      },
       "result": {
         "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
-        "status": "unavailable",
-        "locked": false,
-        "looked_up_at": "2026-12-31T09:38:08Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "home_score": 198,
+        "away_score": 195,
+        "winner": "home",
+        "margin": 3,
+        "top_runs": {
+          "player": "Mark Chapman",
+          "runs": 79
+        },
+        "most_economical": {
+          "player": "Jerrssis Wadia",
+          "economy": 5.33,
+          "overs": 3.0
+        },
+        "locked": true,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545512",
+        "notes": "Heat won by 3 runs",
+        "looked_up_at": "2026-12-31T13:20:05Z",
+        "status": "final"
       }
     },
     {
@@ -1640,13 +1676,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.21159999999999995,
+        "margin_error": 48,
+        "predicted_winner": "away",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Finn Allen",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Adam Zampa",
+        "brier": null
+      },
       "result": {
         "match_id": "2026-12-29_men_hobart-hurricanes_melbourne-stars",
-        "status": "unavailable",
-        "locked": false,
-        "looked_up_at": "2026-12-31T09:38:08Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "home_score": 142,
+        "away_score": 204,
+        "winner": "away",
+        "margin": 62,
+        "top_runs": {
+          "player": "Will Prestwidge",
+          "runs": 68
+        },
+        "most_economical": {
+          "player": "Matthew Spoors",
+          "economy": 4.75,
+          "overs": 4.0
+        },
+        "locked": true,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545513",
+        "notes": "Stars won by 62 runs",
+        "looked_up_at": "2026-12-31T13:20:05Z",
+        "status": "final"
       }
     },
     {
@@ -1708,13 +1774,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.3364000000000001,
+        "margin_error": 69,
+        "predicted_winner": "home",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Aaron Hardie",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Ashton Agar",
+        "brier": 0.9030000000000001
+      },
       "result": {
         "match_id": "2026-12-30_men_perth-scorchers_sydney-thunder",
-        "status": "unavailable",
-        "locked": false,
-        "looked_up_at": "2026-12-31T09:38:08Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "home_score": 112,
+        "away_score": 195,
+        "winner": "away",
+        "margin": 83,
+        "top_runs": {
+          "player": "Matthew Gilkes",
+          "runs": 99
+        },
+        "most_economical": {
+          "player": "Trent Boult",
+          "economy": 4.12,
+          "overs": 2.4
+        },
+        "locked": true,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545514",
+        "notes": "Thunder won by 83 runs",
+        "looked_up_at": "2026-12-31T13:20:05Z",
+        "status": "final"
       }
     },
     {
@@ -1780,7 +1876,44 @@
           }
         }
       },
-      "result": null
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.27040000000000003,
+        "margin_error": 49,
+        "predicted_winner": "away",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Glenn Maxwell",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Todd Murphy",
+        "brier": 0.8038000000000002
+      },
+      "result": {
+        "match_id": "2026-12-31_men_adelaide-strikers_melbourne-stars",
+        "home_score": 167,
+        "away_score": 103,
+        "winner": "home",
+        "margin": 64,
+        "top_runs": {
+          "player": "Ben Stokes",
+          "runs": 59
+        },
+        "most_economical": {
+          "player": "Haris Rauf",
+          "economy": 4.63,
+          "overs": 3.4
+        },
+        "locked": false,
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545515",
+        "notes": "Strikers won by 64 runs",
+        "looked_up_at": "2026-12-31T13:20:05Z",
+        "status": "final"
+      }
     },
     {
       "match_id": "2027-01-01_men_melbourne-renegades_sydney-sixers",

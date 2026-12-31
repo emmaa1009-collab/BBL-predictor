@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-31T09:38:09Z` (UTC).
+Generated at `2026-12-31T13:20:08Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,9 +8,9 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 14 | 64.3% | 0.243 | margin MAE 13.9; coin 0.250; book —; missed 0 |
-| Top run scorer | 14 | 21.4% | 0.755 | missed 0 |
-| Most economical | 14 | 17.9% | 0.619 | missed 0 |
+| Match winner | 18 | 61.1% | 0.247 | margin MAE 20.2; coin 0.250; book —; missed 0 |
+| Top run scorer | 18 | 16.7% | 0.755 | missed 0 |
+| Most economical | 18 | 13.9% | 0.686 | missed 0 |
 
 ## Matches
 
@@ -30,10 +30,10 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 12 | Sydney Sixers vs Brisbane Heat | SCG, Sydney | 2026-12-26T07:05:00Z | Home 53%/47% (margin 8) | Josh Philippe → Nathan McSweeney 43 | Matthew Kuhnemann → Jafer Chohan 5.00 (3 ov) | home 169-142 |
 | 13 | Perth Scorchers vs Melbourne Stars | Optus Stadium, Perth | 2026-12-26T10:15:00Z | Home 58%/42% (margin 16) | Aaron Hardie → Finn Allen 52 | Ashton Agar → Peter Siddle 3.25 (4 ov) | away 148-179 |
 | 14 | Sydney Thunder vs Melbourne Renegades | ENGIE Stadium, Sydney | 2026-12-27T08:15:00Z | Home 52%/48% (margin 15) | David Warner 40 | Trent Boult → Chris Green 3.50 (4 ov) | home 176-141 |
-| 15 | Brisbane Heat vs Adelaide Strikers | The Gabba, Brisbane | 2026-12-28T08:15:00Z | Home 53%/47% (margin 7) | Matthew Short | Spencer Johnson | unavailable |
-| 16 | Hobart Hurricanes vs Melbourne Stars | Ninja Stadium, Hobart | 2026-12-29T08:15:00Z | Away 46%/54% (margin 14) | Finn Allen | Adam Zampa | unavailable |
-| 17 | Perth Scorchers vs Sydney Thunder | Optus Stadium, Perth | 2026-12-30T08:15:00Z | Home 58%/42% (margin 14) | Aaron Hardie | Ashton Agar | unavailable |
-| 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Away 48%/52% (margin 15) | Glenn Maxwell | Todd Murphy | — |
+| 15 | Brisbane Heat vs Adelaide Strikers | The Gabba, Brisbane | 2026-12-28T08:15:00Z | Home 53%/47% (margin 7) | Matthew Short → Mark Chapman 79 | Spencer Johnson → Jerrssis Wadia 5.33 (3 ov) | home 198-195 |
+| 16 | Hobart Hurricanes vs Melbourne Stars | Ninja Stadium, Hobart | 2026-12-29T08:15:00Z | Away 46%/54% (margin 14) | Finn Allen → Will Prestwidge 68 | Adam Zampa → Matthew Spoors 4.75 (4 ov) | away 142-204 |
+| 17 | Perth Scorchers vs Sydney Thunder | Optus Stadium, Perth | 2026-12-30T08:15:00Z | Home 58%/42% (margin 14) | Aaron Hardie → Matthew Gilkes 99 | Ashton Agar → Trent Boult 4.12 (2.4 ov) | away 112-195 |
+| 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Away 48%/52% (margin 15) | Glenn Maxwell → Ben Stokes 59 | Todd Murphy → Haris Rauf 4.63 (3.4 ov) | home 167-103 |
 | 19 | Melbourne Renegades vs Sydney Sixers | MCG, Melbourne | 2027-01-01T05:00:00Z | pending | pending | pending | — |
 | 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | pending | pending | pending | — |
 | 21 | Sydney Thunder vs Perth Scorchers | ENGIE Stadium, Sydney | 2027-01-02T08:15:00Z | pending | pending | pending | — |

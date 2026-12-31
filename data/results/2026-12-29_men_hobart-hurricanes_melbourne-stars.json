@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-29_men_hobart-hurricanes_melbourne-stars",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-31T09:38:08Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "home_score": 142,
+  "away_score": 204,
+  "winner": "away",
+  "margin": 62,
+  "top_runs": {
+    "player": "Will Prestwidge",
+    "runs": 68
+  },
+  "most_economical": {
+    "player": "Matthew Spoors",
+    "economy": 4.75,
+    "overs": 4.0
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545513",
+  "notes": "Stars won by 62 runs",
+  "looked_up_at": "2026-12-31T13:20:05Z",
+  "status": "final"
 }

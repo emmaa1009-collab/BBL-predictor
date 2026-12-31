@@ -1,8 +1,21 @@
 {
   "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
-  "status": "unavailable",
-  "locked": false,
-  "looked_up_at": "2026-12-31T09:38:08Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "home_score": 198,
+  "away_score": 195,
+  "winner": "home",
+  "margin": 3,
+  "top_runs": {
+    "player": "Mark Chapman",
+    "runs": 79
+  },
+  "most_economical": {
+    "player": "Jerrssis Wadia",
+    "economy": 5.33,
+    "overs": 3.0
+  },
+  "locked": true,
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545512",
+  "notes": "Heat won by 3 runs",
+  "looked_up_at": "2026-12-31T13:20:05Z",
+  "status": "final"
 }
