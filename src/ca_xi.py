@@ -286,21 +286,14 @@ def xi_designated_unavailable(payload: dict[str, Any]) -> list[dict[str, str]]:
 
 
 def pools_from_xi(payload: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """Batting = full XI; bowling = bowlers/allrounders, else full XI."""
-    bat: list[str] = []
-    bowl: list[str] = []
+    """Both player markets use the full playing XI (DFs already excluded)."""
+    names: list[str] = []
     for side in ("home", "away"):
         for p in (payload.get(side) or {}).get("xi") or []:
             name = str(p.get("name") or "").strip()
-            if not name:
-                continue
-            bat.append(name)
-            role = normalize_team(str(p.get("role") or ""))
-            if "bowl" in role or "allround" in role:
-                bowl.append(name)
-    if len(bowl) < 4:
-        bowl = list(bat)
-    return bat, bowl
+            if name:
+                names.append(name)
+    return list(names), list(names)
 
 
 def extract_espn_roster_xi(summary: dict[str, Any]) -> dict[str, Any] | None:
@@ -429,6 +422,17 @@ def apply_xi_lock(
     research["sources"] = sources
     gaps = [g for g in (research.get("gaps") or []) if "XI" not in str(g) and "xi" not in str(g)]
     research["gaps"] = gaps
+    form = research.get("season_form") or {}
+    if form.get("players") is not None:
+        from season_form import format_season_form_for_squads
+
+        research["season_form_text"] = format_season_form_for_squads(
+            {
+                "matches_used": form.get("matches_used") or 0,
+                "players": form.get("players") or {},
+            },
+            squads,
+        )
     research["context_text"] = format_context_text(research)
     return research
 

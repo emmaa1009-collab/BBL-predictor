@@ -23,7 +23,7 @@ Each market has its own summary on the scoreboard and its own baselines. A noisy
 A GitHub Actions workflow runs on a fixed schedule during the season. Each run does four things:
 
 1. **Discover / load fixtures.** Prefer the curated `data/fixtures.json`. Discovery may fill gaps, but the published schedule is source of truth.
-2. **Predict.** For each match with first ball in the next lookahead window, the runner scrapes public ESPN squads/news/previews and Open-Meteo weather, then Gemini forecasts from that research bundle (no paid Gemini Search). From **T−20m** it also polls cricket.com.au for the official toss XI and, when published, appends an `xi_locked` final version whose player pools are that XI only. It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
+2. **Predict.** For each match with first ball in the next lookahead window, the runner scrapes public ESPN squads/news/previews, this season’s completed ESPN player stats, and Open-Meteo weather, then Gemini forecasts from that research bundle (no paid Gemini Search). From **T−40m** it polls cricket.com.au for the official toss XI. If first ball is within 150 minutes and the scored path is not yet `xi_locked`, the job stays alive and keeps polling until the XI lands or first ball. When both XIs are published, it appends an `xi_locked` final version whose player pools are the full playing XI (designated fielders excluded). It writes forecasts for all three markets when evidence is good enough; otherwise it refuses a market rather than inventing a card.
 3. **Record.** Predictions are append-only JSON under `data/predictions/`. Commit history is the audit trail.
 4. **Score.** Finished matches get results from ESPN public scorecards under `data/results/`. The scoreboard (`SCOREBOARD.md`, `docs/index.html`) updates from disk.
 
@@ -49,7 +49,7 @@ These are not optional nice-to-haves. They are the difference between a finished
 4. **Progress assertion.** Inside the season window, fail (or page) if fixtures are due inside the lookahead and the run wrote **zero** new prediction versions, or if finished matches remain unscored past the lock window with no result write attempted successfully.
 5. **Canary.** After any dependency or prompt change, run a manual workflow with a live Gemini call before trusting the schedule.
 6. **Watchdog.** A second check (workflow or external alert) that lists:
-   - matches with first ball in 4–12h and no pre-first-ball prediction for market `winner`
+   - matches with first ball in the next 4 hours and no pre-first-ball prediction for market `winner`
    - finished matches still `pending` / missing results after N hours
 7. **Treat green checks as necessary, not sufficient.** A timestamp-only scoreboard commit is a smell, not success.
 
@@ -61,7 +61,8 @@ These are not optional nice-to-haves. They are the difference between a finished
 src/run.py                      Predict, record, score
 src/espn_results.py             ESPN scorecard scrape (results; free-tier)
 src/research_context.py         ESPN + Open-Meteo research bundle for predicts
-src/ca_xi.py                    cricket.com.au official XI (T−20m lock)
+src/season_form.py              BBL|16 player form from completed ESPN scorecards
+src/ca_xi.py                    cricket.com.au official XI (T−40m lock)
 requirements.txt                Pinned dependencies
 data/fixtures.json              Full season fixtures (curated)
 data/predictions/               One file per match, append-only versions
@@ -98,17 +99,17 @@ Each version should include at least:
     },
     "top_runs": {
       "status": "ok",
-      "candidates": ["Player A", "Player B", "Player C"],
+      "candidates": ["Player A", "Player B", "Player C", "Player D", "Player E", "Player F"],
       "pick": "Player A",
-      "probs": {"Player A": 0.22, "Player B": 0.18, "Player C": 0.11},
+      "probs": {"Player A": 0.22, "Player B": 0.18, "Player C": 0.16, "Player D": 0.16, "Player E": 0.14, "Player F": 0.14},
       "reasoning": "…"
     },
     "most_economical": {
       "status": "ok",
       "min_overs": 2.0,
-      "candidates": ["Bowler X", "Bowler Y"],
+      "candidates": ["Bowler W", "Bowler X", "Player Y", "Bowler Z", "Allrounder Q", "Batter R"],
       "pick": "Bowler X",
-      "probs": {"Bowler X": 0.19, "Bowler Y": 0.14},
+      "probs": {"Bowler W": 0.18, "Bowler X": 0.19, "Player Y": 0.16, "Bowler Z": 0.16, "Allrounder Q": 0.16, "Batter R": 0.15},
       "reasoning": "…"
     }
   }
@@ -166,7 +167,7 @@ GitHub cron is UTC. Adjust for AEDT during December–January.
 |---|---|
 | Morning | Overnight news + score finished games |
 | Midday / afternoon | Catch XI news |
-| Pre-evening | Last chance before prime-time first balls |
+| From 15:00 AEDT | Every 15 minutes; hold/poll for the toss XI through first ball |
 
 BBL is denser than a World Cup. Expect free-tier pressure. If quota fails, fail the job visibly and re-run later — do not silently skip markets.
 
@@ -203,7 +204,8 @@ Designed for Gemini free tier + GitHub Actions. Three markets × dense BBL slate
 ## Limitations
 
 - Small-ish sample per season; one cluster of upsets moves Brier a lot.
-- Player markets are high-entropy: late XI changes, impact subs, and shared overs make exact hits hard. That is expected — report them separately.
+- Player markets are high-entropy: late XI changes, impact subs, and shared overs make exact hits hard. That is expected — report them separately. Candidate lists are 6–10 names from the full available XI/squad; most-economical is not limited to specialist bowlers.
+- Most-economical eligibility stays **2.0 overs** for the rest of BBL|16 so scored cards remain comparable.
 - Weather / pitch notes from search are uneven; store what the agent used in `conditions_notes`.
 - Result lookup via search can lag or confuse dual fixtures; locking rules exist for that.
 - Free-tier rate limits and occasional Actions cron delay can create `missed` markets. Misses stay misses.

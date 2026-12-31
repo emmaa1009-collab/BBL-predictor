@@ -281,29 +281,26 @@ def derive_unavailable_players(
     return [{"name": name, "evidence": evidence[:220]} for name, evidence in found.items()]
 
 
-def bowling_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
+def eligible_player_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
+    """Every available squad/XI player. Role filters banned real T20 winners."""
     pool: list[str] = []
+    seen: set[str] = set()
     for p in all_squad_players(squads):
         name = p.get("name") or ""
-        role = normalize_team(p.get("role") or "")
-        if not name or name in unavailable:
+        if not name or name in unavailable or name in seen:
             continue
-        if "bowl" in role or "allround" in role:
-            pool.append(name)
+        seen.add(name)
+        pool.append(name)
     return pool
+
+
+def bowling_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
+    # Min-overs econ winners are often part-timers; keep the full available list.
+    return eligible_player_pool(squads, unavailable)
 
 
 def batting_pool(squads: dict[str, list[dict[str, str]]], unavailable: set[str]) -> list[str]:
-    pool: list[str] = []
-    for p in all_squad_players(squads):
-        name = p.get("name") or ""
-        role = normalize_team(p.get("role") or "")
-        if not name or name in unavailable:
-            continue
-        if "bowl" in role and "allround" not in role and "bat" not in role and "keep" not in role:
-            continue
-        pool.append(name)
-    return pool
+    return eligible_player_pool(squads, unavailable)
 
 
 def fetch_story_text(article_id: str, *, max_chars: int = 4500) -> dict[str, str]:
@@ -389,12 +386,12 @@ def format_context_text(payload: dict[str, Any]) -> str:
         bat_label = "official XI" if payload.get("xi_locked") else "squad minus unavailable"
         lines.append(f"\nELIGIBLE top-runs pool ({bat_label}): " + ", ".join(bat_pool))
     if bowl_pool:
-        bowl_label = (
-            "official XI bowlers/allrounders"
-            if payload.get("xi_locked")
-            else "bowlers/allrounders minus unavailable"
-        )
+        bowl_label = "official XI" if payload.get("xi_locked") else "squad minus unavailable"
         lines.append(f"\nELIGIBLE most-economical pool ({bowl_label}): " + ", ".join(bowl_pool))
+
+    form_text = payload.get("season_form_text") or ""
+    if form_text:
+        lines.append("\n" + form_text)
 
     h2h = payload.get("head_to_head") or []
     if h2h:
@@ -441,6 +438,7 @@ def gather_research_context(
     away: str,
     venue: str | None,
     first_ball_utc: str,
+    match_id: str | None = None,
 ) -> dict[str, Any]:
     """Build research bundle for a fixture. Raises EspnLookupError if event cannot be resolved."""
     gaps: list[str] = []
@@ -508,6 +506,21 @@ def gather_research_context(
     bat_pool = batting_pool(squads, unavailable_names)
     bowl_pool = bowling_pool(squads, unavailable_names)
 
+    season_form: dict[str, Any] = {}
+    season_form_text = ""
+    try:
+        from season_form import format_season_form_for_squads, gather_season_form
+
+        season_form = gather_season_form(
+            before_utc=first_ball_utc,
+            exclude_match_id=match_id,
+        )
+        season_form_text = format_season_form_for_squads(season_form, squads)
+        sources.extend(season_form.get("sources") or [])
+        gaps.extend(season_form.get("gaps") or [])
+    except Exception as exc:  # noqa: BLE001
+        gaps.append(f"season form: {exc}")
+
     payload: dict[str, Any] = {
         "gathered_at": iso_z(utc_now()),
         "espn_event_id": event_id,
@@ -521,6 +534,11 @@ def gather_research_context(
         "unavailable_players": unavailable,
         "batting_pool": bat_pool,
         "bowling_pool": bowl_pool,
+        "season_form": {
+            "matches_used": season_form.get("matches_used") or 0,
+            "players": season_form.get("players") or {},
+        },
+        "season_form_text": season_form_text,
         "head_to_head": h2h,
         "news": news,
         "previews": previews,

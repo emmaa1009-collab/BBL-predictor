@@ -35,7 +35,10 @@ DEFAULT_MODEL = "gemini-3.8-flash"
 FALLBACK_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
 LOOKAHEAD_HOURS = 12
 MIN_VERSION_GAP_HOURS = 3
-XI_LOCK_MINUTES = 20
+XI_LOCK_MINUTES = 40
+XI_HOLD_LEAD_MINUTES = 150
+XI_POLL_SECONDS = 45
+MIN_CANDIDATES = 6
 MIN_OVERS_DEFAULT = 2.0
 RESULT_LOCK_HOURS = 24
 GEMINI_RETRY_SECONDS = (15, 30, 60)
@@ -420,6 +423,7 @@ def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> 
             candidates = [str(c).strip() for c in market.get("candidates", []) if str(c).strip()]
             if len(candidates) < 2:
                 raise FatalError(f"{key} requires at least 2 candidates")
+            pool = bat_pool if key == "top_runs" else bowl_pool
             pick = str(market.get("pick", "")).strip()
             if pick not in candidates:
                 raise FatalError(f"{key} pick not in candidate set")
@@ -428,7 +432,6 @@ def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> 
                 raise FatalError(
                     f"{key} includes unavailable player(s) from research: {banned}"
                 )
-            pool = bat_pool if key == "top_runs" else bowl_pool
             if pool:
                 outside = [n for n in candidates + [pick] if n not in pool]
                 if outside:
@@ -470,6 +473,22 @@ def validate_prediction_version(version: dict[str, Any], fx: dict[str, Any]) -> 
     return version
 
 
+def player_shortlists_too_thin(version: dict[str, Any]) -> list[str]:
+    """Markets whose candidate list is shorter than MIN_CANDIDATES despite a large enough pool."""
+    _, bat_pool, bowl_pool = _research_constraints(version)
+    thin: list[str] = []
+    markets = version.get("markets") or {}
+    for key, pool in (("top_runs", bat_pool), ("most_economical", bowl_pool)):
+        market = markets.get(key) or {}
+        if market.get("status") != "ok":
+            continue
+        needed = min(MIN_CANDIDATES, len(pool)) if pool else MIN_CANDIDATES
+        candidates = [str(c).strip() for c in (market.get("candidates") or []) if str(c).strip()]
+        if len(pool) >= MIN_CANDIDATES and len(candidates) < needed:
+            thin.append(key)
+    return thin
+
+
 def build_predict_prompt(fx: dict[str, Any], *, research_text: str) -> str:
     return f"""You are forecasting Men's Big Bash League (BBL|16) markets BEFORE the first ball.
 
@@ -485,7 +504,7 @@ RESEARCH CONTEXT (scraped from public ESPN + Open-Meteo; this is your primary ev
 {research_text}
 \"\"\"
 
-Use the research context above for squads / availability, venue, weather, head-to-head, and preview notes.
+Use the research context above for squads / availability, BBL|16 season form, venue, weather, head-to-head, and preview notes.
 If the research says OFFICIAL XI LOCKED, treat that XI as ground truth for player markets — ignore earlier squad guesses.
 Otherwise official XIs typically lock at the toss (~30 minutes before first ball); use the listed squad / likely XI and say so in reasoning.
 You may use general cricket knowledge only to interpret the research — do not invent availability contradictions.
@@ -495,6 +514,9 @@ HARD RULES:
 - NEVER pick anyone listed under UNAVAILABLE / DO NOT PICK (includes designated fielders).
 - top_runs candidates/pick must come from ELIGIBLE top-runs pool when that pool is present.
 - most_economical candidates/pick must come from ELIGIBLE most-economical pool when that pool is present.
+- Player-market pools are the full available squad or official XI. Do not drop a player only because their listed role is batter, bowler, or allrounder. Part-timers can win most-economical once they bowl 2.0 overs; designated bowlers can top-score.
+- Rank player markets from BBL|16 season form in the research (runs, strike rate, overs, economy). Do not default to famous names or last season's reputation when this season's figures disagree.
+- For top_runs and most_economical, return 6–10 candidates when the eligible pool has at least 6 names. Include players from BOTH teams. Avoid repeating the same specialist shortlist every match.
 - Do not invent players. Candidate sets must be named players from the provided squads / official XI when present.
 - Prefer refuse over a thin guess.
 - Put weather / pitch / dew conclusions into conditions_notes.
@@ -659,7 +681,7 @@ def should_write_new_version(
     versions = doc.get("versions") or []
     if not versions:
         return True
-    # Final T-20m pass: only write when an official XI is available and not yet locked.
+    # Final T-40m pass: only write when an official XI is available and not yet locked.
     if in_xi_window:
         return bool(xi_ready) and not has_xi_locked_version(doc)
     latest = max(versions, key=lambda v: parse_utc(v["made_at"]))
@@ -684,7 +706,7 @@ def _resolve_official_xi(fx: dict[str, Any], research: dict[str, Any]) -> dict[s
         if xi.get("status") == "ready":
             return apply_xi_lock(research, xi, home=home, away=away)
         gaps = list(research.get("gaps") or [])
-        gaps.append("cricket.com.au Teams XI still TBA at T-20m check")
+        gaps.append(f"cricket.com.au Teams XI still TBA at T-{XI_LOCK_MINUTES}m check")
         research["gaps"] = gaps
         research["xi_status"] = "tba"
         research["ca_fixture_id"] = xi.get("fixture_id")
@@ -713,11 +735,26 @@ def _resolve_official_xi(fx: dict[str, Any], research: dict[str, Any]) -> dict[s
     return None
 
 
+def needs_xi_hold(fx: dict[str, Any], now: datetime) -> bool:
+    """True when we should keep the job alive and poll for the toss XI."""
+    if not fixture_predictable(fx):
+        return False
+    first_ball = parse_utc(fx["first_ball_utc"])
+    if now >= first_ball:
+        return False
+    if first_ball - now > timedelta(minutes=XI_HOLD_LEAD_MINUTES):
+        return False
+    doc = load_prediction_doc(fx["match_id"])
+    return not has_xi_locked_version(doc)
+
+
 def predict_match(fx: dict[str, Any], now: datetime) -> bool:
     """Returns True if a new version was appended."""
     from espn_results import EspnLookupError
     from research_context import gather_research_context
 
+    # Always use a live clock so a held job cannot stamp a stale made_at.
+    now = utc_now()
     first_ball = parse_utc(fx["first_ball_utc"])
     if now >= first_ball:
         return False
@@ -739,6 +776,7 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
                 away=str(fx["away"]),
                 venue=fx.get("venue"),
                 first_ball_utc=str(fx["first_ball_utc"]),
+                match_id=str(fx["match_id"]),
             )
         except EspnLookupError as exc:
             raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
@@ -768,11 +806,12 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
                 away=str(fx["away"]),
                 venue=fx.get("venue"),
                 first_ball_utc=str(fx["first_ball_utc"]),
+                match_id=str(fx["match_id"]),
             )
         except EspnLookupError as exc:
             raise FatalError(f"Research context failed for {fx['match_id']}: {exc}") from exc
     elif xi_window and not xi_ready and not doc.get("versions"):
-        # First card ever, still inside T-20m, XI unpublished — keep squad research.
+        # First card ever, still inside the XI window, XI unpublished — keep squad research.
         pass
 
     print(
@@ -781,50 +820,90 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
         f"previews={len(research.get('previews') or [])} "
         f"news={len(research.get('news') or [])} "
         f"weather={((research.get('weather') or {}).get('status'))} "
-        f"xi_locked={bool(research.get('xi_locked'))}",
+        f"xi_locked={bool(research.get('xi_locked'))} "
+        f"season_form_matches={((research.get('season_form') or {}).get('matches_used') or 0)}",
         flush=True,
     )
 
-    raw, used_model = gemini_json_with_model(
-        build_predict_prompt(fx, research_text=str(research.get("context_text") or "")),
-        label=f"predict:{fx['match_id']}",
-    )
-    version = {
-        "made_at": iso_z(now),
-        "model": used_model,
-        "sdk": SDK_VERSION,
-        "first_ball_utc": fx["first_ball_utc"],
-        "venue": fx.get("venue", ""),
-        "conditions_notes": str(raw.get("conditions_notes", "")).strip(),
-        "markets": raw.get("markets", {}),
-        "research": {
-            "gathered_at": research.get("gathered_at"),
-            "espn_event_id": research.get("espn_event_id"),
-            "sources": research.get("sources") or [],
-            "gaps": research.get("gaps") or [],
-            "squads": research.get("squads") or {},
-            "unavailable_players": research.get("unavailable_players") or [],
-            "batting_pool": research.get("batting_pool") or [],
-            "bowling_pool": research.get("bowling_pool") or [],
-            "weather": research.get("weather") or {},
-            "xi_locked": bool(research.get("xi_locked")),
-            "xi_status": research.get("xi_status"),
-            "xi_source": research.get("xi_source"),
-            "ca_fixture_id": research.get("ca_fixture_id"),
-            "xi_fingerprint": research.get("xi_fingerprint"),
-            "xi_toss_result": research.get("xi_toss_result"),
-            "xi": research.get("xi"),
-            "news_headlines": [
-                {"headline": n.get("headline"), "published": n.get("published")}
-                for n in (research.get("news") or [])
-            ],
-            "preview_headlines": [
-                {"headline": p.get("headline"), "published": p.get("published")}
-                for p in (research.get("previews") or [])
-            ],
-        },
-    }
-    version = validate_prediction_version(version, fx)
+    prompt = build_predict_prompt(fx, research_text=str(research.get("context_text") or ""))
+    raw, used_model = gemini_json_with_model(prompt, label=f"predict:{fx['match_id']}")
+
+    def _version_from_raw(payload: dict[str, Any], model: str, made_at: datetime) -> dict[str, Any]:
+        return {
+            "made_at": iso_z(made_at),
+            "model": model,
+            "sdk": SDK_VERSION,
+            "first_ball_utc": fx["first_ball_utc"],
+            "venue": fx.get("venue", ""),
+            "conditions_notes": str(payload.get("conditions_notes", "")).strip(),
+            "markets": payload.get("markets", {}),
+            "research": {
+                "gathered_at": research.get("gathered_at"),
+                "espn_event_id": research.get("espn_event_id"),
+                "sources": research.get("sources") or [],
+                "gaps": research.get("gaps") or [],
+                "squads": research.get("squads") or {},
+                "unavailable_players": research.get("unavailable_players") or [],
+                "batting_pool": research.get("batting_pool") or [],
+                "bowling_pool": research.get("bowling_pool") or [],
+                "season_form_matches": ((research.get("season_form") or {}).get("matches_used") or 0),
+                "weather": research.get("weather") or {},
+                "xi_locked": bool(research.get("xi_locked")),
+                "xi_status": research.get("xi_status"),
+                "xi_source": research.get("xi_source"),
+                "ca_fixture_id": research.get("ca_fixture_id"),
+                "xi_fingerprint": research.get("xi_fingerprint"),
+                "xi_toss_result": research.get("xi_toss_result"),
+                "xi": research.get("xi"),
+                "news_headlines": [
+                    {"headline": n.get("headline"), "published": n.get("published")}
+                    for n in (research.get("news") or [])
+                ],
+                "preview_headlines": [
+                    {"headline": p.get("headline"), "published": p.get("published")}
+                    for p in (research.get("previews") or [])
+                ],
+            },
+        }
+
+    now = utc_now()
+    if now >= first_ball:
+        print(
+            f"[predict] skip {fx['match_id']} (Gemini finished after first ball; no write)",
+            flush=True,
+        )
+        return False
+    version = validate_prediction_version(_version_from_raw(raw, used_model, now), fx)
+    thin = player_shortlists_too_thin(version)
+    if thin:
+        print(
+            f"[predict] {fx['match_id']} thin candidate lists {thin}; retrying once for 6–10 names",
+            flush=True,
+        )
+        retry_prompt = (
+            prompt
+            + "\n\nThe previous JSON was rejected because these markets had fewer than "
+            + f"{MIN_CANDIDATES} candidates: {', '.join(thin)}. "
+            + "Return a complete JSON object again with 6–10 candidates on every ok player market, "
+            + "drawn from the eligible pools, including both teams."
+        )
+        raw, used_model = gemini_json_with_model(
+            retry_prompt, label=f"predict-widen:{fx['match_id']}"
+        )
+        now = utc_now()
+        if now >= first_ball:
+            print(
+                f"[predict] skip {fx['match_id']} (Gemini retry finished after first ball; no write)",
+                flush=True,
+            )
+            return False
+        version = validate_prediction_version(_version_from_raw(raw, used_model, now), fx)
+        still_thin = player_shortlists_too_thin(version)
+        if still_thin:
+            print(
+                f"[predict] {fx['match_id']} accepting shortlist after retry: {still_thin}",
+                flush=True,
+            )
     doc.setdefault("match_id", fx["match_id"])
     doc.setdefault("home", fx.get("home"))
     doc.setdefault("away", fx.get("away"))
@@ -835,6 +914,36 @@ def predict_match(fx: dict[str, Any], now: datetime) -> bool:
     locked_note = " (XI-locked)" if research.get("xi_locked") else ""
     print(f"[predict] wrote version for {fx['match_id']}{locked_note}", flush=True)
     return True
+
+
+def hold_for_xi_locks(fixtures: list[dict[str, Any]]) -> int:
+    """Stay alive from T-150m and poll until each due match has an XI-locked card or first ball."""
+    written = 0
+    while True:
+        now = utc_now()
+        pending = [fx for fx in fixtures if needs_xi_hold(fx, now)]
+        if not pending:
+            return written
+        ids = [fx["match_id"] for fx in pending]
+        print(f"[xi-hold] polling official XI for {ids}", flush=True)
+        for fx in pending:
+            if predict_match(fx, now):
+                written += 1
+        now = utc_now()
+        pending = [fx for fx in fixtures if needs_xi_hold(fx, now)]
+        if not pending:
+            return written
+        soonest = min(parse_utc(fx["first_ball_utc"]) for fx in pending)
+        remaining = (soonest - now).total_seconds()
+        if remaining <= 0:
+            return written
+        sleep_for = min(float(XI_POLL_SECONDS), max(1.0, remaining - 5.0))
+        print(
+            f"[xi-hold] waiting {sleep_for:.0f}s "
+            f"(soonest first ball in {remaining / 60.0:.1f}m)",
+            flush=True,
+        )
+        time.sleep(sleep_for)
 
 
 def mark_missed_markets(fx: dict[str, Any], now: datetime) -> bool:
@@ -1444,17 +1553,28 @@ def run_pipeline(*, docs_only: bool = False) -> int:
         elif in_xi_lock_window(first_ball, now) and not before_xi:
             xi_waiting += 1
 
+    written += hold_for_xi_locks(fixtures)
+    now = utc_now()
+
     # Progress assert: only fail when a required write still did not land.
     # Waiting on unpublished toss XI is expected and must not fail the job.
     still_required = []
-    for fx in needing_write:
+    xi_waiting = 0
+    due_for_predict = [
+        fx
+        for fx in fixtures
+        if fixture_predictable(fx)
+        and now < parse_utc(fx["first_ball_utc"])
+        and now + timedelta(hours=LOOKAHEAD_HOURS) >= parse_utc(fx["first_ball_utc"])
+    ]
+    for fx in due_for_predict:
         first_ball = parse_utc(fx["first_ball_utc"])
         doc = load_prediction_doc(fx["match_id"])
         if in_xi_lock_window(first_ball, now):
-            if not has_xi_locked_version(doc) and xi_waiting:
+            if has_xi_locked_version(doc):
                 continue
-            if not has_xi_locked_version(doc):
-                # XI was ready enough to attempt but no version landed.
+            xi_waiting += 1
+            if not doc.get("versions"):
                 still_required.append(fx)
             continue
         if should_write_new_version(doc, first_ball, now):

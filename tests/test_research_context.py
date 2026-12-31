@@ -113,6 +113,7 @@ class ResearchContextTests(unittest.TestCase):
         self.assertIn("Matthew Kuhnemann", names)
         pool = bowling_pool(squads, names)
         self.assertIn("Spencer Johnson", pool)
+        self.assertIn("Usman Khawaja", pool)
         self.assertNotIn("Matthew Kuhnemann", pool)
 
     def test_format_context_includes_sections(self) -> None:
@@ -158,11 +159,19 @@ class ResearchContextTests(unittest.TestCase):
                     }
                 ],
                 "gaps": [],
+                "season_form_text": (
+                    "BBL|16 season form from 2 completed matches "
+                    "(use this over reputation / famous names):\n"
+                    "  Brisbane Heat:\n"
+                    "    - Usman Khawaja: 2 mat; bat 80 r @ 40.0 avg, SR 130"
+                ),
             }
         )
         self.assertIn("SQUAD — Brisbane Heat", text)
         self.assertIn("Weather near first ball", text)
         self.assertIn("Availability issues listed.", text)
+        self.assertIn("BBL|16 season form from 2 completed matches", text)
+        self.assertIn("Usman Khawaja: 2 mat", text)
 
 
 if __name__ == "__main__":

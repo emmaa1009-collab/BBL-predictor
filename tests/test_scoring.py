@@ -10,14 +10,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from datetime import datetime, timedelta, timezone
+
 from run import (  # noqa: E402
+    FatalError,
+    XI_LOCK_MINUTES,
     apply_finals_update,
     finals_needs_fill,
     format_actual_most_economical,
     format_actual_top_runs,
     format_player_market_cell,
+    in_xi_lock_window,
     normalize_team_name,
     player_hit,
+    player_shortlists_too_thin,
     score_player_market,
     score_winner,
     validate_prediction_version,
@@ -58,6 +64,67 @@ class ScoringTests(unittest.TestCase):
         self.assertAlmostEqual(out["markets"]["winner"]["home_win_prob"], 0.6)
         self.assertAlmostEqual(out["markets"]["top_runs"]["probs"]["A"], 2 / 3, places=3)
         self.assertEqual(out["markets"]["most_economical"]["status"], "refuse")
+
+    def test_validate_requires_six_candidates_when_pool_allows(self) -> None:
+        fx = {
+            "match_id": "x",
+            "first_ball_utc": "2026-12-15T08:15:00Z",
+            "venue": "Gabba",
+        }
+        pool = [f"P{i}" for i in range(1, 9)]
+        version = {
+            "research": {"batting_pool": pool, "bowling_pool": pool, "unavailable_players": []},
+            "markets": {
+                "winner": {
+                    "status": "ok",
+                    "home_win_prob": 0.55,
+                    "away_win_prob": 0.45,
+                    "predicted_margin": 8,
+                    "predicted_winner": "home",
+                    "reasoning": "form",
+                },
+                "top_runs": {
+                    "status": "ok",
+                    "candidates": pool[:4],
+                    "pick": "P1",
+                    "probs": {n: 0.25 for n in pool[:4]},
+                    "reasoning": "short",
+                },
+                "most_economical": {
+                    "status": "refuse",
+                    "reason": "n/a",
+                },
+            },
+        }
+        out = validate_prediction_version(version, fx)
+        self.assertEqual(player_shortlists_too_thin(out), ["top_runs"])
+        version["markets"]["top_runs"]["candidates"] = pool[:6]
+        version["markets"]["top_runs"]["probs"] = {n: 1 / 6 for n in pool[:6]}
+        out = validate_prediction_version(version, fx)
+        self.assertEqual(len(out["markets"]["top_runs"]["candidates"]), 6)
+        self.assertEqual(player_shortlists_too_thin(out), [])
+
+    def test_needs_xi_hold_inside_lead_without_lock(self) -> None:
+        from run import needs_xi_hold
+
+        first = datetime(2027, 1, 1, 5, 0, tzinfo=timezone.utc)
+        fx = {
+            "match_id": "2099-01-01_men_hold-test_no-file",
+            "home": "Melbourne Renegades",
+            "away": "Sydney Sixers",
+            "first_ball_utc": "2027-01-01T05:00:00Z",
+        }
+        self.assertTrue(needs_xi_hold(fx, first - timedelta(minutes=90)))
+        self.assertFalse(needs_xi_hold(fx, first - timedelta(minutes=160)))
+        self.assertFalse(needs_xi_hold(fx, first))
+
+    def test_xi_lock_window_starts_forty_minutes_out(self) -> None:
+        first = datetime(2027, 1, 1, 5, 0, tzinfo=timezone.utc)
+        self.assertEqual(XI_LOCK_MINUTES, 40)
+        self.assertFalse(in_xi_lock_window(first, first - timedelta(minutes=41)))
+        self.assertTrue(in_xi_lock_window(first, first - timedelta(minutes=40)))
+        self.assertTrue(in_xi_lock_window(first, first - timedelta(minutes=5)))
+        self.assertFalse(in_xi_lock_window(first, first))
 
     def test_winner_brier_and_hit(self) -> None:
         market = {
