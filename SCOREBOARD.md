@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2026-12-31T01:47:24Z` (UTC).
+Generated at `2026-12-31T06:52:22Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -33,7 +33,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 15 | Brisbane Heat vs Adelaide Strikers | The Gabba, Brisbane | 2026-12-28T08:15:00Z | Home 53%/47% (margin 7) | Matthew Short | Spencer Johnson | unavailable |
 | 16 | Hobart Hurricanes vs Melbourne Stars | Ninja Stadium, Hobart | 2026-12-29T08:15:00Z | Away 46%/54% (margin 14) | Finn Allen | Adam Zampa | unavailable |
 | 17 | Perth Scorchers vs Sydney Thunder | Optus Stadium, Perth | 2026-12-30T08:15:00Z | Home 58%/42% (margin 14) | Aaron Hardie | Ashton Agar | unavailable |
-| 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Home 52%/48% (margin 8) | Matthew Short | Todd Murphy | — |
+| 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Away 48%/52% (margin 15) | Glenn Maxwell | Todd Murphy | — |
 | 19 | Melbourne Renegades vs Sydney Sixers | MCG, Melbourne | 2027-01-01T05:00:00Z | pending | pending | pending | — |
 | 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | pending | pending | pending | — |
 | 21 | Sydney Thunder vs Perth Scorchers | ENGIE Stadium, Sydney | 2027-01-02T08:15:00Z | pending | pending | pending | — |
