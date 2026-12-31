@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:51:29Z",
+  "generated_at": "2026-12-31T01:47:24Z",
   "markets": {
     "winner": {
       "n": 14,
@@ -1572,7 +1572,7 @@
         "match_id": "2026-12-28_men_brisbane-heat_adelaide-strikers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-30T14:51:28Z",
+        "looked_up_at": "2026-12-31T01:46:35Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1644,7 +1644,7 @@
         "match_id": "2026-12-29_men_hobart-hurricanes_melbourne-stars",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-30T14:51:28Z",
+        "looked_up_at": "2026-12-31T01:46:35Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1712,7 +1712,7 @@
         "match_id": "2026-12-30_men_perth-scorchers_sydney-thunder",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2026-12-30T14:51:28Z",
+        "looked_up_at": "2026-12-31T01:46:35Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -1727,7 +1727,59 @@
       "first_ball_utc": "2026-12-31T08:15:00Z",
       "venue": "Adelaide Oval, Adelaide",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2026-12-31T01:46:35Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.52,
+            "away_win_prob": 0.48,
+            "predicted_margin": 8,
+            "predicted_winner": "home",
+            "reasoning": "Adelaide Strikers host their marquee New Year's Eve fixture at Adelaide Oval with strong top-order firepower in Matthew Short and middle-order form from Mark Chapman. Melbourne Stars have enjoyed recent head-to-head success, including a win two weeks prior, but Adelaide's familiarity with home conditions and Haris Rauf's pace edge gives them a narrow advantage."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Matthew Short",
+              "Finn Allen",
+              "Glenn Maxwell",
+              "Mark Chapman",
+              "Thomas Rogers"
+            ],
+            "pick": "Matthew Short",
+            "probs": {
+              "Matthew Short": 0.28,
+              "Finn Allen": 0.22,
+              "Glenn Maxwell": 0.18,
+              "Mark Chapman": 0.17,
+              "Thomas Rogers": 0.15
+            },
+            "reasoning": "Matthew Short possesses an exceptional track record at Adelaide Oval as an opener, routinely maximizing powerplay fielding restrictions and setting the platform for high individual tallies."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Todd Murphy",
+              "Mitchell Swepson",
+              "Nathan McAndrew",
+              "Peter Siddle",
+              "Haris Rauf"
+            ],
+            "pick": "Todd Murphy",
+            "probs": {
+              "Todd Murphy": 0.26,
+              "Mitchell Swepson": 0.21,
+              "Nathan McAndrew": 0.2,
+              "Peter Siddle": 0.18,
+              "Haris Rauf": 0.15
+            },
+            "reasoning": "Todd Murphy provides defensive control through the middle overs with tight lines and stump-to-stump accuracy, minimizing boundary concessions on Adelaide Oval's longer straight boundaries.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
