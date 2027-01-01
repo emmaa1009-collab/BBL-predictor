@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:57:02Z",
+  "generated_at": "2027-01-01T11:56:40Z",
   "markets": {
     "winner": {
       "n": 18,
@@ -1994,7 +1994,7 @@
         "match_id": "2027-01-01_men_melbourne-renegades_sydney-sixers",
         "status": "unavailable",
         "locked": false,
-        "looked_up_at": "2027-01-01T09:57:02Z",
+        "looked_up_at": "2027-01-01T11:56:40Z",
         "source": "espn",
         "notes": "No eligible bowling figures found on ESPN scorecard"
       }
@@ -2072,7 +2072,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2027-01-01_men_brisbane-heat_hobart-hurricanes",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2027-01-01T11:56:40Z",
+        "source": "espn",
+        "notes": "No eligible bowling figures found on ESPN scorecard"
+      }
     },
     {
       "match_id": "2027-01-02_men_sydney-thunder_perth-scorchers",

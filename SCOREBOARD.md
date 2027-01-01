@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2027-01-01T09:57:02Z` (UTC).
+Generated at `2027-01-01T11:56:40Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -35,7 +35,7 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 17 | Perth Scorchers vs Sydney Thunder | Optus Stadium, Perth | 2026-12-30T08:15:00Z | Home 58%/42% (margin 14) | Aaron Hardie → Matthew Gilkes 99 | Ashton Agar → Trent Boult 4.12 (2.4 ov) | away 112-195 |
 | 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Away 48%/52% (margin 15) | Glenn Maxwell → Ben Stokes 59 | Todd Murphy → Haris Rauf 4.63 (3.4 ov) | home 167-103 |
 | 19 | Melbourne Renegades vs Sydney Sixers | MCG, Melbourne | 2027-01-01T05:00:00Z | Home 52%/48% (margin 6) | Jake Fraser-McGurk | Will Sutherland | unavailable |
-| 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | Home 62%/38% (margin 16) | Shai Hope | Rishad Hossain | — |
+| 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | Home 62%/38% (margin 16) | Shai Hope | Rishad Hossain | unavailable |
 | 21 | Sydney Thunder vs Perth Scorchers | ENGIE Stadium, Sydney | 2027-01-02T08:15:00Z | pending | pending | pending | — |
 | 22 | Sydney Sixers vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2027-01-03T08:15:00Z | pending | pending | pending | — |
 | 23 | Melbourne Stars vs Melbourne Renegades | MCG, Melbourne | 2027-01-04T07:05:00Z | pending | pending | pending | — |
