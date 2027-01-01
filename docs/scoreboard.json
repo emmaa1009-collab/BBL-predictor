@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T11:56:40Z",
+  "generated_at": "2027-01-01T13:51:15Z",
   "markets": {
     "winner": {
-      "n": 18,
-      "hit_rate": 0.6111111111111112,
-      "brier": 0.24705555555555556,
-      "margin_mae": 20.22222222222222,
+      "n": 20,
+      "hit_rate": 0.6,
+      "brier": 0.24309000000000003,
+      "margin_mae": 18.85,
       "baseline_coin_brier": 0.25,
       "baseline_book_brier": null,
       "missed": 0
     },
     "top_runs": {
-      "n": 18,
-      "hit_rate": 0.16666666666666666,
-      "brier": 0.7552,
+      "n": 20,
+      "hit_rate": 0.15,
+      "brier": 0.7742,
       "missed": 0
     },
     "most_economical": {
-      "n": 18,
-      "hit_rate": 0.1388888888888889,
+      "n": 20,
+      "hit_rate": 0.125,
       "brier": 0.6862571428571428,
       "missed": 0
     }
@@ -1908,11 +1908,17 @@
           "economy": 4.63,
           "overs": 3.4
         },
-        "locked": false,
+        "locked": true,
         "source": "https://www.espn.com/cricket/series/8044/scorecard/1545515",
         "notes": "Strikers won by 64 runs",
-        "looked_up_at": "2026-12-31T13:20:05Z",
-        "status": "final"
+        "looked_up_at": "2027-01-01T13:51:15Z",
+        "status": "final",
+        "prior_lookup": {
+          "home_score": 167,
+          "away_score": 103,
+          "winner": "home",
+          "looked_up_at": "2026-12-31T13:20:05Z"
+        }
       }
     },
     {
@@ -1990,13 +1996,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 0.0,
+        "brier": 0.27040000000000003,
+        "margin_error": 5,
+        "predicted_winner": "home",
+        "actual_winner": "away"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Jake Fraser-McGurk",
+        "brier": null
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Will Sutherland",
+        "brier": null
+      },
       "result": {
         "match_id": "2027-01-01_men_melbourne-renegades_sydney-sixers",
-        "status": "unavailable",
+        "home_score": 163,
+        "away_score": 164,
+        "winner": "away",
+        "margin": 1,
+        "top_runs": {
+          "player": "Josh Brown",
+          "runs": 41
+        },
+        "most_economical": {
+          "player": "Hayden Kerr",
+          "economy": 5.33,
+          "overs": 3.0
+        },
         "locked": false,
-        "looked_up_at": "2027-01-01T11:56:40Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545516",
+        "notes": "Sixers won by 1 run",
+        "looked_up_at": "2027-01-01T13:51:15Z",
+        "status": "final"
       }
     },
     {
@@ -2072,13 +2108,43 @@
           }
         }
       },
+      "score_winner": {
+        "hit": 1.0,
+        "brier": 0.1444,
+        "margin_error": 8,
+        "predicted_winner": "home",
+        "actual_winner": "home"
+      },
+      "score_top_runs": {
+        "hit": 0.0,
+        "pick": "Shai Hope",
+        "brier": 0.9262
+      },
+      "score_most_economical": {
+        "hit": 0.0,
+        "pick": "Rishad Hossain",
+        "brier": null
+      },
       "result": {
         "match_id": "2027-01-01_men_brisbane-heat_hobart-hurricanes",
-        "status": "unavailable",
+        "home_score": 159,
+        "away_score": 155,
+        "winner": "home",
+        "margin": 8,
+        "top_runs": {
+          "player": "Hugh Weibgen",
+          "runs": 76
+        },
+        "most_economical": {
+          "player": "Tom Curran",
+          "economy": 4.75,
+          "overs": 4.0
+        },
         "locked": false,
-        "looked_up_at": "2027-01-01T11:56:40Z",
-        "source": "espn",
-        "notes": "No eligible bowling figures found on ESPN scorecard"
+        "source": "https://www.espn.com/cricket/series/8044/scorecard/1545517",
+        "notes": "Heat won by 8 wkts (14b rem)",
+        "looked_up_at": "2027-01-01T13:51:15Z",
+        "status": "final"
       }
     },
     {

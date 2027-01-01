@@ -1,6 +1,6 @@
 # BBL Predictor Scoreboard
 
-Generated at `2027-01-01T11:56:40Z` (UTC).
+Generated at `2027-01-01T13:51:15Z` (UTC).
 
 Markets are scored separately. Only the latest pre-first-ball version counts.
 
@@ -8,9 +8,9 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 
 | Market | n | Hit rate | Brier | Notes |
 |---|---:|---:|---:|---|
-| Match winner | 18 | 61.1% | 0.247 | margin MAE 20.2; coin 0.250; book —; missed 0 |
-| Top run scorer | 18 | 16.7% | 0.755 | missed 0 |
-| Most economical | 18 | 13.9% | 0.686 | missed 0 |
+| Match winner | 20 | 60.0% | 0.243 | margin MAE 18.9; coin 0.250; book —; missed 0 |
+| Top run scorer | 20 | 15.0% | 0.774 | missed 0 |
+| Most economical | 20 | 12.5% | 0.686 | missed 0 |
 
 ## Matches
 
@@ -34,8 +34,8 @@ Markets are scored separately. Only the latest pre-first-ball version counts.
 | 16 | Hobart Hurricanes vs Melbourne Stars | Ninja Stadium, Hobart | 2026-12-29T08:15:00Z | Away 46%/54% (margin 14) | Finn Allen → Will Prestwidge 68 | Adam Zampa → Matthew Spoors 4.75 (4 ov) | away 142-204 |
 | 17 | Perth Scorchers vs Sydney Thunder | Optus Stadium, Perth | 2026-12-30T08:15:00Z | Home 58%/42% (margin 14) | Aaron Hardie → Matthew Gilkes 99 | Ashton Agar → Trent Boult 4.12 (2.4 ov) | away 112-195 |
 | 18 | Adelaide Strikers vs Melbourne Stars | Adelaide Oval, Adelaide | 2026-12-31T08:15:00Z | Away 48%/52% (margin 15) | Glenn Maxwell → Ben Stokes 59 | Todd Murphy → Haris Rauf 4.63 (3.4 ov) | home 167-103 |
-| 19 | Melbourne Renegades vs Sydney Sixers | MCG, Melbourne | 2027-01-01T05:00:00Z | Home 52%/48% (margin 6) | Jake Fraser-McGurk | Will Sutherland | unavailable |
-| 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | Home 62%/38% (margin 16) | Shai Hope | Rishad Hossain | unavailable |
+| 19 | Melbourne Renegades vs Sydney Sixers | MCG, Melbourne | 2027-01-01T05:00:00Z | Home 52%/48% (margin 6) | Jake Fraser-McGurk → Josh Brown 41 | Will Sutherland → Hayden Kerr 5.33 (3 ov) | away 163-164 |
+| 20 | Brisbane Heat vs Hobart Hurricanes | The Gabba, Brisbane | 2027-01-01T08:15:00Z | Home 62%/38% (margin 16) | Shai Hope → Hugh Weibgen 76 | Rishad Hossain → Tom Curran 4.75 (4 ov) | home 159-155 |
 | 21 | Sydney Thunder vs Perth Scorchers | ENGIE Stadium, Sydney | 2027-01-02T08:15:00Z | pending | pending | pending | — |
 | 22 | Sydney Sixers vs Adelaide Strikers | Corroboree Group Oval Manuka, Canberra | 2027-01-03T08:15:00Z | pending | pending | pending | — |
 | 23 | Melbourne Stars vs Melbourne Renegades | MCG, Melbourne | 2027-01-04T07:05:00Z | pending | pending | pending | — |

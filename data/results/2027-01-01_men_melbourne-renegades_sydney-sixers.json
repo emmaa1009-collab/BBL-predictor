@@ -1,8 +1,21 @@
 {
   "match_id": "2027-01-01_men_melbourne-renegades_sydney-sixers",
-  "status": "unavailable",
+  "home_score": 163,
+  "away_score": 164,
+  "winner": "away",
+  "margin": 1,
+  "top_runs": {
+    "player": "Josh Brown",
+    "runs": 41
+  },
+  "most_economical": {
+    "player": "Hayden Kerr",
+    "economy": 5.33,
+    "overs": 3.0
+  },
   "locked": false,
-  "looked_up_at": "2027-01-01T11:56:40Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545516",
+  "notes": "Sixers won by 1 run",
+  "looked_up_at": "2027-01-01T13:51:15Z",
+  "status": "final"
 }

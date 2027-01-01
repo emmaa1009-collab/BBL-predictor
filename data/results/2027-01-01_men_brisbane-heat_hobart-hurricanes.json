@@ -1,8 +1,21 @@
 {
   "match_id": "2027-01-01_men_brisbane-heat_hobart-hurricanes",
-  "status": "unavailable",
+  "home_score": 159,
+  "away_score": 155,
+  "winner": "home",
+  "margin": 8,
+  "top_runs": {
+    "player": "Hugh Weibgen",
+    "runs": 76
+  },
+  "most_economical": {
+    "player": "Tom Curran",
+    "economy": 4.75,
+    "overs": 4.0
+  },
   "locked": false,
-  "looked_up_at": "2027-01-01T11:56:40Z",
-  "source": "espn",
-  "notes": "No eligible bowling figures found on ESPN scorecard"
+  "source": "https://www.espn.com/cricket/series/8044/scorecard/1545517",
+  "notes": "Heat won by 8 wkts (14b rem)",
+  "looked_up_at": "2027-01-01T13:51:15Z",
+  "status": "final"
 }
