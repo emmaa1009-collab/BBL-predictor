@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T02:05:40Z",
+  "generated_at": "2027-01-01T07:42:17Z",
   "markets": {
     "winner": {
       "n": 18,
@@ -2003,16 +2003,16 @@
       "venue": "The Gabba, Brisbane",
       "predictable": true,
       "prediction": {
-        "made_at": "2027-01-01T02:05:40Z",
+        "made_at": "2027-01-01T07:42:17Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
             "home_win_prob": 0.62,
             "away_win_prob": 0.38,
-            "predicted_margin": 14,
+            "predicted_margin": 16,
             "predicted_winner": "home",
-            "reasoning": "Brisbane Heat lead the BBL standings on the back of explosive batting depth from Bevon Jacobs and reliable bowling spearheaded by Spencer Johnson, having already defeated Hobart earlier this season. The Hurricanes are winless through four matches (0-4), struggling for collective rhythm and defensive control."
+            "reasoning": "Brisbane Heat are in strong form atop the ladder after back-to-back home victories, bolstered by Spencer Johnson's strike bowling and Bevon Jacobs' explosive middle-order hitting. In contrast, Hobart Hurricanes enter having lost all four of their matches this season with their batting lineup outside of Shai Hope consistently faltering."
           },
           "top_runs": {
             "status": "ok",
@@ -2020,24 +2020,24 @@
               "Shai Hope",
               "Bevon Jacobs",
               "Nathan McSweeney",
-              "Max Bryant",
               "Marnus Labuschagne",
-              "Tim Robinson",
+              "Hugh Weibgen",
               "Beau Webster",
-              "Tim David"
+              "Max Bryant",
+              "Will Prestwidge"
             ],
             "pick": "Shai Hope",
             "probs": {
               "Shai Hope": 0.22,
-              "Bevon Jacobs": 0.18,
+              "Bevon Jacobs": 0.17,
               "Nathan McSweeney": 0.15,
-              "Max Bryant": 0.08,
               "Marnus Labuschagne": 0.13,
-              "Tim Robinson": 0.11,
-              "Beau Webster": 0.07,
-              "Tim David": 0.06
+              "Hugh Weibgen": 0.11,
+              "Beau Webster": 0.1,
+              "Max Bryant": 0.07,
+              "Will Prestwidge": 0.05
             },
-            "reasoning": "Shai Hope has been Hobart's clear standout batter in BBL|16, compiling 146 runs across four games at an average of 36.5 and a strike rate of 154 while batting in the top three. His anchor role combined with top-order volume gives him the highest ceiling against Brisbane's pace attack."
+            "reasoning": "Shai Hope leads Hobart's batting card with 146 runs at an average of 36.50 and strike rate of 154, offering the greatest volume and top-order anchoring among either side in BBL|16 form."
           },
           "most_economical": {
             "status": "ok",
@@ -2045,24 +2045,22 @@
               "Rishad Hossain",
               "Adam Zampa",
               "Nathan McSweeney",
-              "Gurinder Sandhu",
               "Nikhil Chaudhary",
               "Marnus Labuschagne",
-              "Thomas Balkin",
-              "Spencer Johnson"
+              "Spencer Johnson",
+              "Xavier Bartlett"
             ],
             "pick": "Rishad Hossain",
             "probs": {
-              "Rishad Hossain": 0.22,
-              "Adam Zampa": 0.2,
-              "Nathan McSweeney": 0.12,
-              "Gurinder Sandhu": 0.15,
+              "Rishad Hossain": 0.24,
+              "Adam Zampa": 0.22,
+              "Nathan McSweeney": 0.16,
               "Nikhil Chaudhary": 0.1,
               "Marnus Labuschagne": 0.08,
-              "Thomas Balkin": 0.06,
-              "Spencer Johnson": 0.07
+              "Spencer Johnson": 0.14,
+              "Xavier Bartlett": 0.06
             },
-            "reasoning": "Leg-spinner Rishad Hossain has registered the lowest economy among frontline bowlers in this fixture, conceding just 7.31 runs per over across 13 overs in BBL|16. His ability to build middle-overs pressure makes him a strong candidate to emerge most economical.",
+            "reasoning": "Rishad Hossain has maintained an economy rate of 7.31 across 13 overs this tournament, the lowest of any frontline bowler playing in this fixture.",
             "min_overs": 2.0
           }
         }
