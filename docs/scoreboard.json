@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:01:26Z",
+  "generated_at": "2027-01-01T02:05:40Z",
   "markets": {
     "winner": {
       "n": 18,
@@ -1925,7 +1925,71 @@
       "first_ball_utc": "2027-01-01T05:00:00Z",
       "venue": "MCG, Melbourne",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2027-01-01T02:01:53Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.52,
+            "away_win_prob": 0.48,
+            "predicted_margin": 6,
+            "predicted_winner": "home",
+            "reasoning": "Melbourne Renegades hold home-ground familiarity at the MCG and come off strong batting performances driven by Jake Fraser-McGurk's blistering 52.0 average at 245 strike rate. Sydney Sixers boast balanced batting led by Josh Philippe, but Renegades' disciplined economy from Will Sutherland and Mustafizur Rahman gives them a slight edge."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Jake Fraser-McGurk",
+              "Josh Philippe",
+              "Michael Bracewell",
+              "Oliver Davies",
+              "Jonny Bairstow",
+              "Tim Seifert",
+              "Lachlan Shaw",
+              "Jack Edwards"
+            ],
+            "pick": "Jake Fraser-McGurk",
+            "probs": {
+              "Jake Fraser-McGurk": 0.24,
+              "Josh Philippe": 0.22,
+              "Michael Bracewell": 0.11,
+              "Oliver Davies": 0.1,
+              "Jonny Bairstow": 0.13,
+              "Tim Seifert": 0.08,
+              "Lachlan Shaw": 0.06,
+              "Jack Edwards": 0.06
+            },
+            "reasoning": "Jake Fraser-McGurk is the form batter of BBL|16, racking up 208 runs across 4 matches at an astronomical strike rate of 245. Josh Philippe is also in fine touch for the Sixers with 204 runs at 51.0, but Fraser-McGurk's current boundary-clearing ability at home tips the selection."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Will Sutherland",
+              "Chris Jordan",
+              "Jafer Chohan",
+              "Mustafizur Rahman",
+              "Brendan Doggett",
+              "Jack Edwards",
+              "Matt Hennig",
+              "Ben Dwarshuis"
+            ],
+            "pick": "Will Sutherland",
+            "probs": {
+              "Will Sutherland": 0.2,
+              "Chris Jordan": 0.16,
+              "Jafer Chohan": 0.17,
+              "Mustafizur Rahman": 0.15,
+              "Brendan Doggett": 0.1,
+              "Jack Edwards": 0.09,
+              "Matt Hennig": 0.07,
+              "Ben Dwarshuis": 0.06
+            },
+            "reasoning": "Will Sutherland has maintained an excellent tournament economy of 7.20 across 10 overs. On his home ground at the MCG, his hit-the-deck style and heavy ball are difficult to score against, closely matched by Sixers' legspinner Jafer Chohan (7.64) and Chris Jordan (7.38).",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {
@@ -1938,7 +2002,71 @@
       "first_ball_utc": "2027-01-01T08:15:00Z",
       "venue": "The Gabba, Brisbane",
       "predictable": true,
-      "prediction": null,
+      "prediction": {
+        "made_at": "2027-01-01T02:05:40Z",
+        "model": "gemini-3.8-flash",
+        "markets": {
+          "winner": {
+            "status": "ok",
+            "home_win_prob": 0.62,
+            "away_win_prob": 0.38,
+            "predicted_margin": 14,
+            "predicted_winner": "home",
+            "reasoning": "Brisbane Heat lead the BBL standings on the back of explosive batting depth from Bevon Jacobs and reliable bowling spearheaded by Spencer Johnson, having already defeated Hobart earlier this season. The Hurricanes are winless through four matches (0-4), struggling for collective rhythm and defensive control."
+          },
+          "top_runs": {
+            "status": "ok",
+            "candidates": [
+              "Shai Hope",
+              "Bevon Jacobs",
+              "Nathan McSweeney",
+              "Max Bryant",
+              "Marnus Labuschagne",
+              "Tim Robinson",
+              "Beau Webster",
+              "Tim David"
+            ],
+            "pick": "Shai Hope",
+            "probs": {
+              "Shai Hope": 0.22,
+              "Bevon Jacobs": 0.18,
+              "Nathan McSweeney": 0.15,
+              "Max Bryant": 0.08,
+              "Marnus Labuschagne": 0.13,
+              "Tim Robinson": 0.11,
+              "Beau Webster": 0.07,
+              "Tim David": 0.06
+            },
+            "reasoning": "Shai Hope has been Hobart's clear standout batter in BBL|16, compiling 146 runs across four games at an average of 36.5 and a strike rate of 154 while batting in the top three. His anchor role combined with top-order volume gives him the highest ceiling against Brisbane's pace attack."
+          },
+          "most_economical": {
+            "status": "ok",
+            "candidates": [
+              "Rishad Hossain",
+              "Adam Zampa",
+              "Nathan McSweeney",
+              "Gurinder Sandhu",
+              "Nikhil Chaudhary",
+              "Marnus Labuschagne",
+              "Thomas Balkin",
+              "Spencer Johnson"
+            ],
+            "pick": "Rishad Hossain",
+            "probs": {
+              "Rishad Hossain": 0.22,
+              "Adam Zampa": 0.2,
+              "Nathan McSweeney": 0.12,
+              "Gurinder Sandhu": 0.15,
+              "Nikhil Chaudhary": 0.1,
+              "Marnus Labuschagne": 0.08,
+              "Thomas Balkin": 0.06,
+              "Spencer Johnson": 0.07
+            },
+            "reasoning": "Leg-spinner Rishad Hossain has registered the lowest economy among frontline bowlers in this fixture, conceding just 7.31 runs per over across 13 overs in BBL|16. His ability to build middle-overs pressure makes him a strong candidate to emerge most economical.",
+            "min_overs": 2.0
+          }
+        }
+      },
       "result": null
     },
     {

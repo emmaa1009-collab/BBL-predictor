@@ -1,0 +1,476 @@
+{
+  "match_id": "2027-01-01_men_melbourne-renegades_sydney-sixers",
+  "versions": [
+    {
+      "made_at": "2027-01-01T02:01:53Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2027-01-01T05:00:00Z",
+      "venue": "MCG, Melbourne",
+      "conditions_notes": "Mild conditions at the MCG with temperatures around 18-19°C, moderate humidity (52-55%), clear skies, and a gentle breeze (~12 km/h). MCG offers a true surface with good pace and bounce, though spacious boundaries reward disciplined spin and change-of-pace bowling.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.52,
+          "away_win_prob": 0.48,
+          "predicted_margin": 6,
+          "predicted_winner": "home",
+          "reasoning": "Melbourne Renegades hold home-ground familiarity at the MCG and come off strong batting performances driven by Jake Fraser-McGurk's blistering 52.0 average at 245 strike rate. Sydney Sixers boast balanced batting led by Josh Philippe, but Renegades' disciplined economy from Will Sutherland and Mustafizur Rahman gives them a slight edge."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "Jake Fraser-McGurk",
+            "Josh Philippe",
+            "Michael Bracewell",
+            "Oliver Davies",
+            "Jonny Bairstow",
+            "Tim Seifert",
+            "Lachlan Shaw",
+            "Jack Edwards"
+          ],
+          "pick": "Jake Fraser-McGurk",
+          "probs": {
+            "Jake Fraser-McGurk": 0.24,
+            "Josh Philippe": 0.22,
+            "Michael Bracewell": 0.11,
+            "Oliver Davies": 0.1,
+            "Jonny Bairstow": 0.13,
+            "Tim Seifert": 0.08,
+            "Lachlan Shaw": 0.06,
+            "Jack Edwards": 0.06
+          },
+          "reasoning": "Jake Fraser-McGurk is the form batter of BBL|16, racking up 208 runs across 4 matches at an astronomical strike rate of 245. Josh Philippe is also in fine touch for the Sixers with 204 runs at 51.0, but Fraser-McGurk's current boundary-clearing ability at home tips the selection."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Will Sutherland",
+            "Chris Jordan",
+            "Jafer Chohan",
+            "Mustafizur Rahman",
+            "Brendan Doggett",
+            "Jack Edwards",
+            "Matt Hennig",
+            "Ben Dwarshuis"
+          ],
+          "pick": "Will Sutherland",
+          "probs": {
+            "Will Sutherland": 0.2,
+            "Chris Jordan": 0.16,
+            "Jafer Chohan": 0.17,
+            "Mustafizur Rahman": 0.15,
+            "Brendan Doggett": 0.1,
+            "Jack Edwards": 0.09,
+            "Matt Hennig": 0.07,
+            "Ben Dwarshuis": 0.06
+          },
+          "reasoning": "Will Sutherland has maintained an excellent tournament economy of 7.20 across 10 overs. On his home ground at the MCG, his hit-the-deck style and heavy ball are difficult to score against, closely matched by Sixers' legspinner Jafer Chohan (7.64) and Chris Jordan (7.38).",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2027-01-01T01:56:57Z",
+        "espn_event_id": "1545516",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545516",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50910841",
+          "https://content.core.api.espn.com/v1/sports/news/50913538",
+          "https://api.open-meteo.com/v1/forecast?latitude=-37.8200&longitude=144.9834&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2027-01-01T04%3A00&end_hour=2027-01-01T08%3A00&timezone=UTC",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545498",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545499",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545500",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545501",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545502",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545503",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545504",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545505",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545506",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545507",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545508",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545509",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545510",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545511",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545512",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545513",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545514",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545515"
+        ],
+        "gaps": [],
+        "squads": {
+          "Melbourne Renegades": [
+            {
+              "name": "Michael Archer",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jonny Bairstow",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jason Behrendorff",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Michael Bracewell",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Brown",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Dixon",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brendan Doggett",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Elliott",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Fraser-McGurk",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matt Hennig",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Caleb Jewell",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Lynn",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Manenti",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mustafizur Rahman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Peake",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Rogers",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Callum Stow",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Sutherland",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Sydney Sixers": [
+            {
+              "name": "Sean Abbott",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jafer Chohan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Davies",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Oliver Davies",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ben Dwarshuis",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jack Edwards",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Jordan",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hayden Kerr",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Riley Kingsell",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Fergus O'Neill",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Josh Philippe",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Rocchiccioli",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jake Scott",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tim Seifert",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lachlan Shaw",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jordan Silk",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Steven Smith",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Tom Rogers",
+            "evidence": "alls, featuring five fours and three sixes, for the sixth wicket. Billy Stanlake gave Hurricanes an ideal start after they won the toss, dismissing opener Finn Allen for 9. But as the wind picked up, Rogers and Wright pu"
+          }
+        ],
+        "batting_pool": [
+          "Michael Archer",
+          "Jonny Bairstow",
+          "Jason Behrendorff",
+          "Michael Bracewell",
+          "Josh Brown",
+          "Harry Dixon",
+          "Brendan Doggett",
+          "Sam Elliott",
+          "Jake Fraser-McGurk",
+          "Matt Hennig",
+          "Caleb Jewell",
+          "Chris Lynn",
+          "Ben Manenti",
+          "Mustafizur Rahman",
+          "Oliver Peake",
+          "Callum Stow",
+          "Will Sutherland",
+          "Sean Abbott",
+          "Jafer Chohan",
+          "Joel Davies",
+          "Oliver Davies",
+          "Ben Dwarshuis",
+          "Jack Edwards",
+          "Chris Jordan",
+          "Hayden Kerr",
+          "Riley Kingsell",
+          "Fergus O'Neill",
+          "Josh Philippe",
+          "Corey Rocchiccioli",
+          "Jake Scott",
+          "Tim Seifert",
+          "Lachlan Shaw",
+          "Jordan Silk",
+          "Steven Smith"
+        ],
+        "bowling_pool": [
+          "Michael Archer",
+          "Jonny Bairstow",
+          "Jason Behrendorff",
+          "Michael Bracewell",
+          "Josh Brown",
+          "Harry Dixon",
+          "Brendan Doggett",
+          "Sam Elliott",
+          "Jake Fraser-McGurk",
+          "Matt Hennig",
+          "Caleb Jewell",
+          "Chris Lynn",
+          "Ben Manenti",
+          "Mustafizur Rahman",
+          "Oliver Peake",
+          "Callum Stow",
+          "Will Sutherland",
+          "Sean Abbott",
+          "Jafer Chohan",
+          "Joel Davies",
+          "Oliver Davies",
+          "Ben Dwarshuis",
+          "Jack Edwards",
+          "Chris Jordan",
+          "Hayden Kerr",
+          "Riley Kingsell",
+          "Fergus O'Neill",
+          "Josh Philippe",
+          "Corey Rocchiccioli",
+          "Jake Scott",
+          "Tim Seifert",
+          "Lachlan Shaw",
+          "Jordan Silk",
+          "Steven Smith"
+        ],
+        "season_form_matches": 18,
+        "weather": {
+          "status": "ok",
+          "source": "https://api.open-meteo.com/v1/forecast?latitude=-37.8200&longitude=144.9834&hourly=temperature_2m%2Cprecipitation_probability%2Crelative_humidity_2m%2Ccloud_cover%2Cwind_speed_10m&start_hour=2027-01-01T04%3A00&end_hour=2027-01-01T08%3A00&timezone=UTC",
+          "lat": -37.82,
+          "lon": 144.9834,
+          "hours": [
+            {
+              "time_utc": "2027-01-01T04:00",
+              "temp_c": 18.8,
+              "precip_prob_pct": 3,
+              "humidity_pct": 54,
+              "cloud_cover_pct": 2,
+              "wind_kmh": 12.6
+            },
+            {
+              "time_utc": "2027-01-01T05:00",
+              "temp_c": 19.2,
+              "precip_prob_pct": 1,
+              "humidity_pct": 52,
+              "cloud_cover_pct": 16,
+              "wind_kmh": 13.5
+            },
+            {
+              "time_utc": "2027-01-01T06:00",
+              "temp_c": 19.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 52,
+              "cloud_cover_pct": 12,
+              "wind_kmh": 11.6
+            },
+            {
+              "time_utc": "2027-01-01T07:00",
+              "temp_c": 18.7,
+              "precip_prob_pct": 0,
+              "humidity_pct": 55,
+              "cloud_cover_pct": 4,
+              "wind_kmh": 12.3
+            },
+            {
+              "time_utc": "2027-01-01T08:00",
+              "temp_c": 18.1,
+              "precip_prob_pct": 0,
+              "humidity_pct": 57,
+              "cloud_cover_pct": 2,
+              "wind_kmh": 11.3
+            }
+          ]
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "James Rew added to England's Test squad for Cape Town",
+            "published": "2026-12-29T17:25:02Z"
+          },
+          {
+            "headline": "All-round Spoors hits the roof in matchwinning display",
+            "published": "2026-12-29T22:19:52Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "James Rew added to England's Test squad for Cape Town",
+            "published": "2026-12-29T17:25:02Z"
+          },
+          {
+            "headline": "All-round Spoors hits the roof in matchwinning display",
+            "published": "2026-12-29T22:16:38Z"
+          }
+        ]
+      }
+    }
+  ],
+  "home": "Melbourne Renegades",
+  "away": "Sydney Sixers"
+}
