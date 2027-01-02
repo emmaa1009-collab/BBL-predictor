@@ -445,6 +445,810 @@
           }
         ]
       }
+    },
+    {
+      "made_at": "2027-01-02T06:45:57Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2027-01-02T08:15:00Z",
+      "venue": "ENGIE Stadium, Sydney",
+      "conditions_notes": "Sydney Showground Stadium (ENGIE Stadium) provides a balanced T20 surface where off-pace bowling and finger spinners often find grip, especially in night conditions. Square boundaries are relatively short, rewarding square cut and pull shots.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.54,
+          "away_win_prob": 0.46,
+          "predicted_margin": 12,
+          "predicted_winner": "home",
+          "reasoning": "Sydney Thunder enter with momentum after decisively defeating Perth by 83 runs just three days prior in Perth. Returning home to ENGIE Stadium, Thunder boast a balanced bowling attack with Boult, Green, and Ferguson suited to home conditions. Perth remain dangerous through Marsh and Morris, but Thunder hold the edge."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "David Warner",
+            "Mitchell Marsh",
+            "Ashton Turner",
+            "Cameron Bancroft",
+            "Sam Billings",
+            "Aaron Hardie",
+            "Daniel Sams"
+          ],
+          "pick": "David Warner",
+          "probs": {
+            "David Warner": 0.26,
+            "Mitchell Marsh": 0.22,
+            "Ashton Turner": 0.16,
+            "Cameron Bancroft": 0.12,
+            "Sam Billings": 0.1,
+            "Aaron Hardie": 0.08,
+            "Daniel Sams": 0.06
+          },
+          "reasoning": "David Warner leads Thunder's run-scoring in BBL|16 with 161 runs at 32.2 (SR 149), providing consistent top-order output. Mitchell Marsh is Scorchers' prime threat with 125 runs at 31.2, but Warner's home advantage gives him the edge."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Chris Green",
+            "Mahli Beardman",
+            "Lance Morris",
+            "Trent Boult",
+            "Calvin Harrison",
+            "Jhye Richardson",
+            "Tanveer Sangha"
+          ],
+          "pick": "Chris Green",
+          "probs": {
+            "Chris Green": 0.26,
+            "Mahli Beardman": 0.22,
+            "Lance Morris": 0.16,
+            "Trent Boult": 0.15,
+            "Calvin Harrison": 0.11,
+            "Jhye Richardson": 0.06,
+            "Tanveer Sangha": 0.04
+          },
+          "reasoning": "Chris Green has been remarkably parsimonious across 13 overs this season, conceding just 6.46 runs per over. His darting trajectory and subtle variations are tailor-made for Sydney Showground Stadium.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2027-01-02T06:45:41Z",
+        "espn_event_id": "1545518",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545518",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50919346",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545498",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545499",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545500",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545501",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545502",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545503",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545504",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545505",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545506",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545507",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545508",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545509",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545510",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545511",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545512",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545513",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545514",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545515",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545516",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545517"
+        ],
+        "gaps": [
+          "weather: Could not geocode venue: Sydney Showground Stadium"
+        ],
+        "squads": {
+          "Sydney Thunder": [
+            {
+              "name": "Wes Agar",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Bancroft",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "James Bazley",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Billings",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Trent Boult",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Hugo Burdon",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lockie Ferguson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Gilkes",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Green",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ryan Hadley",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Harry Hoekstra",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Konstas",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Nic Maddinson",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aidan O’Connor",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "William Salzmann",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Daniel Sams",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tanveer Sangha",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "David Warner",
+              "role": "Opening batter",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Perth Scorchers": [
+            {
+              "name": "Ashton Agar",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mahli Beardman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cooper Connolly",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Brody Couch",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Zak Crawley",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Curtis",
+              "role": "Wicketkeeper batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aneurin Donald",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Albert Esterhuysen",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Fanning",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aaron Hardie",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Calvin Harrison",
+              "role": "Bowling allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Malajczuk",
+              "role": "Batting allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mitchell Marsh",
+              "role": "Top-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lance Morris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Paris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Jhye Richardson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ashton Turner",
+              "role": "Middle-order batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Corey Wasley",
+              "role": "Unknown",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Matthew Gilkes",
+            "evidence": "to backward point. \"I just don't think I picked the variation. It is what it is,\" Gilkes said. It marked the second time Gilkes has been dismissed for 99, with the other occasion coming 15 months ago when he was run out "
+          },
+          {
+            "name": "Cooper Connolly",
+            "evidence": "he was run out attempting a quick single while playing a one-dayer for NSW. Scorchers' run chase never truly got going, and the freakish dismissal of Cooper Connolly is likely to be replayed for years. Connolly's rocket "
+          },
+          {
+            "name": "Zak Crawley",
+            "evidence": "the seventh over. \"It's some of the dumbest cricket I've seen,\" Test great Justin Langer said on the Channel 7 commentary following the dismissals of Crawley and Marsh. \"Honestly, from two senior players ... to get out l"
+          },
+          {
+            "name": "Aneurin Donald",
+            "evidence": "lso copped plenty of punishment. Given the massive run chase required, the scene was set for star Scorchers recruit Aneurin Donald to break out of a worrying slump that had seen him return scores of 1, 10 and 0. Instead,"
+          }
+        ],
+        "batting_pool": [
+          "Wes Agar",
+          "Cameron Bancroft",
+          "James Bazley",
+          "Sam Billings",
+          "Trent Boult",
+          "Hugo Burdon",
+          "Lockie Ferguson",
+          "Chris Green",
+          "Ryan Hadley",
+          "Harry Hoekstra",
+          "Sam Konstas",
+          "Nic Maddinson",
+          "Aidan O’Connor",
+          "William Salzmann",
+          "Daniel Sams",
+          "Tanveer Sangha",
+          "David Warner",
+          "Ashton Agar",
+          "Mahli Beardman",
+          "Brody Couch",
+          "Joel Curtis",
+          "Albert Esterhuysen",
+          "Sam Fanning",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Mitchell Marsh",
+          "Lance Morris",
+          "Joel Paris",
+          "Jhye Richardson",
+          "Ashton Turner",
+          "Corey Wasley"
+        ],
+        "bowling_pool": [
+          "Wes Agar",
+          "Cameron Bancroft",
+          "James Bazley",
+          "Sam Billings",
+          "Trent Boult",
+          "Hugo Burdon",
+          "Lockie Ferguson",
+          "Chris Green",
+          "Ryan Hadley",
+          "Harry Hoekstra",
+          "Sam Konstas",
+          "Nic Maddinson",
+          "Aidan O’Connor",
+          "William Salzmann",
+          "Daniel Sams",
+          "Tanveer Sangha",
+          "David Warner",
+          "Ashton Agar",
+          "Mahli Beardman",
+          "Brody Couch",
+          "Joel Curtis",
+          "Albert Esterhuysen",
+          "Sam Fanning",
+          "Aaron Hardie",
+          "Calvin Harrison",
+          "Will Malajczuk",
+          "Mitchell Marsh",
+          "Lance Morris",
+          "Joel Paris",
+          "Jhye Richardson",
+          "Ashton Turner",
+          "Corey Wasley"
+        ],
+        "season_form_matches": 20,
+        "weather": {
+          "status": "unavailable",
+          "reason": "Could not geocode venue: Sydney Showground Stadium"
+        },
+        "xi_locked": false,
+        "xi_status": null,
+        "xi_source": null,
+        "ca_fixture_id": null,
+        "xi_fingerprint": null,
+        "xi_toss_result": null,
+        "xi": null,
+        "news_headlines": [
+          {
+            "headline": "GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
+            "published": "2026-12-30T12:29:49Z"
+          },
+          {
+            "headline": "James Rew added to England's Test squad for Cape Town",
+            "published": "2026-12-29T17:25:02Z"
+          },
+          {
+            "headline": "All-round Spoors hits the roof in matchwinning display",
+            "published": "2026-12-29T22:19:52Z"
+          },
+          {
+            "headline": "Pathirana named in Sri Lanka's T20I squad for the first time since February 2026",
+            "published": "2027-01-02T03:28:59Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
+            "published": "2026-12-30T12:26:25Z"
+          }
+        ]
+      }
+    },
+    {
+      "made_at": "2027-01-02T07:38:54Z",
+      "model": "gemini-3.8-flash",
+      "sdk": "google-genai==2.34.0",
+      "first_ball_utc": "2027-01-02T08:15:00Z",
+      "venue": "ENGIE Stadium, Sydney",
+      "conditions_notes": "Night fixture at ENGIE Stadium (Sydney Showground Stadium). Sydney Thunder won the toss and elected to bat first, aiming to post a defendable score on a pitch that historically offers assistance to spin and slower deliveries later in the match.",
+      "markets": {
+        "winner": {
+          "status": "ok",
+          "home_win_prob": 0.55,
+          "away_win_prob": 0.45,
+          "predicted_margin": 14,
+          "predicted_winner": "home",
+          "reasoning": "Sydney Thunder are coming off an 83-run demolition of the Scorchers in Perth just three days prior. With Thunder electing to bat first at home, their balanced bowling unit featuring three varied spinners (Green, Andrews, Sangha) alongside Boult and Ferguson gives them a distinct tactical edge over an out-of-sorts Scorchers top-order (Crawley and Donald averaging 5.0 and 4.0 respectively in BBL|16)."
+        },
+        "top_runs": {
+          "status": "ok",
+          "candidates": [
+            "David Warner",
+            "Matthew Gilkes",
+            "Mitch Marsh",
+            "Ashton Turner",
+            "Cameron Bancroft",
+            "Aaron Hardie",
+            "Cooper Connolly",
+            "Sam Billings"
+          ],
+          "pick": "David Warner",
+          "probs": {
+            "David Warner": 0.22,
+            "Matthew Gilkes": 0.16,
+            "Mitch Marsh": 0.18,
+            "Ashton Turner": 0.14,
+            "Cameron Bancroft": 0.1,
+            "Aaron Hardie": 0.08,
+            "Cooper Connolly": 0.06,
+            "Sam Billings": 0.06
+          },
+          "reasoning": "David Warner leads Thunder with 161 runs at 32.20 and a strike rate of 149 this season. Batting first at the top of the order on his home ground gives him the ideal platform to anchor the innings against a Scorchers attack missing Jhye Richardson."
+        },
+        "most_economical": {
+          "status": "ok",
+          "candidates": [
+            "Chris Green",
+            "Mahli Beardman",
+            "Trent Boult",
+            "Cooper Connolly",
+            "Lance Morris",
+            "Ashton Agar",
+            "Tom Andrews",
+            "Tanveer Sangha"
+          ],
+          "pick": "Chris Green",
+          "probs": {
+            "Chris Green": 0.25,
+            "Mahli Beardman": 0.2,
+            "Trent Boult": 0.14,
+            "Cooper Connolly": 0.12,
+            "Lance Morris": 0.1,
+            "Ashton Agar": 0.08,
+            "Tom Andrews": 0.06,
+            "Tanveer Sangha": 0.05
+          },
+          "reasoning": "Chris Green has been the most economical bowler for the Thunder in BBL|16, conceding just 6.46 runs per over across 13 overs. His control in the powerplay and middle overs at ENGIE Stadium makes him the top candidate.",
+          "min_overs": 2.0
+        }
+      },
+      "research": {
+        "gathered_at": "2027-01-02T07:36:15Z",
+        "espn_event_id": "1545518",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/summary?event=1545518",
+          "https://site.api.espn.com/apis/site/v2/sports/cricket/8044/news",
+          "https://content.core.api.espn.com/v1/sports/news/50919346",
+          "cache:season_form/2026-12-12_men_melbourne-renegades_perth-scorchers",
+          "cache:season_form/2026-12-15_men_brisbane-heat_sydney-sixers",
+          "cache:season_form/2026-12-16_men_sydney-thunder_adelaide-strikers",
+          "cache:season_form/2026-12-17_men_hobart-hurricanes_brisbane-heat",
+          "cache:season_form/2026-12-18_men_melbourne-stars_adelaide-strikers",
+          "cache:season_form/2026-12-19_men_sydney-thunder_sydney-sixers",
+          "cache:season_form/2026-12-20_men_perth-scorchers_hobart-hurricanes",
+          "cache:season_form/2026-12-21_men_melbourne-stars_brisbane-heat",
+          "cache:season_form/2026-12-22_men_sydney-sixers_melbourne-renegades",
+          "cache:season_form/2026-12-23_men_adelaide-strikers_sydney-thunder",
+          "cache:season_form/2026-12-24_men_melbourne-renegades_hobart-hurricanes",
+          "cache:season_form/2026-12-26_men_sydney-sixers_brisbane-heat",
+          "cache:season_form/2026-12-26_men_perth-scorchers_melbourne-stars",
+          "cache:season_form/2026-12-27_men_sydney-thunder_melbourne-renegades",
+          "cache:season_form/2026-12-28_men_brisbane-heat_adelaide-strikers",
+          "cache:season_form/2026-12-29_men_hobart-hurricanes_melbourne-stars",
+          "cache:season_form/2026-12-30_men_perth-scorchers_sydney-thunder",
+          "cache:season_form/2026-12-31_men_adelaide-strikers_melbourne-stars",
+          "cache:season_form/2027-01-01_men_melbourne-renegades_sydney-sixers",
+          "cache:season_form/2027-01-01_men_brisbane-heat_hobart-hurricanes",
+          "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40739"
+        ],
+        "gaps": [
+          "weather: Could not geocode venue: Sydney Showground Stadium"
+        ],
+        "squads": {
+          "Sydney Thunder": [
+            {
+              "name": "David Warner",
+              "role": "Batter",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Matthew Gilkes",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Cameron Bancroft",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Sam Billings",
+              "role": "Wicket Keeper",
+              "captain": "no",
+              "keeper": "yes"
+            },
+            {
+              "name": "Hugo Burdon",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Chris Green",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Daniel Sams",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tom Andrews",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lockie Ferguson",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Trent Boult",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Tanveer Sangha",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ],
+          "Perth Scorchers": [
+            {
+              "name": "Mitch Marsh",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aneurin Donald",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "yes"
+            },
+            {
+              "name": "Cooper Connolly",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Zak Crawley",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Aaron Hardie",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ashton Turner",
+              "role": "Batter",
+              "captain": "yes",
+              "keeper": "no"
+            },
+            {
+              "name": "Will Malajczuk",
+              "role": "Batter",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Ashton Agar",
+              "role": "Allrounder",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Joel Paris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Lance Morris",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            },
+            {
+              "name": "Mahli Beardman",
+              "role": "Bowler",
+              "captain": "no",
+              "keeper": "no"
+            }
+          ]
+        },
+        "unavailable_players": [
+          {
+            "name": "Calvin Harrison",
+            "evidence": "Designated fielder on cricket.com.au Teams tab (not in playing XI)"
+          }
+        ],
+        "batting_pool": [
+          "David Warner",
+          "Matthew Gilkes",
+          "Cameron Bancroft",
+          "Sam Billings",
+          "Hugo Burdon",
+          "Chris Green",
+          "Daniel Sams",
+          "Tom Andrews",
+          "Lockie Ferguson",
+          "Trent Boult",
+          "Tanveer Sangha",
+          "Mitch Marsh",
+          "Aneurin Donald",
+          "Cooper Connolly",
+          "Zak Crawley",
+          "Aaron Hardie",
+          "Ashton Turner",
+          "Will Malajczuk",
+          "Ashton Agar",
+          "Joel Paris",
+          "Lance Morris",
+          "Mahli Beardman"
+        ],
+        "bowling_pool": [
+          "David Warner",
+          "Matthew Gilkes",
+          "Cameron Bancroft",
+          "Sam Billings",
+          "Hugo Burdon",
+          "Chris Green",
+          "Daniel Sams",
+          "Tom Andrews",
+          "Lockie Ferguson",
+          "Trent Boult",
+          "Tanveer Sangha",
+          "Mitch Marsh",
+          "Aneurin Donald",
+          "Cooper Connolly",
+          "Zak Crawley",
+          "Aaron Hardie",
+          "Ashton Turner",
+          "Will Malajczuk",
+          "Ashton Agar",
+          "Joel Paris",
+          "Lance Morris",
+          "Mahli Beardman"
+        ],
+        "season_form_matches": 20,
+        "weather": {
+          "status": "unavailable",
+          "reason": "Could not geocode venue: Sydney Showground Stadium"
+        },
+        "xi_locked": true,
+        "xi_status": "ready",
+        "xi_source": "https://apiv2.cricket.com.au/web/views/scorecard?fixtureId=40739",
+        "ca_fixture_id": 40739,
+        "xi_fingerprint": "David Warner|Matthew Gilkes|Cameron Bancroft|Sam Billings|Hugo Burdon|Chris Green|Daniel Sams|Tom Andrews|Lockie Ferguson|Trent Boult|Tanveer Sangha|Mitch Marsh|Aneurin Donald|Cooper Connolly|Zak Crawley|Aaron Hardie|Ashton Turner|Will Malajczuk|Ashton Agar|Joel Paris|Lance Morris|Mahli Beardman|df:Calvin Harrison",
+        "xi_toss_result": "Sydney Thunder won the toss and elected to bat.",
+        "xi": {
+          "home": [
+            "David Warner",
+            "Matthew Gilkes",
+            "Cameron Bancroft",
+            "Sam Billings",
+            "Hugo Burdon",
+            "Chris Green",
+            "Daniel Sams",
+            "Tom Andrews",
+            "Lockie Ferguson",
+            "Trent Boult",
+            "Tanveer Sangha"
+          ],
+          "away": [
+            "Mitch Marsh",
+            "Aneurin Donald",
+            "Cooper Connolly",
+            "Zak Crawley",
+            "Aaron Hardie",
+            "Ashton Turner",
+            "Will Malajczuk",
+            "Ashton Agar",
+            "Joel Paris",
+            "Lance Morris",
+            "Mahli Beardman"
+          ],
+          "designated_fielders": {
+            "Sydney Thunder": [],
+            "Perth Scorchers": [
+              "Calvin Harrison"
+            ]
+          }
+        },
+        "news_headlines": [
+          {
+            "headline": "GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
+            "published": "2026-12-30T12:29:49Z"
+          },
+          {
+            "headline": "James Rew added to England's Test squad for Cape Town",
+            "published": "2026-12-29T17:25:02Z"
+          },
+          {
+            "headline": "All-round Spoors hits the roof in matchwinning display",
+            "published": "2026-12-29T22:19:52Z"
+          },
+          {
+            "headline": "Pathirana named in Sri Lanka's T20I squad for the first time since February 2026",
+            "published": "2027-01-02T03:28:59Z"
+          }
+        ],
+        "preview_headlines": [
+          {
+            "headline": "GIlkes and bowlers help Sydney Thunder crush Perth Scorchers",
+            "published": "2026-12-30T12:26:25Z"
+          }
+        ]
+      }
     }
   ],
   "home": "Sydney Thunder",

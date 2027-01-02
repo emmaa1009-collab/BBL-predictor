@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:05:36Z",
+  "generated_at": "2027-01-02T07:38:54Z",
   "markets": {
     "winner": {
       "n": 20,
@@ -2170,41 +2170,41 @@
       "venue": "ENGIE Stadium, Sydney",
       "predictable": true,
       "prediction": {
-        "made_at": "2027-01-02T02:05:35Z",
+        "made_at": "2027-01-02T07:38:54Z",
         "model": "gemini-3.8-flash",
         "markets": {
           "winner": {
             "status": "ok",
-            "home_win_prob": 0.57,
-            "away_win_prob": 0.43,
+            "home_win_prob": 0.55,
+            "away_win_prob": 0.45,
             "predicted_margin": 14,
             "predicted_winner": "home",
-            "reasoning": "Sydney Thunder carry strong momentum after thoroughly dismantling the Scorchers by 83 runs just three days prior in Perth. Perth's top-order depth is heavily tested with several key batting absences, while Thunder's balanced attack led by Trent Boult and Chris Green is ideally suited for home conditions."
+            "reasoning": "Sydney Thunder are coming off an 83-run demolition of the Scorchers in Perth just three days prior. With Thunder electing to bat first at home, their balanced bowling unit featuring three varied spinners (Green, Andrews, Sangha) alongside Boult and Ferguson gives them a distinct tactical edge over an out-of-sorts Scorchers top-order (Crawley and Donald averaging 5.0 and 4.0 respectively in BBL|16)."
           },
           "top_runs": {
             "status": "ok",
             "candidates": [
               "David Warner",
-              "Mitchell Marsh",
+              "Matthew Gilkes",
+              "Mitch Marsh",
               "Ashton Turner",
               "Cameron Bancroft",
-              "Sam Billings",
               "Aaron Hardie",
-              "Daniel Sams",
-              "Sam Konstas"
+              "Cooper Connolly",
+              "Sam Billings"
             ],
             "pick": "David Warner",
             "probs": {
-              "David Warner": 0.24,
-              "Mitchell Marsh": 0.21,
-              "Ashton Turner": 0.15,
-              "Cameron Bancroft": 0.13,
-              "Sam Billings": 0.1,
+              "David Warner": 0.22,
+              "Matthew Gilkes": 0.16,
+              "Mitch Marsh": 0.18,
+              "Ashton Turner": 0.14,
+              "Cameron Bancroft": 0.1,
               "Aaron Hardie": 0.08,
-              "Daniel Sams": 0.05,
-              "Sam Konstas": 0.04
+              "Cooper Connolly": 0.06,
+              "Sam Billings": 0.06
             },
-            "reasoning": "David Warner leads Thunder's run-scoring charts in BBL|16 with 161 runs at an average of 32.2. With Matthew Gilkes unavailable, Warner will be relied on heavily at the top of the order to anchor the innings on his home ground against Scorchers' pace-heavy attack."
+            "reasoning": "David Warner leads Thunder with 161 runs at 32.20 and a strike rate of 149 this season. Batting first at the top of the order on his home ground gives him the ideal platform to anchor the innings against a Scorchers attack missing Jhye Richardson."
           },
           "most_economical": {
             "status": "ok",
@@ -2212,24 +2212,24 @@
               "Chris Green",
               "Mahli Beardman",
               "Trent Boult",
+              "Cooper Connolly",
               "Lance Morris",
-              "Calvin Harrison",
-              "Tanveer Sangha",
               "Ashton Agar",
-              "Jhye Richardson"
+              "Tom Andrews",
+              "Tanveer Sangha"
             ],
             "pick": "Chris Green",
             "probs": {
               "Chris Green": 0.25,
               "Mahli Beardman": 0.2,
-              "Trent Boult": 0.17,
+              "Trent Boult": 0.14,
+              "Cooper Connolly": 0.12,
               "Lance Morris": 0.1,
-              "Calvin Harrison": 0.12,
-              "Tanveer Sangha": 0.07,
-              "Ashton Agar": 0.05,
-              "Jhye Richardson": 0.04
+              "Ashton Agar": 0.08,
+              "Tom Andrews": 0.06,
+              "Tanveer Sangha": 0.05
             },
-            "reasoning": "Chris Green has been exceptionally stingy this season, maintaining an economy rate of 6.46 across 13 overs. His flat, skiddy off-spin matches up well against Scorchers' right-hand dominant middle order on a receptive Showground deck.",
+            "reasoning": "Chris Green has been the most economical bowler for the Thunder in BBL|16, conceding just 6.46 runs per over across 13 overs. His control in the powerplay and middle overs at ENGIE Stadium makes him the top candidate.",
             "min_overs": 2.0
           }
         }
