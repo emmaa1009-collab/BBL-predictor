@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:56:36Z",
+  "generated_at": "2027-01-02T12:28:47Z",
   "markets": {
     "winner": {
       "n": 20,
@@ -2234,7 +2234,14 @@
           }
         }
       },
-      "result": null
+      "result": {
+        "match_id": "2027-01-02_men_sydney-thunder_perth-scorchers",
+        "status": "unavailable",
+        "locked": false,
+        "looked_up_at": "2027-01-02T12:28:47Z",
+        "source": "espn",
+        "notes": "No eligible bowling figures found on ESPN scorecard"
+      }
     },
     {
       "match_id": "2027-01-03_men_sydney-sixers_adelaide-strikers",
