@@ -13,9 +13,15 @@
     "economy": 4.75,
     "overs": 4.0
   },
-  "locked": false,
+  "locked": true,
   "source": "https://www.espn.com/cricket/series/8044/scorecard/1545517",
   "notes": "Heat won by 8 wkts (14b rem)",
-  "looked_up_at": "2027-01-01T13:51:15Z",
-  "status": "final"
+  "looked_up_at": "2027-01-02T02:05:35Z",
+  "status": "final",
+  "prior_lookup": {
+    "home_score": 159,
+    "away_score": 155,
+    "winner": "home",
+    "looked_up_at": "2027-01-01T13:51:15Z"
+  }
 }
